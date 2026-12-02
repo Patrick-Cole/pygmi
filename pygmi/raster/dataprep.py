@@ -1628,7 +1628,7 @@ def mosaic(
     wkt = []
     crs = []
     for i in indata:
-        if i.crs is None:
+        if i.crs is None or CRS.from_wkt(i.crs.to_wkt()).is_engineering:
             showlog(f"{i.dataid} has no projection. Please assign one.")
             return False
 
@@ -2052,7 +2052,7 @@ def _testmosaic():
     path = Path(r"D:\LiDAR\LP")
     idirs = [str(entry) for entry in path.iterdir() if entry.is_dir()]
 
-    idirs = [r"D:\LiDAR\LP\LP02"]
+    idirs = [r"D:\LiDAR\LP\LP25"]
 
     # app = QtWidgets.QApplication(sys.argv)
     # app.setStyle(QtWidgets.QStyleFactory.create("Fusion"))
