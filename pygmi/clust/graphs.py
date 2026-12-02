@@ -110,6 +110,8 @@ class PlotRaster(ContextModule):
 
         """
         self.mmc.custom_resize = True
+        self.mmc.data = data1
+
         fig = self.mmc.figure
         fig.clear()
         axes = fig.add_subplot(111, label="Map")
@@ -134,7 +136,7 @@ class PlotRaster(ContextModule):
             lbls = None
 
         if len(vals) > 1:
-            cbar = self.mmc.set_colorbar(axes, csp, boundaries=bnds, label="Class")
+            cbar = self.mmc.set_colorbar(axes, csp, boundaries=bnds)
             cbar.set_ticks(vals, labels=lbls)
 
         self.mmc.set_map_axes(axes, data1.crs)
@@ -367,6 +369,7 @@ class PlotMembership(ContextModule):
 
         """
         self.mmc.custom_resize = True
+
         fig = self.mmc.figure
         fig.clear()
         axes = fig.add_subplot(111)
@@ -382,7 +385,7 @@ class PlotMembership(ContextModule):
         )
 
         self.mmc.set_map_axes(axes, data1.crs)
-        self.mmc.set_colorbar(axes, rdata)
+        self.mmc.set_colorbar(axes, rdata, label="Probability")
         self.mmc.draw_idle()
 
 
@@ -675,7 +678,7 @@ def _testfn():
 
     dat = DM.outdata
 
-    tmp2 = PlotRaster()
+    tmp2 = PlotMembership()
     tmp2.indata = dat
     tmp2.run()
 

@@ -132,18 +132,32 @@ class CustomToolbar(NavigationToolbar2QT):
     def change_map(self):
         """Refresh plot."""
         self.dlg.crs = self.crs
+        self.dlg.is_section = self.canvas.is_section
 
         if self.canvas.has_colorbar:
-            self.dlg.dsb_cbar_pad.setEnabled(True)
-            self.dlg.sb_cbar_aspect.setEnabled(True)
+            self.dlg.gbox_cbar.setVisible(True)
         else:
-            self.dlg.dsb_cbar_pad.setEnabled(False)
-            self.dlg.sb_cbar_aspect.setEnabled(False)
+            self.dlg.gbox_cbar.setVisible(False)
+
+        if self.canvas.cbar_units_disable is True:
+            self.dlg.le_cbar_units.setVisible(False)
+            self.dlg.lbl_cbar_units.setVisible(False)
+        else:
+            self.dlg.le_cbar_units.setVisible(True)
+            self.dlg.lbl_cbar_units.setVisible(True)
+
+        if self.canvas.data is not None:
+            self.dlg.le_cbar_units.setText(self.canvas.data.units)
+            self.canvas.cbar_units = self.canvas.data.units
 
         success = self.dlg.settings()
 
         if not success:
             return
+
+        if self.canvas.data is not None:
+            self.canvas.data.units = str(self.dlg.le_cbar_units.text())
+        self.canvas.cbar_units = str(self.dlg.le_cbar_units.text())
 
         self.canvas.show_north_arrow = self.dlg.cb_northarrow.isChecked()
         self.canvas.show_scalebar = self.dlg.cb_scalebar.isChecked()
@@ -156,6 +170,7 @@ class CustomToolbar(NavigationToolbar2QT):
         self.canvas.cbar_pad = self.dlg.dsb_cbar_pad.value()
         self.canvas.cbar_aspect = self.dlg.sb_cbar_aspect.value()
         self.canvas.cbar_loc = self.dlg.cmb_cbar_loc.currentText()
+        self.canvas.minorticks = self.dlg.cb_minorticks.isChecked()
 
         self.canvas.xticks = 10
         self.canvas.yticks = 10
@@ -189,6 +204,7 @@ class CanvasModule(FigureCanvasQTAgg):
         self.resize_timer.timeout.connect(self._delayed_resize)
         self.custom_resize = False
         self.has_colorbar = False
+        self.is_section = False
 
         self._pending_size = None
         self.show_north_arrow = False
@@ -204,6 +220,11 @@ class CanvasModule(FigureCanvasQTAgg):
         self.cbar_pad = 0.2
         self.cbar_aspect = 20
         self.cbar_loc = "Right"
+        self.cbar_units = ""
+        self.cbar_units_disable = False
+        self.minorticks = False
+
+        self.data = None
 
     def resizeEvent(
         self,
@@ -262,6 +283,7 @@ class CanvasModule(FigureCanvasQTAgg):
             self.xbottom,
             self.yleft,
             self.yright,
+            self.minorticks,
         )
 
         if self.show_scalebar is True:
@@ -301,13 +323,19 @@ class CanvasModule(FigureCanvasQTAgg):
             location = "bottom"
             cax = axes.inset_axes([0.0, -self.cbar_pad, 1.0, 1.0 / self.cbar_aspect])
 
+        if label is not None:
+            self.cbar_units = label
+            self.cbar_units_disable = True
+        if self.data is not None:
+            self.cbar_units = self.data.units
+
         cbar = fig.colorbar(
             mappable,
             cax=cax,
             format=frm,
             location=location,
             boundaries=boundaries,
-            label=label,
+            label=self.cbar_units,
         )
 
         return cbar
@@ -318,6 +346,7 @@ class CanvasModule(FigureCanvasQTAgg):
         mappable: ScalarMappable,
         cdat: np.ma.MaskedArray | NDArray,
         lbls: list[str] | None = None,
+        label: str | None = None,
     ):
         """
         Set discrete colour bar.
@@ -334,6 +363,11 @@ class CanvasModule(FigureCanvasQTAgg):
             Tick labels, by default None.
         """
         self.has_colorbar = True
+        if label is not None:
+            self.cbar_units = label
+            self.cbar_units_disable = True
+        if self.data is not None:
+            self.cbar_units = self.data.units
 
         if self.cbar_loc == "Right":
             location = "right"
@@ -344,7 +378,9 @@ class CanvasModule(FigureCanvasQTAgg):
             location = "bottom"
             cax = axes.inset_axes([0.0, -self.cbar_pad, 1.0, 1.0 / self.cbar_aspect])
 
-        cbar = discrete_colorbar(axes, cax, mappable, cdat, lbls, location)
+        cbar = discrete_colorbar(
+            axes, cax, mappable, cdat, lbls, location, self.cbar_units
+        )
 
         return cbar
 
@@ -375,6 +411,7 @@ class MapSettings(BasicModule):
             'AXIS["Northing",NORTH]]'
         )
 
+        self.cb_minorticks = QtWidgets.QCheckBox("Display minor ticks")
         self.cb_northarrow = QtWidgets.QCheckBox("Display north arrow")
         self.cb_scalebar = QtWidgets.QCheckBox("Display scale bar")
         self.cb_degrees = QtWidgets.QCheckBox("Use degrees on axis")
@@ -390,6 +427,13 @@ class MapSettings(BasicModule):
         self.dsb_cbar_pad = QtWidgets.QDoubleSpinBox()
         self.sb_cbar_aspect = QtWidgets.QSpinBox()
         self.cmb_cbar_loc = QtWidgets.QComboBox()
+        self.gbox_other = QtWidgets.QGroupBox("Other Properties")
+        self.gbox_cbar = QtWidgets.QGroupBox("Colour Bar Properties")
+
+        self.le_cbar_units = QtWidgets.QLineEdit()
+        self.lbl_cbar_units = QtWidgets.QLabel("Dataset Units:")
+
+        self.is_section = False
 
         self.setupui()
 
@@ -397,14 +441,12 @@ class MapSettings(BasicModule):
         """Set up UI."""
         gl_main = QtWidgets.QGridLayout(self)
 
-        gbox_cbar = QtWidgets.QGroupBox("Colour Bar Properties")
-        gl_cbar = QtWidgets.QGridLayout(gbox_cbar)
+        gl_cbar = QtWidgets.QGridLayout(self.gbox_cbar)
 
         gbox_axes = QtWidgets.QGroupBox("Axes Properties")
         gl_axes = QtWidgets.QGridLayout(gbox_axes)
 
-        gbox_other = QtWidgets.QGroupBox("Other Properties")
-        gl_other = QtWidgets.QGridLayout(gbox_other)
+        gl_other = QtWidgets.QGridLayout(self.gbox_other)
 
         line = QtWidgets.QFrame()
         line.setFrameShape(QtWidgets.QFrame.Shape.HLine)
@@ -424,8 +466,6 @@ class MapSettings(BasicModule):
         self.dsb_cbar_pad.setMaximum(1.0)
         self.sb_cbar_aspect.setValue(20)
         self.sb_cbar_aspect.setMinimum(1)
-        self.dsb_cbar_pad.setEnabled(False)
-        self.sb_cbar_aspect.setEnabled(False)
         self.cmb_cbar_loc.addItems(["Right", "Below"])
         # self.buttonbox.htmlfile = "raster.dm.layerstack"
         self.buttonbox.helpdocs.hide()
@@ -438,6 +478,7 @@ class MapSettings(BasicModule):
         self.cb_xtop.setChecked(True)
         self.cb_yleft.setChecked(True)
         self.cb_yright.setChecked(True)
+        self.cb_minorticks.setChecked(False)
 
         self.setWindowTitle("Map Properties")
 
@@ -447,6 +488,8 @@ class MapSettings(BasicModule):
         gl_cbar.addWidget(self.sb_cbar_aspect, 2, 1, 1, 1)
         gl_cbar.addWidget(lbl_cbar_loc, 3, 0, 1, 1)
         gl_cbar.addWidget(self.cmb_cbar_loc, 3, 1, 1, 1)
+        gl_cbar.addWidget(self.lbl_cbar_units, 4, 0, 1, 1)
+        gl_cbar.addWidget(self.le_cbar_units, 4, 1, 1, 1)
 
         gl_axes.addWidget(self.cb_degrees, 1, 0, 1, 2)
         gl_axes.addWidget(self.cb_metres, 2, 0, 1, 2)
@@ -458,13 +501,14 @@ class MapSettings(BasicModule):
         gl_axes.addWidget(self.sb_xticks, 7, 1, 1, 1)
         gl_axes.addWidget(self.cb_yticks, 8, 0, 1, 1)
         gl_axes.addWidget(self.sb_yticks, 8, 1, 1, 1)
+        gl_axes.addWidget(self.cb_minorticks, 9, 0, 1, 2)
 
         gl_other.addWidget(self.cb_northarrow, 1, 0, 1, 2)
         gl_other.addWidget(self.cb_scalebar, 2, 0, 1, 2)
 
         gl_main.addWidget(gbox_axes, 13, 0, 2, 1)
-        gl_main.addWidget(gbox_cbar, 13, 1, 1, 1)
-        gl_main.addWidget(gbox_other, 14, 1, 1, 1)
+        gl_main.addWidget(self.gbox_cbar, 13, 1, 1, 1)
+        gl_main.addWidget(self.gbox_other, 14, 1, 1, 1)
         gl_main.addWidget(self.buttonbox, 15, 0, 1, 2)
 
     def settings(
@@ -492,12 +536,26 @@ class MapSettings(BasicModule):
             self.cb_metres.setDisabled(True)
             self.cb_scalebar.setChecked(False)
             self.cb_scalebar.setDisabled(True)
+
         if self.crs.is_engineering:
             self.cb_degrees.setChecked(False)
             self.cb_degrees.setDisabled(True)
             self.cb_metres.setChecked(True)
             self.cb_metres.setDisabled(True)
             self.cb_scalebar.setDisabled(False)
+
+        if self.is_section is True:
+            self.gbox_other.setHidden(True)
+            self.cb_xtop.setHidden(True)
+            self.cb_xbottom.setHidden(True)
+            self.cb_yleft.setHidden(True)
+            self.cb_yright.setHidden(True)
+        else:
+            self.gbox_other.setHidden(False)
+            self.cb_xtop.setHidden(False)
+            self.cb_xbottom.setHidden(False)
+            self.cb_yleft.setHidden(False)
+            self.cb_yright.setHidden(False)
 
         tmp = self.exec()
 
@@ -556,6 +614,7 @@ def discrete_colorbar(
     cdat: np.ma.MaskedArray | NDArray,
     lbls: list[str] | None = None,
     location: str = "right",
+    label: str | None = None,
 ) -> Colorbar | None:
     """
     Plot colour bar using discrete colours for a small range of values.
@@ -615,6 +674,9 @@ def discrete_colorbar(
             cbar.ax.set_xticklabels(lbls)
         else:
             cbar.ax.set_xticklabels(vals)
+
+    if label is not None:
+        cbar.set_label(label)
 
     return cbar
 
@@ -710,6 +772,7 @@ def set_axes(
     xbottom: bool = True,
     yleft: bool = True,
     yright: bool = True,
+    minorticks: bool = False,
 ):
     """
     Set the axes.
@@ -757,12 +820,16 @@ def set_axes(
     ax.set_aspect("equal")
     ax.yaxis.tick_right()
     ax.tick_params(axis="y", labelrotation=90)
-    ax.ticklabel_format(style="plain", axis="both", useOffset=False)
+    # ax.yaxis.set_major_formatter(ScalarFormatter())
+    # ax.ticklabel_format(style="plain", axis="both", useOffset=False)
     ax.set_xlabel("")
     ax.set_ylabel("")
     ax.xaxis.set_major_formatter(frm)
     ax.yaxis.set_major_formatter(frm)
     ax.set_label("Map")
+
+    if minorticks is True:
+        ax.minorticks_on()
 
     xmin, xmax = ax.get_xlim()
     ymin, ymax = ax.get_ylim()
@@ -827,6 +894,10 @@ def set_axes(
     )
 
     ylabels_dd(secax1, crs, xmin, num=yticks)
+
+    if minorticks is True:
+        secax.minorticks_on()
+        secax1.minorticks_on()
 
 
 def xlabels_dd(ax: Axes, crs: CRS, y: float, pad=15, num=10):
@@ -1028,6 +1099,7 @@ def set_scale(
     ax: Axes,
     crs: CRS | None,
     showlog: Callable[..., None] = print,
+    bar: dict | None = None,
 ):
     """
     Set the north arrow and the scale bar.
@@ -1056,11 +1128,17 @@ def set_scale(
         return
 
     if not crs.is_geographic:
+        if bar is None:
+            bar = {"projection": crs}
+        else:
+            bar = {"projection": crs} | bar
+
         scale_bar(
             ax,
             location="upper left",
             style="ticks",
-            bar={"projection": crs},
+            bar=bar,
+            labels={"style": "first_last"},
             text={"fontsize": 7},
             aob={"bbox_to_anchor": (0.05, -0.05), "bbox_transform": ax.transAxes},
         )

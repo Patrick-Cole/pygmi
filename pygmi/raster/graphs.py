@@ -38,7 +38,7 @@ menu. The following are supported:
 import numpy as np
 import pyvista as pv
 from matplotlib import colors
-from matplotlib.ticker import SymmetricalLogLocator
+from matplotlib.ticker import MaxNLocator
 from numpy.typing import NDArray
 from PySide6 import QtCore, QtWidgets
 from pyvistaqt import QtInteractor
@@ -333,8 +333,8 @@ class PlotRaster(ContextModule):
         cols = [i.dataid for i in data]
         self.cmb_update(self.cmb_1, cols)
 
-        if data[0].metadata["Raster"]["Section"] is False:
-            self.mpl_toolbar.add_map_btn(self.change_band, data[0].crs)
+        self.mmc.is_section = data[0].metadata["Raster"]["Section"]
+        self.mpl_toolbar.add_map_btn(self.change_band, data[0].crs)
 
         self.change_band()
         self.show()
@@ -353,7 +353,7 @@ class PlotRaster(ContextModule):
         Parameters
         ----------
         data1
-            Raster dataset to be used in contouring
+            Raster dataset to be used in plot.
         cmap
             Matplotlib colormap description
         plotlog
@@ -388,11 +388,7 @@ class PlotRaster(ContextModule):
             )
         elif plotlog is True:
             if data1.data.min() <= 0:
-                # norm = None
                 norm = colors.AsinhNorm(linear_width=lthres)
-                # self.showlog(
-                #     "Taking log not possible, you have values less than or equal to 0."
-                # )
             else:
                 norm = colors.LogNorm()
             rdata = imshow(
@@ -416,9 +412,7 @@ class PlotRaster(ContextModule):
         rdata.set(label="Raster Display")
 
         if not data1.isrgb:
-            cbar = self.mmc.set_colorbar(axes, rdata)
-
-            cbar.set_label(data1.units)
+            self.mmc.set_colorbar(axes, rdata)  # , label=data1.units)
 
         if is_section is True:
             axes.set_xlabel("Distance")
@@ -433,6 +427,10 @@ class PlotRaster(ContextModule):
             axes.xaxis.set_major_formatter(frm)
             axes.yaxis.set_major_formatter(frm)
             axes.set_aspect(aspect)
+            axes.xaxis.set_major_locator(MaxNLocator(nbins=self.mmc.xticks))
+            axes.yaxis.set_major_locator(MaxNLocator(nbins=self.mmc.yticks))
+            if self.mmc.minorticks is True:
+                axes.minorticks_on()
         else:
             self.mmc.set_map_axes(axes, data1.crs)
 
@@ -915,8 +913,8 @@ def _testfn():
 
     ifile = r"D:\workdata\PyGMI Test Data\Raster\testdata.tif"
     # ifile = r"D:\workdata\PyGMI Test Data\Raster\landscape.tif"
-    # ifile = r"D:\UBC_Files\section.tif"
-    # ifile = r"D:\workdata\PyGMI Test Data\Raster\small.tif"
+    ifile = r"D:\UBC_Files\section.tif"
+    ifile = r"D:\workdata\PyGMI Test Data\Raster\small.tif"
 
     app = QtWidgets.QApplication(sys.argv)
     app.setStyle(QtWidgets.QStyleFactory.create("Fusion"))

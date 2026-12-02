@@ -59,7 +59,8 @@ class MainWidget(QtWidgets.QMainWindow):
         self.outdata = {}
         self.parent = parent
         self.lmod1 = LithModel()  # actual model
-        self.is_import = False
+        self.is_import = True
+        self.ifile = ""
 
         # General
         self.txtmsg = ""

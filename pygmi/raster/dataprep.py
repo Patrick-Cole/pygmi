@@ -1532,6 +1532,8 @@ def mosaic(
     res: float | None = None,
     ifiles: list[str] | None = None,
     resampling: str = "nearest",
+    bandidlen: int | None = None,
+    dxy: float | None = None,
 ) -> list[Data] | bool | None:
     """
     Merge files with different numbers of bands and/or band order.
@@ -1659,7 +1661,7 @@ def mosaic(
     # Start Merge
     bandlist = []
     for i in indata:
-        bandlist.append(i.dataid)
+        bandlist.append(i.dataid[:bandidlen])
 
     bandlist = list(set(bandlist))
 
@@ -1691,7 +1693,7 @@ def mosaic(
         datetime = None
 
         for i in piter(indata):
-            if i.dataid != dataid and singleband is False:
+            if i.dataid[:bandidlen] != dataid and singleband is False:
                 continue
             metadata = i.metadata
             datetime = i.datetime
@@ -1714,8 +1716,11 @@ def mosaic(
 
             if i2 is None:
                 continue
+            if dxy is not None:
+                i2 = lstack(i2, dxy=dxy)
 
             i2 = i2[0]
+            i2.dataid = dataid
 
             if i2.crs != crs:
                 src_height, src_width = i2.data.shape
@@ -1736,7 +1741,7 @@ def mosaic(
                 i2.data = i2.data.astype(forcetype)
 
             if shifttomedian:
-                mval = np.ma.median(i2.data)
+                mval = np.ma.median(i2.data).astype(i2.data.dtype)
             else:
                 mval = 0
             allmval.append(mval)
@@ -1771,7 +1776,7 @@ def mosaic(
 
             if nodata is None and np.issubdtype(i2.data.dtype, np.floating):
                 nodata = 1.0e20
-            elif nodata is None:
+            elif nodata is None and not np.issubdtype(i2.data.dtype, np.uint8):
                 nodata = -99999
 
             if i2.data.dtype == np.float32:
@@ -1832,7 +1837,7 @@ def mosaic(
 
         datmos = datmos.squeeze()
         datmos = np.ma.masked_equal(datmos, nodata)
-        datmos = datmos + np.median(allmval)
+        datmos = datmos + np.median(allmval).astype(datmos.dtype)
         outdat.append(numpy_to_pygmi(datmos, dataid=dataid))
         outdat[-1].set_transform(transform=otrans)
         outdat[-1].crs = crs
@@ -2037,22 +2042,39 @@ def _testfn():
 def _testmosaic():
     """Test."""
     import sys
+    from pathlib import Path
+
+    from pygmi.raster.iodefs import export_raster
 
     idir = r"D:\WorkData\PyGMI Test Data\Raster\mosaic"
-    # idir = r"D:\Workdata\Mosaic"
-    # dat = {}
+    idir = r"D:\LiDAR\Keanu\NC30"
 
-    app = QtWidgets.QApplication(sys.argv)
-    app.setStyle(QtWidgets.QStyleFactory.create("Fusion"))
+    path = Path(r"D:\LiDAR\LP")
+    idirs = [str(entry) for entry in path.iterdir() if entry.is_dir()]
 
-    tmp = DataMerge()
-    tmp.le_idirlist.setText(idir)
-    tmp.idir = idir
-    # tmp.indata["Raster"] = dat
-    tmp.settings()
+    idirs = [r"D:\LiDAR\LP\LP02"]
 
-    # mosaic(dat, idir=idir, method="merge_median_last", resampling="cubic_spline")
+    # app = QtWidgets.QApplication(sys.argv)
+    # app.setStyle(QtWidgets.QStyleFactory.create("Fusion"))
+
+    # tmp = DataMerge()
+    # tmp.le_idirlist.setText(idir)
+    # tmp.idir = idir
+    # # tmp.indata["Raster"] = dat
+    # tmp.settings()
+
+    for idir in idirs:
+        dat = {}
+
+        outdat = mosaic(
+            dat, idir=idir, method="first", resampling="nearest", bandidlen=6, dxy=0.25
+        )
+        ofile = idir + "rgb.tif"
+        outdat = [i for i in outdat if i.dataid in ["Band 1", "Band 2", "Band 3"]]
+        export_raster(ofile, outdat, compression="DEFLATE")
+
+    print("Finished!")
 
 
 if __name__ == "__main__":
-    _testfn()
+    _testmosaic()

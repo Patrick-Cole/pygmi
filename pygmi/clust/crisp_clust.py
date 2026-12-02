@@ -432,6 +432,7 @@ def crispclust(
         i.nodata = data[0].nodata
         i.set_transform(transform=data[0].transform)
         i.crs = data[0].crs
+        i.units = "Class"
 
     showlog(f"Crisp Cluster complete ({cltype} {init_type})")
 

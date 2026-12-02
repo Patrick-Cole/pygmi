@@ -617,7 +617,8 @@ def lstack(
             dat2[-1].metadata = data.metadata
             dat2[-1].data = dat2[-1].data + doffset
 
-            data.data[data.data == 0] = data.nodata
+            if data.nodata is not None:
+                data.data[data.data == 0] = data.nodata
             data.data = np.ma.masked_equal(data.data, data.nodata)
 
             if doffset != 0.0:

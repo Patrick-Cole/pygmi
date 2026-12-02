@@ -1038,7 +1038,6 @@ class PlotVector(ContextModule):
         fig.clear()
 
         axes = fig.add_subplot(111, label="map")
-        # axes = fig.add_axes([0, 0.1, 0.8, 0.8])
 
         if "LineString" in data.geom_type.iloc[0]:
             tmp = []

@@ -2205,5 +2205,30 @@ def _testfn():
     tmp.settings()
 
 
+def _testfn2():
+    """Test routine."""
+    import glob
+
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..//..")))
+    app = QtWidgets.QApplication(sys.argv)
+    app.setStyle(QtWidgets.QStyleFactory.create("Fusion"))
+
+    idir = r"D:\LiDAR\NC"
+    rfiles = glob.glob(idir + "\\*rgb.tif")
+
+    idx = 0
+
+    rfile = rfiles[idx]
+    ifile = rfile[:-7] + ".tif"
+
+    data = iodefs.get_raster(ifile)
+
+    tmp = PlotInterp()
+    tmp.indata["Raster"] = data
+    tmp.data_init()
+
+    tmp.settings()
+
+
 if __name__ == "__main__":
-    _testfn()
+    _testfn2()
