@@ -23,6 +23,5 @@ Submodules
    /autoapi/pygmi/clust/menu/index
    /autoapi/pygmi/clust/segmentation/index
    /autoapi/pygmi/clust/super_class/index
-   /autoapi/pygmi/clust/var_ratio/index
 
 

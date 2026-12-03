@@ -5,7 +5,7 @@ pygmi.mt.iodefs
 
 .. autoapi-nested-parse::
 
-   Import and export EDI data.
+   Import and export of EDI data.
 
 
 
@@ -36,30 +36,23 @@ Module Contents
 
    Import Data.
 
-   .. attribute:: ifilelist
-
-      list of input file names.
-
-      :type: list
+   :param parent: Reference to the parent routine. The default is None.
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -68,10 +61,9 @@ Module Contents
    EDI Import.
 
    :param ifiles: filenames to import
-   :type ifiles: list
 
-   :returns: **dat** -- Dataset imported
-   :rtype: EDI data.
+   :returns: Dataset imported
+   :rtype: :py:class:`dict`
 
 
 .. py:class:: ExportEDI(parent=None)
@@ -81,11 +73,7 @@ Module Contents
 
    Export Data.
 
-   .. attribute:: ofile
-
-      output file name.
-
-      :type: str
+   :param parent: Reference to the parent routine. The default is None.
 
 
    .. py:method:: run()
@@ -93,7 +81,7 @@ Module Contents
       Entry point into the routine, used to run context menu item.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -101,10 +89,7 @@ Module Contents
 
       Export to EDI format.
 
-      :param dat: dataset to export
-      :type dat: EDI Data
-
-      :rtype: None.
+      :param dict: dataset to export
 
 
 

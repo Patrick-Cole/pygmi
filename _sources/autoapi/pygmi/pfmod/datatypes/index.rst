@@ -30,131 +30,127 @@ Module Contents
 
       colour table for lithologies
 
-      :type: dictionary
+      :type: :py:class:`dictionary`
 
    .. attribute:: numx
 
       number of columns per layer in model
 
-      :type: int
+      :type: :py:class:`int`
 
    .. attribute:: numy
 
       number of rows per layer in model
 
-      :type: int):
+      :type: :py:class:`int):`
 
    .. attribute:: numz
 
       number of layers in model
 
-      :type: int
+      :type: :py:class:`int`
 
    .. attribute:: dxy
 
       dimension of cubes in the x and y directions
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: d_z
 
       dimension of cubes in the z direction
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: lith_index
 
       3D array of lithological indices.
 
-      :type: numpy array
+      :type: :py:class:`numpy array`
 
    .. attribute:: xrange
 
       minimum and maximum x coordinates
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: yrange
 
       minimum and maximum y coordinates
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: zrange
 
       minimum and maximum z coordinates
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: griddata
 
       dictionary of Data classes with raster data
 
-      :type: dictionary
+      :type: :py:class:`dictionary`
 
    .. attribute:: custprofx
 
       custom profile x coordinates
 
-      :type: dictionary
+      :type: :py:class:`dictionary`
 
    .. attribute:: custprofy
 
       custom profile y coordinates
 
-      :type: dictionary
+      :type: :py:class:`dictionary`
 
    .. attribute:: profpics
 
       profile pictures
 
-      :type: dictionary
+      :type: :py:class:`dictionary`
 
    .. attribute:: lith_list
 
       list of lithologies
 
-      :type: dictionary
+      :type: :py:class:`dictionary`
 
    .. attribute:: lith_list_reverse
 
       reverse lookup for lith_list
 
-      :type: dictionary
+      :type: :py:class:`dictionary`
 
    .. attribute:: mht
 
       height of magnetic sensor
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: ght
 
       height of gravity sensor
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: gregional
 
       gravity regional correction
 
-      :type: float
+      :type: :py:class:`float`
 
 
-   .. py:method:: lithold_to_lith(nodtm=False, pbar=None)
+   .. py:method:: lithold_to_lith(nodtm = False, pbar = None)
 
       Transfers an old lithology to the new one, using update parameters.
 
       :param nodtm: Flag for a DTM. The default is False.
-      :type nodtm: bool, optional
       :param pbar: Progressbar. The default is None.
-      :type pbar: pygmi.misc.ProgressBar, optional
-
-      :rtype: None.
 
 
 
-   .. py:method:: dtm_to_lith(pbar=None)
+   .. py:method:: dtm_to_lith(pbar = None)
 
       Assign the DTM to the model.
 
@@ -162,9 +158,6 @@ Module Contents
       are assigned a lithology of -1.
 
       :param pbar: Progressbar. The default is None.
-      :type pbar: pygmi.misc.ProgressBar, optional
-
-      :rtype: None.
 
 
 
@@ -173,18 +166,15 @@ Module Contents
       Initialize raster variables in the Data class.
 
       :param data: Masked array containing raster data.
-      :type data: numpy array
 
-      :returns: **grid** -- PyGMI raster dataset.
-      :rtype: pygmi.raster.datatypes.Data
+      :returns: PyGMI raster dataset.
+      :rtype: :py:class:`Data`
 
 
 
    .. py:method:: init_calc_grids()
 
       Initialize mag and gravity from the model.
-
-      :rtype: None.
 
 
 
@@ -194,50 +184,32 @@ Module Contents
 
       :param modified: Flag for whether the lithology has been modified. The default is
                        True.
-      :type modified: bool, optional
-
-      :rtype: None.
+      :type modified: :py:class:`bool`, *optional*
 
 
 
-   .. py:method:: update(cols, rows, layers, utlx, utly, utlz, dxy, d_z, mht=-1, ght=-1, usedtm=True, pbar=None)
+   .. py:method:: update(cols, rows, layers, utlx, utly, utlz, dxy, d_z, mht = -1, ght = -1, usedtm = True, pbar=None)
 
       Update the local variables for the LithModel class.
 
       :param cols: Number of columns per layer in model.
-      :type cols: int
       :param rows: Number of rows per layer in model.
-      :type rows: int
       :param layers: Number of layers in model.
-      :type layers: int
       :param utlx: Upper top left (NW) x coordinate.
-      :type utlx: float
       :param utly: Upper top left (NW) y coordinate.
-      :type utly: float
       :param utlz: Upper top left (NW) z coordinate.
-      :type utlz: float
       :param dxy: Dimension of cubes in the x and y directions.
-      :type dxy: float
       :param d_z: Dimension of cubes in the z direction.
-      :type d_z: float
       :param mht: Height of magnetic sensor. The default is -1.
-      :type mht: float, optional
       :param ght: Height of gravity sensor. The default is -1.
-      :type ght: float, optional
       :param usedtm: Flag to use a DTM. The default is True.
-      :type usedtm: bool, optional
       :param pbar: Progressbar. The default is None.
-      :type pbar: pygmi.misc.ProgressBar, optional
-
-      :rtype: None.
 
 
 
    .. py:method:: update_lithlist()
 
       Update lith_list from local variables.
-
-      :rtype: None.
 
 
 
@@ -247,7 +219,6 @@ Module Contents
 
       It must be run at least once before using lith_list_reverse.
 
-      :rtype: None.
 
 
 

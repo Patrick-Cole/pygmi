@@ -5,7 +5,7 @@ pygmi.vector.menu
 
 .. autoapi-nested-parse::
 
-   Vector Menu Routines.
+   Vector menu routines.
 
 
 
@@ -28,12 +28,17 @@ Module Contents
    interface. Normal as well as context menus are defined here.
 
    :param parent: Reference to MainWidget class found in main.py. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
+
+
+   .. py:method:: colselect2()
+
+      Select columns via context menu.
+
 
 
    .. py:method:: colselect()
 
-      Select bands.
+      Select columns.
 
 
 

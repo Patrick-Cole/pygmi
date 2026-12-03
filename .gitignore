@@ -20,4 +20,5 @@ gittolog.sh
 builddocs.py
 findlibs.py
 pygmi_pypi.py
+.env
 

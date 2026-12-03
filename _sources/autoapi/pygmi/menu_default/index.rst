@@ -7,7 +7,7 @@ pygmi.menu_default
 
    Default set of menus for the main interface.
 
-   It also includes the about box.
+   It also includes the about box and help button.
 
 
 
@@ -35,15 +35,12 @@ Module Contents
 
       Reference to MainWidget class found in main.py. Default is None.
 
-      :type: pygmi.main.MainWidget, optional
-
 
 .. py:class:: HelpMenu(parent=None)
 
    Widget class to call the main interface.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: about()
@@ -58,7 +55,7 @@ Module Contents
 
 
 
-.. py:class:: HelpButton(htmlfile=None)
+.. py:class:: HelpButton(htmlfile = None)
 
    Bases: :py:obj:`PySide6.QtWidgets.QPushButton`
 
@@ -68,7 +65,6 @@ Module Contents
    Convenience class to add a Help image to a pushbutton
 
    :param htmlfile: HTML help file name.
-   :type htmlfile: str
 
 
    .. py:method:: help_docs()

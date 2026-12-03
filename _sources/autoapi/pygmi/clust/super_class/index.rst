@@ -38,14 +38,13 @@ Module Contents
    Graph map widget.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: SuperClass, optional
 
 
    .. py:method:: polyint(dat)
 
       Polygon integrator.
 
-      :rtype: None.
+      :param dat: PyGMI dataset/s (pygmi.raster.datatypes.Data) in a dictionary.
 
 
 
@@ -54,9 +53,6 @@ Module Contents
       Compute initial figure.
 
       :param dat: PyGMI dataset/s (pygmi.raster.datatypes.Data) in a dictionary.
-      :type dat: dict
-
-      :rtype: None.
 
 
 
@@ -65,9 +61,6 @@ Module Contents
       Update plot.
 
       :param dat: PyGMI dataset/s (pygmi.raster.datatypes.Data) in a dictionary.
-      :type dat: dict
-
-      :rtype: None.
 
 
 
@@ -75,10 +68,7 @@ Module Contents
 
       Update plot.
 
-      :param dat: PyGMI dataset/s (pygmi.raster.datatypes.Data) in a dictionary.
-      :type dat: dict
-
-      :rtype: None.
+      :param dat: PyGMI dataset in a masked array.
 
 
 
@@ -90,42 +80,34 @@ Module Contents
    Polygon Interactor for the supervised classification tool.
 
    :param axtmp: Matplotlib axis.
-   :type axtmp: matplotlib.axes._axes.Axes
-   :param pntxy: X and Y mouse coordinates in N by 2  array.
-   :type pntxy: numpy array
+   :param pntxy: X and Y mouse coordinates in N by 2 array.
 
    .. attribute:: epsilon
 
       Epsilon tolerance for index detection.
 
-      :type: int
+      :type: :py:class:`int`
 
    .. attribute:: polyi_changed
 
       Qt signal when polygon has changed.
 
-      :type: QtCore.Signal
+      :type: :py:class:`QtCore.Signal`
 
 
-   .. py:method:: draw_callback(event=None)
+   .. py:method:: draw_callback(event = None)
 
       Draw callback.
 
       :param event: Draw event object. The default is None.
-      :type event: matplotlib.backend_bases.DrawEvent, optional
-
-      :rtype: None.
 
 
 
-   .. py:method:: new_poly(npoly=None)
+   .. py:method:: new_poly(npoly = None)
 
       Create new polygon.
 
       :param npoly: New polygon coordinates.
-      :type npoly: list or None, optional
-
-      :rtype: None.
 
 
 
@@ -134,10 +116,9 @@ Module Contents
       Get the index of vertex under point if within epsilon tolerance.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
 
-      :returns: **ind** -- Index of vertex under point.
-      :rtype: int or None
+      :returns: Index of vertex under point.
+      :rtype: :py:class:`int` or :py:obj:`None`
 
 
 
@@ -146,9 +127,6 @@ Module Contents
       Button press callback.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
@@ -157,17 +135,12 @@ Module Contents
       Button release callback.
 
       :param event: Mouse Event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
    .. py:method:: update_plots()
 
       Update plots.
-
-      :rtype: None.
 
 
 
@@ -176,9 +149,6 @@ Module Contents
       Motion notify on mouse movement.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
@@ -190,14 +160,11 @@ Module Contents
    Main supervised classification GUI.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -205,15 +172,11 @@ Module Contents
 
       Calculate new clusters.
 
-      :rtype: None.
-
 
 
    .. py:method:: class_change()
 
       Routine called when current classification choice changes.
-
-      :rtype: None.
 
 
 
@@ -221,18 +184,13 @@ Module Contents
 
       Calculate metrics.
 
-      :rtype: None.
 
 
-
-   .. py:method:: updatepoly(xycoords=None)
+   .. py:method:: updatepoly(xycoords = None)
 
       Update polygon.
 
       :param xycoords: x, y coordinates. The default is None.
-      :type xycoords: numpy array, optional
-
-      :rtype: None.
 
 
 
@@ -241,11 +199,7 @@ Module Contents
       Routine activated whenever a cell is changed.
 
       :param row: Current row.
-      :type row: int
       :param col: Current column.
-      :type col: int
-
-      :rtype: None.
 
 
 
@@ -253,12 +207,8 @@ Module Contents
 
       Routine activated whenever a row is changed.
 
-      :param current: current item.
-      :type current: QTableWidgetItem
-      :param previous: previous item.
-      :type previous: QTableWidgetItem
-
-      :rtype: None.
+      :param current: current table item.
+      :param previous: previous table item.
 
 
 
@@ -266,15 +216,11 @@ Module Contents
 
       On add polygon.
 
-      :rtype: None.
-
 
 
    .. py:method:: on_dpoly()
 
       On delete polygon.
-
-      :rtype: None.
 
 
 
@@ -282,15 +228,11 @@ Module Contents
 
       On combo to choose type of plot for data.
 
-      :rtype: None.
-
 
 
    .. py:method:: on_radio()
 
       On radiobutton to choose type of plot for data.
-
-      :rtype: None.
 
 
 
@@ -299,7 +241,7 @@ Module Contents
       Load shapefile.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -308,19 +250,18 @@ Module Contents
       Save shapefile.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -328,20 +269,18 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
-
 
 
    .. py:method:: init_classifier()
 
       Initialise classifier.
 
-      :returns: * **classifier** (*object*) -- Scikit learn classification object.
-                * **lbls** (*numpy array*) -- Class labels.
-                * **datall** (*numpy array*) -- Dataset.
-                * **X_test** (*numpy array*) -- X test dataset.
-                * **y_test** (*numpy array*) -- Y test dataset.
-                * **tlbls** (*numpy array*) -- Class labels.
+      :returns: * **classifier** (:py:class:`object`) -- Scikit learn classification object.
+                * **lbls** (:py:class:`numpy array`) -- Class labels.
+                * **datall** (:py:class:`numpy array`) -- Dataset.
+                * **X_test** (:py:class:`numpy array`) -- X test dataset.
+                * **y_test** (:py:class:`numpy array`) -- Y test dataset.
+                * **tlbls** (:py:class:`numpy array`) -- Class labels.
 
 
 
@@ -359,13 +298,10 @@ Module Contents
    depreciated. Follows http://geomalgorithms.com/a02-_lines.html
 
    :param p: Point.
-   :type p: numpy array
    :param s0: Start of segment.
-   :type s0: numpy array
    :param s1: End of segment.
-   :type s1: numpy array
 
    :returns: Distance of point to segment.
-   :rtype: numpy array
+   :rtype: :py:class:`ndarray`
 
 

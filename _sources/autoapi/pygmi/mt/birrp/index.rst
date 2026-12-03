@@ -66,23 +66,17 @@ Module Contents
 
       Set up UI.
 
-      :rtype: None.
-
 
 
    .. py:method:: importbirrp()
 
       Import a BIRRP config file.
 
-      :rtype: None.
-
 
 
    .. py:method:: runbirrp()
 
       Save and runs a birrp config file.
-
-      :rtype: None.
 
 
 
@@ -91,9 +85,7 @@ Module Contents
       Get filename for a component.
 
       :param widget: widget whose text is set to filename..
-      :type widget: widget
-
-      :rtype: None.
+      :type widget: :py:class:`widget`
 
 
 
@@ -101,15 +93,11 @@ Module Contents
 
       Value of nar changed.
 
-      :rtype: None.
-
 
 
    .. py:method:: nfil_changed()
 
       Value of nfil changed.
-
-      :rtype: None.
 
 
 
@@ -118,9 +106,7 @@ Module Contents
       Value of imode changed.
 
       :param indx: Index.
-      :type indx: int
-
-      :rtype: None.
+      :type indx: :py:class:`int`
 
 
 
@@ -128,15 +114,11 @@ Module Contents
 
       Value of jmode changed.
 
-      :rtype: None.
-
 
 
    .. py:method:: nout_changed()
 
       Value of nout changed.
-
-      :rtype: None.
 
 
 
@@ -145,15 +127,13 @@ Module Contents
       Show a row within a widget.
 
       :param row: Row number.
-      :type row: int
+      :type row: :py:class:`int`
       :param label: Row label.
-      :type label: str
+      :type label: :py:class:`str`
       :param widget: Qt widget.
-      :type widget: Qt widget.
+      :type widget: :py:class:`Qt widget.`
       :param lay: Form Layout.
-      :type lay: QtWidgets.QFormLayout
-
-      :rtype: None.
+      :type lay: :py:class:`QtWidgets.QFormLayout`
 
 
 
@@ -162,31 +142,27 @@ Module Contents
       Remove a row.
 
       :param widget: Qt widget.
-      :type widget: Qt widget.
+      :type widget: :py:class:`Qt widget.`
       :param lay: Form Layout.
-      :type lay: QtWidgets.QFormLayout
-
-      :rtype: None.
+      :type lay: :py:class:`QtWidgets.QFormLayout`
 
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
+      :type nodialog: :py:class:`bool`, *optional*
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 

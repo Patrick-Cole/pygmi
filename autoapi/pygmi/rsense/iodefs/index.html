@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pygmi.rsense.iodefs &#8212; PyGMI 3.3.0.0 documentation</title>
+    <title>pygmi.rsense.iodefs &#8212; PyGMI 3.3.1.0 documentation</title>
   
   
   
@@ -16,32 +16,36 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f6912064"></script>
+    <script src="../../../../_static/documentation_options.js?v=0a4b1588"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/pygmi/rsense/iodefs/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -49,14 +53,19 @@
     <link rel="prev" title="pygmi.rsense.hyperspec" href="../hyperspec/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.3.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
 <style>
 .parent {
   zindex: 1;
@@ -98,21 +107,12 @@
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
       method="get">
@@ -120,7 +120,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -128,15 +127,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -145,7 +188,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -170,7 +214,7 @@
   
   
   
-    <p class="title logo__title">PyGMI 3.3.0.0 documentation</p>
+    <p class="title logo__title">PyGMI 3.3.1.0 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -184,8 +228,7 @@
           
           
           
-          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -223,15 +266,11 @@
 </ul></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <ul class="current nav bd-sidenav">
@@ -249,7 +288,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.norm.html">Normalisation/Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.grad.html">Gradients</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.visibility.html">Visibility Calculation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.cont.html">Continuation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.layerstack.html">Layer Stack and Resampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.mosaic.html">Dataset Mosaic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.reproj.html">Dataset Reprojection</a></li>
@@ -320,18 +358,16 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../em.dm.tdem1dinv.html">TDEM 1D Inversion</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../gravity.html">Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.import.html">Import CG-5 or CG-6 Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.process.html">Process Gravity Data</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mag.html">Magnetics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.asig.html">Analytic Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.rtp.html">Reduction to the Pole</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.match.html">Matched Filtering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../maggrv.html">Magnetics and Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.rtp.html">Reduction to the Pole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.asig.html">Analytic Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.cont.html">Continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.match.html">Matched Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.importgravity.html">Import CG-5 or CG-6 Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.processgravity.html">Process Gravity Data</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mt.html">Magnetotellurics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -422,7 +458,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../clust/menu/index.html">pygmi.clust.menu</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/segmentation/index.html">pygmi.clust.segmentation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/super_class/index.html">pygmi.clust.super_class</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../clust/var_ratio/index.html">pygmi.clust.var_ratio</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../em/index.html">pygmi.em</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -430,21 +465,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../../em/tdem/index.html">pygmi.em.tdem</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../grav/index.html">pygmi.grav</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/dataprep/index.html">pygmi.grav.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/iodefs/index.html">pygmi.grav.iodefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/menu/index.html">pygmi.grav.menu</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../mag/index.html">pygmi.mag</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/dataprep/index.html">pygmi.mag.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/igrf/index.html">pygmi.mag.igrf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/matchedfilt/index.html">pygmi.mag.matchedfilt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/menu/index.html">pygmi.mag.menu</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/tiltdepth/index.html">pygmi.mag.tiltdepth</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../maggrv/index.html">pygmi.maggrv</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/dataprep/index.html">pygmi.maggrv.dataprep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/gravproc/index.html">pygmi.maggrv.gravproc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/igrf/index.html">pygmi.maggrv.igrf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/iodefs/index.html">pygmi.maggrv.iodefs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/matchedfilt/index.html">pygmi.maggrv.matchedfilt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/menu/index.html">pygmi.maggrv.menu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/tiltdepth/index.html">pygmi.maggrv.tiltdepth</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../main/index.html">pygmi.main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../maps/index.html">pygmi.maps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../menu_default/index.html">pygmi.menu_default</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../misc/index.html">pygmi.misc</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../mt/index.html">pygmi.mt</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -464,10 +496,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/mvis3d/index.html">pygmi.pfmod.mvis3d</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfinvert/index.html">pygmi.pfmod.pfinvert</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod/index.html">pygmi.pfmod.pfmod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_mext/index.html">pygmi.pfmod.pfmod_mext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_param/index.html">pygmi.pfmod.pfmod_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_prof/index.html">pygmi.pfmod.pfmod_prof</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/show_table/index.html">pygmi.pfmod.show_table</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_mext/index.html">pygmi.pfmod.tab_mext</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_param/index.html">pygmi.pfmod.tab_param</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_prof/index.html">pygmi.pfmod.tab_prof</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../raster/index.html">pygmi.raster</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -520,8 +552,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../test/index.html">pygmi.test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_cluster/index.html">pygmi.test.test_cluster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_gravity/index.html">pygmi.test.test_gravity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_mag/index.html">pygmi.test.test_mag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../test/test_maggrv/index.html">pygmi.test.test_maggrv</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_pfmod/index.html">pygmi.test.test_pfmod</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_raster/index.html">pygmi.test.test_raster</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_rsense/index.html">pygmi.test.test_rsense</a></li>
@@ -552,9 +583,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -637,7 +673,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -651,25 +687,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -691,7 +726,7 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
@@ -770,7 +805,7 @@ document.write(`
                   
   <section id="module-pygmi.rsense.iodefs">
 <span id="pygmi-rsense-iodefs"></span><h1>pygmi.rsense.iodefs<a class="headerlink" href="#module-pygmi.rsense.iodefs" title="Link to this heading">#</a></h1>
-<p>Import remote sensing data.</p>
+<p>Import and export of remote sensing data.</p>
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
@@ -813,10 +848,10 @@ document.write(`
 <tr class="row-even"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.files_to_rastermeta" title="pygmi.rsense.iodefs.files_to_rastermeta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">files_to_rastermeta</span></code></a>(allfiles[, piter, showlog])</p></td>
 <td><p>Import files to a RasterMeta item.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_data" title="pygmi.rsense.iodefs.get_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_data</span></code></a>(ifile, *[, piter, showlog, tnames, metaonly, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_data" title="pygmi.rsense.iodefs.get_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_data</span></code></a>(ifile[, piter, showlog, tnames, metaonly, bounds])</p></td>
 <td><p>Load a raster dataset off the disk using the rasterio libraries.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_from_rastermeta" title="pygmi.rsense.iodefs.get_from_rastermeta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_from_rastermeta</span></code></a>(ldata, *[, piter, showlog, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_from_rastermeta" title="pygmi.rsense.iodefs.get_from_rastermeta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_from_rastermeta</span></code></a>(ldata[, piter, showlog, tnames, ...])</p></td>
 <td><p>Import data from a RasterMeta item.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_emit" title="pygmi.rsense.iodefs.get_emit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_emit</span></code></a>(ifile[, piter, showlog, tnames, metaonly])</p></td>
@@ -837,7 +872,7 @@ document.write(`
 <tr class="row-even"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_sentinel1" title="pygmi.rsense.iodefs.get_sentinel1"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_sentinel1</span></code></a>(ifile[, piter, showlog, tnames, metaonly])</p></td>
 <td><p>Get Sentinel-1 Data.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_sentinel2" title="pygmi.rsense.iodefs.get_sentinel2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_sentinel2</span></code></a>(ifile, *[, piter, showlog, tnames, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_sentinel2" title="pygmi.rsense.iodefs.get_sentinel2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_sentinel2</span></code></a>(ifile[, piter, showlog, tnames, ...])</p></td>
 <td><p>Get Sentinel-2 Data.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#pygmi.rsense.iodefs.get_sentinel2_metadata" title="pygmi.rsense.iodefs.get_sentinel2_metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_sentinel2_metadata</span></code></a>(ifile)</p></td>
@@ -886,18 +921,13 @@ document.write(`
 <p>Import Data GUI - Interfaces with rasterio routines.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportData.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportData.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -906,13 +936,13 @@ document.write(`
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -921,17 +951,20 @@ document.write(`
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportData.get_sfile">
 <span class="sig-name descname"><span class="pre">get_sfile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportData.get_sfile" title="Link to this definition">#</a></dt>
 <dd><p>Get the satellite filename.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if successful, False otherwise.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportData.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportData.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -945,7 +978,7 @@ document.write(`
 to be used by other routines.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -954,7 +987,7 @@ to be used by other routines.</p>
 <dd><p>Input directory.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -963,11 +996,6 @@ to be used by other routines.</p>
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportBatch.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportBatch.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -976,13 +1004,13 @@ to be used by other routines.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -991,28 +1019,29 @@ to be used by other routines.</p>
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportBatch.get_sfile">
 <span class="sig-name descname"><span class="pre">get_sfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodialog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportBatch.get_sfile" title="Link to this definition">#</a></dt>
 <dd><p>Get the satellite filenames.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if successful, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportBatch.setsensor">
 <span class="sig-name descname"><span class="pre">setsensor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportBatch.setsensor" title="Link to this definition">#</a></dt>
 <dd><p>Set the sensor band data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportBatch.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportBatch.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1024,18 +1053,13 @@ to be used by other routines.</p>
 <p>GUI import Sentinel 5P data and export to shapefile.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportSentinel5P.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportSentinel5P.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1044,13 +1068,13 @@ to be used by other routines.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1059,33 +1083,18 @@ to be used by other routines.</p>
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportSentinel5P.clipchoice">
 <span class="sig-name descname"><span class="pre">clipchoice</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportSentinel5P.clipchoice" title="Link to this definition">#</a></dt>
 <dd><p>Choose clip style.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportSentinel5P.loadshp">
 <span class="sig-name descname"><span class="pre">loadshp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportSentinel5P.loadshp" title="Link to this definition">#</a></dt>
 <dd><p>Load shapefile filename.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ImportSentinel5P.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ImportSentinel5P.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1094,10 +1103,10 @@ to be used by other routines.</p>
 <dd><p>Get 5P metadata.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>meta</strong> – Dictionary containing metadata.</p>
+<dd class="field-odd"><p>Dictionary containing metadata.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dictionary</p>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1108,13 +1117,13 @@ to be used by other routines.</p>
 <dd><p>Get 5P data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>meta</strong> (<em>Dictionary</em>) – Dictionary containing metadata.</p>
+<dd class="field-odd"><p><strong>meta</strong> (<em>dict</em>) – Dictionary containing metadata.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>gdf</strong> – geopandas dataframe.</p>
+<dd class="field-even"><p>GeoPandas dataframe.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>DataFrame</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1128,43 +1137,25 @@ to be used by other routines.</p>
 <p>GUI to export Raster File List.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ExportBatch.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ExportBatch.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ExportBatch.click_ternary">
 <span class="sig-name descname"><span class="pre">click_ternary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ExportBatch.click_ternary" title="Link to this definition">#</a></dt>
 <dd><p>Click ternary event.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.ExportBatch.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.ExportBatch.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if successful, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>bool</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1179,10 +1170,7 @@ to be used by other routines.</p>
 <dd><p>Get output directory.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>odir</strong> (<em>str</em><em>, </em><em>optional</em>) – Output directory submitted for testing. The default is ‘’.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
+<dd class="field-odd"><p><strong>odir</strong> (<em>str</em>) – Output directory submitted for testing. The default is ‘’.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1198,14 +1186,14 @@ to be used by other routines.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dat</strong> (<a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – PyGMI raster dataset</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>out</strong> – PyGMI raster dataset</p>
+<dd class="field-even"><p>PyGMI raster dataset</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1216,13 +1204,13 @@ to be used by other routines.</p>
 <dd><p>Consolidate ASTER files from a file list, getting rid of extra files.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>flist</strong> (<em>list</em>) – List of filenames.</p>
+<dd class="field-odd"><p><strong>flist</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – List of all filenames.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>flist</strong> – List of filenames.</p>
+<dd class="field-even"><p>List of consolidated filenames.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1236,14 +1224,14 @@ to be used by other routines.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>lon</strong> (<em>float</em>) – Longitude.</p></li>
-<li><p><strong>lat</strong> (<em>float</em>) – latitude.</p></li>
+<li><p><strong>lat</strong> (<em>float</em>) – Latitude.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>epsg_code</strong> – EPSG code.</p>
+<dd class="field-even"><p>EPSG code.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1255,39 +1243,36 @@ to be used by other routines.</p>
 <p>From K3–rnc: <a class="reference external" href="https://stackoverflow.com/questions/7684333/converting-xml-to-dictionary-using-elementtree">https://stackoverflow.com/questions/7684333/converting-xml-to-dictionary-using-elementtree</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>t</strong> (<em>Elementtree</em>) – Root.</p>
+<dd class="field-odd"><p><strong>t</strong> (<em>xml.etree.ElementTree</em>) – Root.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>d</strong> – Dictionary of ElementTree items.</p>
+<dd class="field-even"><p>Dictionary of ElementTree items.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dictionary</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.export_batch">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">export_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">odir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filt</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">otype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sunfile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.export_batch" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">export_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">odir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filt</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">otype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sunfile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.export_batch" title="Link to this definition">#</a></dt>
 <dd><p>Export a batch of files directly from satellite format to disk.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>indata</strong> (<em>dictionary</em>) – Dictionary containing ‘RasterFileList’ as one of its keys.</p></li>
+<li><p><strong>indata</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>list</em><em>]</em>) – Dictionary containing ‘RasterFileList’ as one of its keys.</p></li>
 <li><p><strong>odir</strong> (<em>str</em>) – Output Directory.</p></li>
-<li><p><strong>filt</strong> (<em>str</em>) – type of file to export.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. the default is None.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>otype</strong> (<em>str</em>) – output type of file, regular or RGB ternary (with possible sunshading)</p></li>
-<li><p><strong>sunfile</strong> (<em>str</em>) – either a filename of an external file to be used for sunshading, or an
+<li><p><strong>filt</strong> (<em>str</em>) – Type of file to export.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. the default is None.</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>otype</strong> (<em>str</em><em> | </em><em>None</em>) – Output type of file, regular or RGB ternary (with possible sunshading)</p></li>
+<li><p><strong>sunfile</strong> (<em>str</em><em> | </em><em>None</em>) – Either a filename of an external file to be used for sunshading, or an
 existing band name. the default is None.</p></li>
 <li><p><strong>cell</strong> (<em>float</em>) – Between 1 and 100 - controls sunshade detail. The default is 25.</p></li>
 <li><p><strong>alpha</strong> (<em>float</em>) – How much incident light is reflected (0 to 1). The default is .75.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1299,230 +1284,233 @@ existing band name. the default is None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>allfiles</strong> (<em>list</em>) – List of filenames.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is iter.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>allfiles</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – List of filenames.</p></li>
+<li><p><strong>piter</strong> – Progress bar iterable. Default is iter.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><ul class="simple">
-<li><p><strong>bands</strong> (<em>dict</em>) – Bands</p></li>
-<li><p><strong>tnames</strong> (<em>dict</em>) – Sensor types</p></li>
-<li><p><strong>filelist</strong> (<em>list</em>) – List of RasterMeta data.</p></li>
+<li><p><strong>bands</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>) – Bands</p></li>
+<li><p><strong>tnames</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>) – Sensor types</p></li>
+<li><p><strong>filelist</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>) – List of RasterMeta data.</p></li>
 </ul>
 </p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[dict[str, list], dict[str, list], list[str]]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_data">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_data" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_data" title="Link to this definition">#</a></dt>
 <dd><p>Load a raster dataset off the disk using the rasterio libraries.</p>
 <p>It returns the data in a PyGMI data object.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
-<li><p><strong>bounds</strong> (<em>tuple</em>) – Bounds of data to import as (left, bottom, right, top)</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>bounds</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>] </em><em>| </em><em>None</em>) – Bounds of data to import as (left, bottom, right, top)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – Dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_from_rastermeta">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_from_rastermeta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ldata</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_from_rastermeta" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_from_rastermeta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ldata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_from_rastermeta" title="Link to this definition">#</a></dt>
 <dd><p>Import data from a RasterMeta item.</p>
 <p>For convenience a Data object is also accepted as input.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ldata</strong> (<a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.RasterMeta" title="pygmi.raster.datatypes.RasterMeta"><em>RasterMeta</em></a><em> or </em><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – RasterMeta item.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the files. The default is False.</p></li>
-<li><p><strong>bounds</strong> (<em>tuple</em>) – Bounds of data to import as (left, bottom, right, top)</p></li>
+<li><p><strong>ldata</strong> (<a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.RasterMeta" title="pygmi.raster.datatypes.RasterMeta"><em>pygmi.raster.datatypes.RasterMeta</em></a><em> | </em><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – RasterMeta or Data item.</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the files. The default is False.</p></li>
+<li><p><strong>bounds</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>] </em><em>| </em><em>None</em>) – Bounds of data to import as (left, bottom, right, top)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – List of data.</p>
+<dd class="field-even"><p>List of Data</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list  of <a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_emit">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_emit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_emit" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_emit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_emit" title="Link to this definition">#</a></dt>
 <dd><p>Get EMIT Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_modisv6">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_modisv6</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_modisv6" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_modisv6</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_modisv6" title="Link to this definition">#</a></dt>
 <dd><p>Get MODIS v006 data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_landsat">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_landsat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifilet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_landsat" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_landsat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifilet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_landsat" title="Link to this definition">#</a></dt>
 <dd><p>Get Landsat Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifilet</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifilet</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – PyGMI raster dataset</p>
+<dd class="field-even"><p>Dataset imported.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_worldview">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_worldview</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifilet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_worldview" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_worldview</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifilet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_worldview" title="Link to this definition">#</a></dt>
 <dd><p>Get WorldView Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifilet</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifilet</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – PyGMI raster dataset</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_hyperion">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_hyperion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_hyperion" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_hyperion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_hyperion" title="Link to this definition">#</a></dt>
 <dd><p>Get Hyperion Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – PyGMI raster dataset</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_sentinel1">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_sentinel1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_sentinel1" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_sentinel1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_sentinel1" title="Link to this definition">#</a></dt>
 <dd><p>Get Sentinel-1 Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_sentinel2">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_sentinel2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_sentinel2" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_sentinel2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_sentinel2" title="Link to this definition">#</a></dt>
 <dd><p>Get Sentinel-2 Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
-<li><p><strong>bounds</strong> (<em>tuple</em>) – Bounds of data to import as (left, bottom, right, top)</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>bounds</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>] </em><em>| </em><em>None</em>) – Bounds of data to import as (left, bottom, right, top)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1536,79 +1524,79 @@ existing band name. the default is None.</p></li>
 <dd class="field-odd"><p><strong>ifile</strong> (<em>str</em>) – Input filename.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>meta</strong> – Output metadata.</p>
+<dd class="field-even"><p>Output metadata.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dictionary</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_spot">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_spot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_spot" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_spot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_spot" title="Link to this definition">#</a></dt>
 <dd><p>Get Spot DIMAP Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_aster_zip">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_zip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_zip" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_zip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_zip" title="Link to this definition">#</a></dt>
 <dd><p>Get ASTER zip Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_aster_tif">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_tif</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifiles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_tif" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_tif</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifiles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_tif" title="Link to this definition">#</a></dt>
 <dd><p>Get ASTER tif Data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifiles</strong> (<em>str</em>) – Filenames to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1622,57 +1610,57 @@ existing band name. the default is None.</p></li>
 <dd class="field-odd"><p><strong>ifile</strong> (<em>str</em>) – Input filename.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>meta</strong> – Output metadata.</p>
+<dd class="field-even"><p>Output metadata.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dictionary</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_aster_hdf">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_hdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_hdf" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_hdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_hdf" title="Link to this definition">#</a></dt>
 <dd><p>Get ASTER hdf Data.</p>
 <p>This function needs the original filename to extract the date.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.rsense.iodefs.get_aster_ged">
-<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_ged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_ged" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.rsense.iodefs.</span></span><span class="sig-name descname"><span class="pre">get_aster_ged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ifile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metaonly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.rsense.iodefs.get_aster_ged" title="Link to this definition">#</a></dt>
 <dd><p>Get ASTER GED data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifile</strong> (<em>str</em>) – filename to import</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
-<li><p><strong>tnames</strong> (<em>list</em><em>, </em><em>optional</em>) – list of band names to import, in order. The default is None.</p></li>
-<li><p><strong>metaonly</strong> (<em>bool</em><em>, </em><em>optional</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
+<li><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>tnames</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of band names to import, in order. The default is None.</p></li>
+<li><p><strong>metaonly</strong> (<em>bool</em>) – Retrieve only the metadata for the file. The default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1701,13 +1689,13 @@ Geolocation_Longitude_Description: Longitude
 ASTER_GDEM_ASTGDEM_Description: ASTER GDEM resampled to NAALSED</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ifile</strong> (<em>str</em>) – filename to import</p>
+<dd class="field-odd"><p><strong>ifile</strong> (<em>str</em>) – Filename to import</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – dataset imported</p>
+<dd class="field-even"><p>Dataset imported</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster Data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1719,21 +1707,21 @@ ASTER_GDEM_ASTGDEM_Description: ASTER GDEM resampled to NAALSED</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dat</strong> (<em>list</em><em> of </em><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – PyGMI Data.</p></li>
-<li><p><strong>sunfile</strong> (<em>str</em><em>, </em><em>optional</em>) – Sunshading band or filename. The default is None.</p></li>
-<li><p><strong>clippercl</strong> (<em>float</em><em>, </em><em>optional</em>) – Lower clip percentage for colour bar. The default is 1.</p></li>
-<li><p><strong>clippercu</strong> (<em>float</em><em>, </em><em>optional</em>) – Upper clip percentage for colour bar. The default is 1.</p></li>
-<li><p><strong>cell</strong> (<em>float</em><em>, </em><em>optional</em>) – Between 1 and 100 - controls sunshade detail. The default is 25.</p></li>
-<li><p><strong>alpha</strong> (<em>float</em><em>, </em><em>optional</em>) – How much incident light is reflected (0 to 1). The default is .75.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. Default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Routine to show text messages. The default is print.</p></li>
+<li><p><strong>dat</strong> (<em>list</em><em>[</em><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – PyGMI Data list.</p></li>
+<li><p><strong>sunfile</strong> (<em>str</em><em> | </em><em>None</em>) – Sunshading band or filename. The default is None.</p></li>
+<li><p><strong>clippercl</strong> (<em>float</em>) – Lower clip percentage for colour bar. The default is 1.</p></li>
+<li><p><strong>clippercu</strong> (<em>float</em>) – Upper clip percentage for colour bar. The default is 1.</p></li>
+<li><p><strong>cell</strong> (<em>float</em>) – Between 1 and 100 - controls sunshade detail. The default is 25.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – How much incident light is reflected (0 to 1). The default is .75.</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. Default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Routine to show text messages. The default is print.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>newimg</strong> – list of PyGMI data.</p>
+<dd class="field-even"><p>List of PyGMI data.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of pygmi.raster.datatypes.Data.</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1747,16 +1735,16 @@ output filenames to avoid names getting too long.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dat</strong> (<em>list</em><em> of </em><em>pygmi.raster.datatypes.Data.</em>) – List of PyGMI data.</p></li>
+<li><p><strong>dat</strong> (<em>list</em><em>[</em><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – List of PyGMI data.</p></li>
 <li><p><strong>odir</strong> (<em>str</em>) – Output directory.</p></li>
-<li><p><strong>otype</strong> (<em>str</em><em>, </em><em>optional.</em>) – Output file type. Default is None.</p></li>
+<li><p><strong>otype</strong> (<em>str</em><em> | </em><em>None</em>) – Output file type. Default is None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ofile</strong> – Output file name.</p>
+<dd class="field-even"><p>Output file name.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1767,13 +1755,13 @@ output filenames to avoid names getting too long.</p>
 <dd><p>Make sure all UTM labels are for southern hemisphere.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>dat</strong> (<em>list</em><em> of </em><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – List of Data.</p>
+<dd class="field-odd"><p><strong>dat</strong> (<em>list</em><em>[</em><a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – List of Data</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – List of Data.</p>
+<dd class="field-even"><p>List of Data</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../../raster/datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1817,15 +1805,17 @@ output filenames to avoid names getting too long.</p>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
@@ -1939,8 +1929,8 @@ By Patrick Cole
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

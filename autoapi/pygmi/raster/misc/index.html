@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pygmi.raster.misc &#8212; PyGMI 3.3.0.0 documentation</title>
+    <title>pygmi.raster.misc &#8212; PyGMI 3.3.1.0 documentation</title>
   
   
   
@@ -16,32 +16,36 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f6912064"></script>
+    <script src="../../../../_static/documentation_options.js?v=0a4b1588"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/pygmi/raster/misc/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -49,14 +53,19 @@
     <link rel="prev" title="pygmi.raster.menu" href="../menu/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.3.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
 <style>
 .parent {
   zindex: 1;
@@ -98,21 +107,12 @@
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
       method="get">
@@ -120,7 +120,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -128,15 +127,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -145,7 +188,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -170,7 +214,7 @@
   
   
   
-    <p class="title logo__title">PyGMI 3.3.0.0 documentation</p>
+    <p class="title logo__title">PyGMI 3.3.1.0 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -184,8 +228,7 @@
           
           
           
-          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -223,15 +266,11 @@
 </ul></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <ul class="current nav bd-sidenav">
@@ -249,7 +288,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.norm.html">Normalisation/Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.grad.html">Gradients</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.visibility.html">Visibility Calculation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.cont.html">Continuation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.layerstack.html">Layer Stack and Resampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.mosaic.html">Dataset Mosaic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.reproj.html">Dataset Reprojection</a></li>
@@ -320,18 +358,16 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../em.dm.tdem1dinv.html">TDEM 1D Inversion</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../gravity.html">Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.import.html">Import CG-5 or CG-6 Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.process.html">Process Gravity Data</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mag.html">Magnetics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.asig.html">Analytic Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.rtp.html">Reduction to the Pole</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.match.html">Matched Filtering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../maggrv.html">Magnetics and Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.rtp.html">Reduction to the Pole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.asig.html">Analytic Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.cont.html">Continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.match.html">Matched Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.importgravity.html">Import CG-5 or CG-6 Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.processgravity.html">Process Gravity Data</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mt.html">Magnetotellurics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -422,7 +458,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../clust/menu/index.html">pygmi.clust.menu</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/segmentation/index.html">pygmi.clust.segmentation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/super_class/index.html">pygmi.clust.super_class</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../clust/var_ratio/index.html">pygmi.clust.var_ratio</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../em/index.html">pygmi.em</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -430,21 +465,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../../em/tdem/index.html">pygmi.em.tdem</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../grav/index.html">pygmi.grav</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/dataprep/index.html">pygmi.grav.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/iodefs/index.html">pygmi.grav.iodefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/menu/index.html">pygmi.grav.menu</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../mag/index.html">pygmi.mag</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/dataprep/index.html">pygmi.mag.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/igrf/index.html">pygmi.mag.igrf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/matchedfilt/index.html">pygmi.mag.matchedfilt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/menu/index.html">pygmi.mag.menu</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/tiltdepth/index.html">pygmi.mag.tiltdepth</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../maggrv/index.html">pygmi.maggrv</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/dataprep/index.html">pygmi.maggrv.dataprep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/gravproc/index.html">pygmi.maggrv.gravproc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/igrf/index.html">pygmi.maggrv.igrf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/iodefs/index.html">pygmi.maggrv.iodefs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/matchedfilt/index.html">pygmi.maggrv.matchedfilt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/menu/index.html">pygmi.maggrv.menu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/tiltdepth/index.html">pygmi.maggrv.tiltdepth</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../main/index.html">pygmi.main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../maps/index.html">pygmi.maps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../menu_default/index.html">pygmi.menu_default</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../misc/index.html">pygmi.misc</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../mt/index.html">pygmi.mt</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -464,10 +496,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/mvis3d/index.html">pygmi.pfmod.mvis3d</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfinvert/index.html">pygmi.pfmod.pfinvert</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod/index.html">pygmi.pfmod.pfmod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_mext/index.html">pygmi.pfmod.pfmod_mext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_param/index.html">pygmi.pfmod.pfmod_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_prof/index.html">pygmi.pfmod.pfmod_prof</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/show_table/index.html">pygmi.pfmod.show_table</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_mext/index.html">pygmi.pfmod.tab_mext</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_param/index.html">pygmi.pfmod.tab_param</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_prof/index.html">pygmi.pfmod.tab_prof</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="../index.html">pygmi.raster</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -520,8 +552,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../test/index.html">pygmi.test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_cluster/index.html">pygmi.test.test_cluster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_gravity/index.html">pygmi.test.test_gravity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_mag/index.html">pygmi.test.test_mag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../test/test_maggrv/index.html">pygmi.test.test_maggrv</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_pfmod/index.html">pygmi.test.test_pfmod</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_raster/index.html">pygmi.test.test_raster</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_rsense/index.html">pygmi.test.test_rsense</a></li>
@@ -552,9 +583,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -637,7 +673,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -651,25 +687,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -691,13 +726,14 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.aspect2"><code class="docutils literal notranslate"><span class="pre">aspect2()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.check_dataid"><code class="docutils literal notranslate"><span class="pre">check_dataid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.currentshader"><code class="docutils literal notranslate"><span class="pre">currentshader()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.cut_raster"><code class="docutils literal notranslate"><span class="pre">cut_raster()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.fill_nd_closest"><code class="docutils literal notranslate"><span class="pre">fill_nd_closest()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.histcomp"><code class="docutils literal notranslate"><span class="pre">histcomp()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.histeq"><code class="docutils literal notranslate"><span class="pre">histeq()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.img2rgb"><code class="docutils literal notranslate"><span class="pre">img2rgb()</span></code></a></li>
@@ -736,22 +772,25 @@ document.write(`
 <tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.misc.cut_raster" title="pygmi.raster.misc.cut_raster"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cut_raster</span></code></a>(data, ibnd[, showlog, deepcopy])</p></td>
 <td><p>Cut a raster dataset.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.misc.histcomp" title="pygmi.raster.misc.histcomp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">histcomp</span></code></a>(img[, perc, uperc])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.misc.fill_nd_closest" title="pygmi.raster.misc.fill_nd_closest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fill_nd_closest</span></code></a>(arr)</p></td>
+<td><p>Fill array using closest value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.misc.histcomp" title="pygmi.raster.misc.histcomp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">histcomp</span></code></a>(img[, perc, uperc])</p></td>
 <td><p>Histogram Compaction.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.misc.histeq" title="pygmi.raster.misc.histeq"><code class="xref py py-obj docutils literal notranslate"><span class="pre">histeq</span></code></a>(img[, nbrbins])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.misc.histeq" title="pygmi.raster.misc.histeq"><code class="xref py py-obj docutils literal notranslate"><span class="pre">histeq</span></code></a>(img[, nbrbins])</p></td>
 <td><p>Histogram Equalization.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.misc.img2rgb" title="pygmi.raster.misc.img2rgb"><code class="xref py py-obj docutils literal notranslate"><span class="pre">img2rgb</span></code></a>(img[, cbar])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.misc.img2rgb" title="pygmi.raster.misc.img2rgb"><code class="xref py py-obj docutils literal notranslate"><span class="pre">img2rgb</span></code></a>(img[, cbar])</p></td>
 <td><p>Image to RGB.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.misc.lstack" title="pygmi.raster.misc.lstack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lstack</span></code></a>(dat, *[, piter, dxy, showlog, commonmask, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.misc.lstack" title="pygmi.raster.misc.lstack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lstack</span></code></a>(dat, *[, piter, dxy, showlog, commonmask, ...])</p></td>
 <td><p>Layer stack datasets found in a single PyGMI data object.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.misc.norm2" title="pygmi.raster.misc.norm2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">norm2</span></code></a>(dat[, datmin, datmax])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.misc.norm2" title="pygmi.raster.misc.norm2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">norm2</span></code></a>(dat[, datmin, datmax])</p></td>
 <td><p>Normalise array vector between 0 and 1.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.misc.norm255" title="pygmi.raster.misc.norm255"><code class="xref py py-obj docutils literal notranslate"><span class="pre">norm255</span></code></a>(dat)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.misc.norm255" title="pygmi.raster.misc.norm255"><code class="xref py py-obj docutils literal notranslate"><span class="pre">norm255</span></code></a>(dat)</p></td>
 <td><p>Normalise array vector between 1 and 255.</p></td>
 </tr>
 </tbody>
@@ -766,15 +805,18 @@ document.write(`
 <dd><p>Aspect of a dataset.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<em>numpy MxN array</em>) – input data used for the aspect calculation</p>
+<dd class="field-odd"><p><strong>data</strong> (<em>numpy.typing.NDArray</em>) – Input data used for the aspect calculation</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><ul class="simple">
-<li><p><strong>adeg</strong> (<em>numpy masked array</em>) – aspect in degrees</p></li>
-<li><p><strong>dzdx</strong> (<em>numpy array</em>) – gradient in x direction</p></li>
-<li><p><strong>dzdy</strong> (<em>numpy array</em>) – gradient in y direction</p></li>
+<li><p><strong>adeg</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>) – aspect in degrees</p></li>
+<li><p><strong>dzdx</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>) – gradient in x direction</p></li>
+<li><p><strong>dzdy</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>) – gradient in y direction</p></li>
 </ul>
 </p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[numpy.ma.MaskedArray, numpy.typing.NDArray, numpy.typing.NDArray]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -785,13 +827,13 @@ document.write(`
 <dd><p>Check dataid for duplicates and renames where necessary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>out</strong> (<em>list</em><em> of </em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – PyGMI raster data.</p>
+<dd class="field-odd"><p><strong>out</strong> (<em>list</em><em>[</em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – PyGMI raster data.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>out</strong> – PyGMI raster data.</p>
+<dd class="field-even"><p>PyGMI raster data.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -803,7 +845,7 @@ document.write(`
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>numpy array</em>) – Dataset to be shaded.</p></li>
+<li><p><strong>data</strong> (<em>numpy.typing.NDArray</em><em> | </em><em>numpy.ma.MaskedArray</em>) – Dataset to be shaded.</p></li>
 <li><p><strong>cell</strong> (<em>float</em>) – between 1 and 100 - controls sunshade detail.</p></li>
 <li><p><strong>theta</strong> (<em>float</em>) – sun elevation (also called g in code below)</p></li>
 <li><p><strong>phi</strong> (<em>float</em>) – azimuth</p></li>
@@ -811,15 +853,10 @@ document.write(`
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><p><strong>R</strong> – array containing the shaded results.</p>
-<p>self.phi = -np.pi/4.
-self.theta = np.pi/4.
-self.cell = 100.
-self.alpha = .0</p>
-</p>
+<dd class="field-even"><p>array containing the shaded results.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">MaskedArray</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -831,17 +868,34 @@ self.alpha = .0</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>list</em><em> of </em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – PyGMI Dataset</p></li>
-<li><p><strong>ibnd</strong> (<em>str</em><em> or </em><em>GeoDataFrame</em><em>, or </em><em>tuple</em><em> of </em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data.bounds" title="pygmi.raster.datatypes.Data.bounds"><em>bounds</em></a>) – shapefile or GeoDataFrame used to cut data.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Function for printing text. The default is print.</p></li>
-<li><p><strong>deepcopy</strong> (<em>bool</em>) – Make a copy of the data array before use.</p></li>
+<li><p><strong>data</strong> (<em>list</em><em>[</em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – Input PyGMI Dataset</p></li>
+<li><p><strong>ibnd</strong> (<em>str</em><em> | </em><em>geopandas.GeoDataFrame</em><em> | </em><em>tuple</em>) – shapefile or GeoDataFrame or tuple of bounds used to cut data.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Function for printing text. The default is print.</p></li>
+<li><p><strong>deepcopy</strong> (<em>bool</em>) – Make a copy of the data array before use, by default True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>data</strong> – PyGMI Dataset</p>
+<dd class="field-even"><p>Cut version of Dataset</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pygmi.raster.misc.fill_nd_closest">
+<span class="sig-prename descclassname"><span class="pre">pygmi.raster.misc.</span></span><span class="sig-name descname"><span class="pre">fill_nd_closest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.misc.fill_nd_closest" title="Link to this definition">#</a></dt>
+<dd><p>Fill array using closest value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>arr</strong> (<em>numpy.ma.MaskedArray</em>) – Input array.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Filled array.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NDArray</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -855,20 +909,23 @@ representation of the data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>img</strong> (<em>numpy array</em>) – data to compact</p></li>
+<li><p><strong>img</strong> (<em>numpy.ma.MaskedArray</em>) – data to compact</p></li>
 <li><p><strong>perc</strong> (<em>float</em>) – percentage of histogram to clip. If uperc is not None, then this is
 the lower percentage, default is 5.</p></li>
-<li><p><strong>uperc</strong> (<em>float</em>) – upper percentage to clip. If uperc is None, then it is set to the
+<li><p><strong>uperc</strong> (<em>float</em><em> | </em><em>None</em>) – upper percentage to clip. If uperc is None, then it is set to the
 same value as perc, default is None</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><ul class="simple">
-<li><p><strong>img2</strong> (<em>numpy array</em>) – compacted array</p></li>
-<li><p><strong>svalue</strong> (<em>float</em>) – Start value</p></li>
-<li><p><strong>evalue</strong> (<em>float</em>) – End value</p></li>
+<li><p><strong>img2</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">MaskedArray</span></code>) – compacted array</p></li>
+<li><p><strong>svalue</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Start value</p></li>
+<li><p><strong>evalue</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – End value</p></li>
 </ul>
 </p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[numpy.ma.MaskedArray, float, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -883,15 +940,15 @@ data at a point. It bins the data equally - flattening the distribution.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>img</strong> (<em>numpy array</em>) – input data to be equalised</p></li>
-<li><p><strong>nbrbins</strong> (<em>integer</em>) – number of bins to be used in the calculation, default is 32768</p></li>
+<li><p><strong>img</strong> (<em>numpy.ma.MaskedArray</em>) – input data to be equalised</p></li>
+<li><p><strong>nbrbins</strong> (<em>int</em>) – number of bins to be used in the calculation, default is 32768</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>im2</strong> – output data</p>
+<dd class="field-even"><p>output data</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">MaskedArray</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -904,44 +961,44 @@ data at a point. It bins the data equally - flattening the distribution.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>img</strong> (<em>numpy array</em>) – array to be converted to rgba image.</p></li>
-<li><p><strong>cbar</strong> (<em>matplotlib colour map</em>) – colormap to apply to the image, default is jet.</p></li>
+<li><p><strong>img</strong> (<em>numpy.typing.NDArray</em>) – array to be converted to rgba image.</p></li>
+<li><p><strong>cbar</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">colour</span> <span class="pre">map</span></code>) – colormap to apply to the image, default is jet.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>im2</strong> – output rgba image</p>
+<dd class="field-even"><p>Output RGBA image.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.raster.misc.lstack">
-<span class="sig-prename descclassname"><span class="pre">pygmi.raster.misc.</span></span><span class="sig-name descname"><span class="pre">lstack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dat</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dxy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">commonmask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">masterid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodeepcopy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resampling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'nearest'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkdataid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.misc.lstack" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.raster.misc.</span></span><span class="sig-name descname"><span class="pre">lstack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dat</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ProgressBarText().iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dxy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">commonmask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">masterid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodeepcopy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resampling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cubic_spline'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkdataid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.misc.lstack" title="Link to this definition">#</a></dt>
 <dd><p>Layer stack datasets found in a single PyGMI data object.</p>
 <p>The aim is to ensure that all datasets have the same number of rows and
 columns.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dat</strong> (<em>list</em><em> of </em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – data object which stores datasets</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterator. The default is None.</p></li>
-<li><p><strong>dxy</strong> (<em>float</em><em>, </em><em>optional</em>) – Cell size. The default is None.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Display information. The default is print.</p></li>
-<li><p><strong>commonmask</strong> (<em>bool</em><em>, </em><em>optional</em>) – Create a common mask for all bands. The default is False.</p></li>
-<li><p><strong>masterid</strong> (<em>str</em><em>, </em><em>optional</em>) – ID of master dataset. The default is None.</p></li>
+<li><p><strong>dat</strong> (<em>list</em><em>[</em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – data object which stores datasets</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterator. The default is None.</p></li>
+<li><p><strong>dxy</strong> (<em>float</em><em> | </em><em>None</em>) – Cell size. The default is None.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Display information. The default is print.</p></li>
+<li><p><strong>commonmask</strong> (<em>bool</em>) – Create a common mask for all bands. The default is False.</p></li>
+<li><p><strong>masterid</strong> (<em>str</em><em> | </em><em>None</em>) – ID of master dataset. The default is None.</p></li>
 <li><p><strong>nodeepcopy</strong> (<em>bool</em>) – Flag to avoid making a copy of the input data, by default False.</p></li>
 <li><p><strong>resampling</strong> (<em>str</em>) – The resampling to be used on output date. The default is ‘nearest’.</p></li>
 <li><p><strong>checkdataid</strong> (<em>bool</em>) – Check to make sure there are no duplicate data ids. The default is True</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>out</strong> – data object which stores datasets</p>
+<dd class="field-even"><p>list of raster data.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -953,16 +1010,16 @@ columns.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dat</strong> (<em>numpy array</em>) – array to be normalised</p></li>
-<li><p><strong>datmin</strong> (<em>float</em>) – data minimum, default is None</p></li>
-<li><p><strong>datmax</strong> (<em>float</em>) – data maximum, default is None</p></li>
+<li><p><strong>dat</strong> (<em>numpy.ma.MaskedArray</em>) – array to be normalised</p></li>
+<li><p><strong>datmin</strong> (<em>float</em><em> | </em><em>None</em>) – data minimum, default is None</p></li>
+<li><p><strong>datmax</strong> (<em>float</em><em> | </em><em>None</em>) – data maximum, default is None</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>out</strong> – normalised array</p>
+<dd class="field-even"><p>normalised array</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array of floats</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">MaskedArray</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -973,13 +1030,13 @@ columns.</p>
 <dd><p>Normalise array vector between 1 and 255.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>dat</strong> (<em>numpy array</em>) – array to be normalised.</p>
+<dd class="field-odd"><p><strong>dat</strong> (<em>numpy.typing.NDArray</em>) – array to be normalised.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>out</strong> – normalised array</p>
+<dd class="field-even"><p>normalised array</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array of 8 bit integers</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">8</span> <span class="pre">bit</span> <span class="pre">integers</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1023,21 +1080,24 @@ columns.</p>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.aspect2"><code class="docutils literal notranslate"><span class="pre">aspect2()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.check_dataid"><code class="docutils literal notranslate"><span class="pre">check_dataid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.currentshader"><code class="docutils literal notranslate"><span class="pre">currentshader()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.cut_raster"><code class="docutils literal notranslate"><span class="pre">cut_raster()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.fill_nd_closest"><code class="docutils literal notranslate"><span class="pre">fill_nd_closest()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.histcomp"><code class="docutils literal notranslate"><span class="pre">histcomp()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.histeq"><code class="docutils literal notranslate"><span class="pre">histeq()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.misc.img2rgb"><code class="docutils literal notranslate"><span class="pre">img2rgb()</span></code></a></li>
@@ -1094,8 +1154,8 @@ By Patrick Cole
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

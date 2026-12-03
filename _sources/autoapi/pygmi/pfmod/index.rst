@@ -23,9 +23,9 @@ Submodules
    /autoapi/pygmi/pfmod/mvis3d/index
    /autoapi/pygmi/pfmod/pfinvert/index
    /autoapi/pygmi/pfmod/pfmod/index
+   /autoapi/pygmi/pfmod/pfmod_mext/index
+   /autoapi/pygmi/pfmod/pfmod_param/index
+   /autoapi/pygmi/pfmod/pfmod_prof/index
    /autoapi/pygmi/pfmod/show_table/index
-   /autoapi/pygmi/pfmod/tab_mext/index
-   /autoapi/pygmi/pfmod/tab_param/index
-   /autoapi/pygmi/pfmod/tab_prof/index
 
 

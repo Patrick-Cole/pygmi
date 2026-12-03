@@ -5,7 +5,7 @@ pygmi.raster.ginterp
 
 .. autoapi-nested-parse::
 
-   Raster Data Display.
+   Raster data display.
 
    This is the raster data display module.  This module allows for the
    display of raster data in a variety of modes, as well as the export of that
@@ -45,155 +45,149 @@ Module Contents
 
    .. attribute:: htype
 
-      string indicating the histogram stretch to apply to the data
+      String indicating the histogram stretch to apply to the data
 
-      :type: str
-
-   .. attribute:: hstype
-
-      string indicating the histogram stretch to apply to the sun data
-
-      :type: str
+      :type: :py:class:`str`
 
    .. attribute:: cbar
 
-      colour map to be used for pseudo colour bars
+      Colour map to be used for pseudo colour bars
 
-      :type: matplotlib colour map
+      :type: :py:class:`matplotlib colour map`
 
    .. attribute:: data
 
-      list of PyGMI raster data objects - used for colour images
+      List of PyGMI raster data objects - used for colour images
 
-      :type: list of pygmi.raster.datatypes.Data
+      :type: :py:class:`list` of :py:class:`Data`
 
    .. attribute:: sdata
 
-      list of PyGMI raster data objects - used for shaded images
+      List of PyGMI raster data objects - used for shaded images
 
-      :type: list of pygmi.raster.datatypes.Data
+      :type: :py:class:`list` of :py:class:`Data`
 
    .. attribute:: gmode
 
-      string containing the graphics mode - Contour, Ternary, Sunshade,
+      String containing the graphics mode - Contour, Ternary, Sunshade,
       Single Colour Map.
 
-      :type: str
+      :type: :py:class:`str`
 
    .. attribute:: argb
 
-      list of matplotlib subplots. There are up to three.
+      List of matplotlib subplots. There are up to three.
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: hhist
 
-      matplotlib hist associated with argb
+      Matplotlib hist associated with argb
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: hband
 
-      list of strings containing the band names to be used.
+      List of strings containing the band names to be used.
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: htxt
 
-      list of strings associated with hhist, denoting a raster value (where
+      List of strings associated with hhist, denoting a raster value (where
       mouse is currently hovering over on image)
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: image
 
-      imshow instance - this is the primary way of displaying an image.
+      Imshow instance - this is the primary way of displaying an image.
 
-      :type: imshow
+      :type: :py:class:`imshow`
 
    .. attribute:: cnt
 
-      contour instance - used for the contour image
+      Contour instance - used for the contour image
 
-      :type: matplotlib contour
+      :type: :py:class:`matplotlib contour`
 
    .. attribute:: cntf
 
-      contourf instance - used for the contour image
+      Contourf instance - used for the contour image
 
-      :type: matplotlib contourf
+      :type: :py:class:`matplotlib contourf`
 
    .. attribute:: background
 
-      image bounding box - used in blitting
+      Image bounding box - used in blitting
 
-      :type: matplotlib bounding box
+      :type: :py:class:`matplotlib bounding box`
 
    .. attribute:: bbox_hist_red
 
-      red histogram bounding box
+      Red histogram bounding box
 
-      :type: matplotlib bounding box
+      :type: :py:class:`matplotlib bounding box`
 
    .. attribute:: bbox_hist_green
 
-      green histogram bounding box
+      Green histogram bounding box
 
-      :type: matplotlib bounding box
+      :type: :py:class:`matplotlib bounding box`
 
    .. attribute:: bbox_hist_blue
 
-      blue histogram bounding box
+      Blue histogram bounding box
 
-      :type: matplotlib bounding box
+      :type: :py:class:`matplotlib bounding box`
 
    .. attribute:: axes
 
-      axes for the plot
+      Axes for the plot
 
-      :type: matplotlib axes
+      :type: :py:class:`matplotlib axes`
 
    .. attribute:: pinit
 
-      calculated with aspect - used in sunshading
+      Calculated with aspect - used in sunshading
 
-      :type: numpy array
+      :type: :py:class:`numpy array`
 
    .. attribute:: qinit
 
-      calculated with aspect - used in sunshading
+      Calculated with aspect - used in sunshading
 
-      :type: numpy array
+      :type: :py:class:`numpy array`
 
    .. attribute:: phi
 
-      azimuth (sunshading)
+      Azimuth (sunshading)
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: theta
 
-      sun elevation (sunshading)
+      Sun elevation (sunshading)
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: cell
 
       between 1 and 100 - controls sunshade detail.
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: alpha
 
-      how much incident light is reflected (0 to 1)
+      How much incident light is reflected (0 to 1)
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: kval
 
       k value for CMYK mode
 
-      :type: float
+      :type: :py:class:`float`
 
 
    .. py:method:: revent(event)
@@ -201,17 +195,12 @@ Module Contents
       Resize event.
 
       :param event: Resize event.
-      :type event: matplotlib.backend_bases.ResizeEvent
-
-      :rtype: None.
 
 
 
-   .. py:method:: init_graph()
+   .. py:method:: init_graph(interp='auto')
 
       Initialize the graph.
-
-      :rtype: None.
 
 
 
@@ -220,9 +209,7 @@ Module Contents
       Mouse is moving over canvas.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
+      :type event: :py:class:`MouseEvent`
 
 
 
@@ -230,15 +217,11 @@ Module Contents
 
       Update contours.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_graph()
 
       Update plot.
-
-      :rtype: None.
 
 
 
@@ -247,24 +230,21 @@ Module Contents
       Update the rgb histograms.
 
       :param zval: Data values.
-      :type zval: numpy array
 
-      :returns: **bnum** -- Bin numbers.
-      :rtype: list
-
+      :returns: List of bin numbers.
+      :rtype: :py:class:`list`
 
 
-   .. py:method:: update_hist_single(zval=None, hno=0)
+
+   .. py:method:: update_hist_single(zval = None, hno = 0)
 
       Update the colour on a single histogram.
 
       :param zval: Data value.
-      :type zval: float
       :param hno: Histogram number. The default is 0.
-      :type hno: int, optional
 
-      :returns: **binnum** -- Number of bins.
-      :rtype: int
+      :returns: Number of bins.
+      :rtype: :py:class:`int`
 
 
 
@@ -273,11 +253,7 @@ Module Contents
       Update the value on the histogram.
 
       :param hst: Histogram.
-      :type hst: histogram
       :param zval: Data value.
-      :type zval: float
-
-      :rtype: None.
 
 
 
@@ -285,15 +261,11 @@ Module Contents
 
       Update the RGB Ternary Map.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_single_color_map()
 
       Update the single colour map.
-
-      :rtype: None.
 
 
 
@@ -301,16 +273,14 @@ Module Contents
 
       Update sun shade plot.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_shade_plot()
 
       Update shade plot for export.
 
-      :returns: Sunshader data.
-      :rtype: numpy array
+      :returns: Sunshader data, or 1 if nor sun shading.
+      :rtype: :py:class:`ndarray` or :py:class:`int`
 
 
 
@@ -321,24 +291,10 @@ Module Contents
 
    Canvas widget for the sunshading tool.
 
-   .. attribute:: sun
-
-      plot of a circle 'o' showing where the sun is
-
-      :type: matplotlib plot instance
-
-   .. attribute:: axes
-
-      axes on which the sun is drawn
-
-      :type: matplotlib axes instance
-
 
    .. py:method:: init_graph()
 
       Initialise graph.
-
-      :rtype: None.
 
 
 
@@ -356,26 +312,23 @@ Module Contents
    modes, as well as the export of that display to GeoTIFF format.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
    .. attribute:: self.mmc
 
-      main canvas containing the image
+      Main canvas containing the image.
 
-      :type: pygmi.raster.ginterp.MyMplCanvas, FigureCanvas
+      :type: :py:class:`MyMplCanvas`
 
    .. attribute:: self.msc
 
-      small canvas containing the sunshading control
+      Small canvas containing the sunshading control.
 
-      :type: pygmi.raster.ginterp.MySunCanvas, FigureCanvas
+      :type: :py:class:`MySunCanvas`
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -383,15 +336,11 @@ Module Contents
 
       Change all clip percentages to the current one.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_blue()
 
       Change the blue or third display band.
-
-      :rtype: None.
 
 
 
@@ -399,15 +348,11 @@ Module Contents
 
       Change the colour map for the colour bar.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_clipband()
 
       Change the clip percentage band.
-
-      :rtype: None.
 
 
 
@@ -415,7 +360,11 @@ Module Contents
 
       Change display type.
 
-      :rtype: None.
+
+
+   .. py:method:: change_interp()
+
+      Change the interpolation method.
 
 
 
@@ -423,15 +372,11 @@ Module Contents
 
       Change the green or second band.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_htype()
 
       Change the histogram stretch to apply to the normal data.
-
-      :rtype: None.
 
 
 
@@ -439,15 +384,11 @@ Module Contents
 
       Change the CMYK K value.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_lclip()
 
       Change the linear clip percentage.
-
-      :rtype: None.
 
 
 
@@ -455,15 +396,11 @@ Module Contents
 
       Change the red or first band.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_sun()
 
       Change the sunshade band.
-
-      :rtype: None.
 
 
 
@@ -471,15 +408,11 @@ Module Contents
 
       Use when sunshading checkbox is clicked.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_sunsliders()
 
       Change the sun shading sliders.
-
-      :rtype: None.
 
 
 
@@ -487,11 +420,15 @@ Module Contents
 
       Initialise Data.
 
-      Entry point into routine. This entry point exists for
-      the case  where data must be initialised before entering at the
-      standard 'settings' sub module.
+      Entry point into routine. This entry point exists for the case where data must
+      be initialised before entering at the standard 'settings' sub module.
 
-      :rtype: None.
+
+
+
+   .. py:method:: set_minmax()
+
+      Get minimum and maximum of histogram band.
 
 
 
@@ -500,9 +437,6 @@ Module Contents
       Move event is used to track changes to the sunshading.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
@@ -512,32 +446,38 @@ Module Contents
 
 
 
+   .. py:method:: save_png()
+
+      Save image as a PNG.
+
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
+
+
+
    .. py:method:: save_img()
 
       Save image as a GeoTIFF.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 

@@ -30,10 +30,9 @@ Module Contents
    This routine pads using minimum curvature gridding.
 
    :param data: Input dataset.
-   :type data: pygmi.raster.datatypes.Data
 
-   :returns: * **zfin** (*numpy array.*) -- Output prepared data.
-             * **datamedian** (*float*) -- Median of data.
+   :returns: * **zfin** (:py:class:`ndarray.`) -- Output prepared data.
+             * **datamedian** (:py:class:`float`) -- Median of data.
 
 
 .. py:function:: fft_getkxy(fftmod, xdim, ydim)
@@ -41,14 +40,11 @@ Module Contents
    Get KX and KY.
 
    :param fftmod: FFT data.
-   :type fftmod: numpy array
-   :param xdim: cell x dimension.
-   :type xdim: float
-   :param ydim: cell y dimension.
-   :type ydim: float
+   :param xdim: Cell x dimension.
+   :param ydim: Cell y dimension.
 
-   :returns: * **KX** (*numpy array*) -- x sample frequencies.
-             * **KY** (*numpy array*) -- y sample frequencies.
+   :returns: * **KX** (:py:class:`ndarray`) -- X sample frequencies.
+             * **KY** (:py:class:`ndarray`) -- Y sample frequencies.
 
 
 .. py:function:: nextpow2(n)
@@ -56,20 +52,18 @@ Module Contents
    Next power of 2.
 
    :param n: Current value.
-   :type n: float or numpy array
 
-   :returns: **m_i** -- Output.
-   :rtype: float or numpy array
+   :returns: Output next power of 2.
+   :rtype: :py:class:`float` or :py:class:`numpy array`
 
 
 .. py:function:: calculate_raps(dat)
 
-   Calculates the Radially Averaged Power Spectrum (RAPS) of a 2D dataset.
+   Calculate the Radially Averaged Power Spectrum (RAPS) of a 2D dataset.
 
    :param dat: Input dataset.
-   :type dat: pygmi.raster.datatypes.Data
 
-   :returns: * **k** (*np.ndarray*) -- The 1D array of radial wavenumbers.
-             * **raps** (*np.ndarray*) -- The 1D array of radially averaged power spectrum values.
+   :returns: * **k** (:py:class:`ndarray`) -- The 1D array of radial wavenumbers.
+             * **raps** (:py:class:`ndarray`) -- The 1D array of radially averaged power spectrum values.
 
 

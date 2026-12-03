@@ -11,7 +11,7 @@ The **Raster Data Display** interface has the following elements:
 5. **Data Bands** - the bands to be used in the main display are selected here. When a ternary displayed type is selected the user has the ability to select three bands to display.
 6. **Histogram Stretch** - settings that determine the type of histogram stretch.
 7. **Colour Bar** - a dropdown box allows the user to select from a long list of colour bars.
-8. **Sunshading** - this option applies a sunshade algorithm to the data.
+8. **Sunshading** - this option applies a sunshade algorithm to the data. By changing the colour bar used, the user can also display a greyscale hillshade.
 9. **Save GeoTIFF** - Once the user is satisfied with the raster display they can save the data to a georeferenced image in **GeoTIFF** format. Note that this is an RGB image and does not contain actual data values.
 10. Standard image display setting that allows the user to zoom into specific areas of the image, move the zoomed in area around, return to the full image, etc.
 

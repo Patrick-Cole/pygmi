@@ -5,7 +5,7 @@ pygmi.pfmod.mvis3d
 
 .. autoapi-nested-parse::
 
-   Code for the 3d potential field model visualisation.
+   Code for the 3D potential field model visualisation.
 
 
 
@@ -47,14 +47,11 @@ Module Contents
    Widget class to call the main interface.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -63,23 +60,18 @@ Module Contents
       Close event.
 
       :param QCloseEvent: Close event.
-      :type QCloseEvent: TYPE
-
-      :rtype: None.
 
 
 
    .. py:method:: change_light()
 
-      Change light type
+      Change light type.
 
 
 
    .. py:method:: save()
 
-      Save a jpg.
-
-      :rtype: None.
+      Save a JPG or PNG.
 
 
 
@@ -87,15 +79,11 @@ Module Contents
 
       Update for the kmz file.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_defs()
 
       List widget routine.
-
-      :rtype: None.
 
 
 
@@ -103,21 +91,17 @@ Module Contents
 
       Initialise data.
 
-      :rtype: None.
-
 
 
    .. py:method:: set_selected_liths()
 
       Set the selected lithologies.
 
-      :rtype: None.
-
 
 
    .. py:method:: mod3d_vs()
 
-      Vertical slider used to scale 3d view.
+      Vertical slider used to scale 3D view.
 
 
 
@@ -125,23 +109,19 @@ Module Contents
 
       Reset light to the current model position.
 
-      :rtype: None.
-
 
 
    .. py:method:: sunclick(event)
 
       Sunclick event is used to track changes to the sunshading.
 
-      :param event - matplotlib button press event: event returned by matplotlib when a button is pressed
+      :param event: event returned by matplotlib when a button is pressed
 
 
 
    .. py:method:: update_color()
 
       Update colour only.
-
-      :rtype: None.
 
 
 
@@ -150,7 +130,7 @@ Module Contents
       Entry point into the routine, used to run context menu item.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -158,29 +138,22 @@ Module Contents
 
       Update 3D model.
 
-      :rtype: None.
 
 
+   .. py:method:: update_model(issmooth = None)
 
-   .. py:method:: update_model(issmooth=None)
-
-      Update the 3d model.
+      Update the 3D model.
 
       Faces, nodes and face normals are calculated here, from the voxel
       model.
 
       :param issmooth: Flag to indicate a smooth model. The default is None.
-      :type issmooth: bool, optional
-
-      :rtype: None.
 
 
 
    .. py:method:: update_model2()
 
-      Update the 3d model part 2.
-
-      :rtype: None.
+      Update the 3D model part 2.
 
 
 
@@ -192,26 +165,11 @@ Module Contents
    Canvas for the sunshading tool.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
-
-   .. attribute:: sun
-
-      plot of a circle 'o' showing where the sun is
-
-      :type: matplotlib plot instance
-
-   .. attribute:: axes
-
-      axes on which the sun is drawn
-
-      :type: matplotlib axes instance
 
 
    .. py:method:: init_graph()
 
       Initialise graph.
-
-      :rtype: None.
 
 
 
@@ -220,14 +178,11 @@ Module Contents
    Update model without smoothing.
 
    :param gdat2: Model values.
-   :type gdat2: numpy array
    :param cindx: Corner index.
-   :type cindx: numpy array
    :param cloc: Corner location.
-   :type cloc: numpy array
 
-   :returns: * **newcorners** (*numpy array*) -- New corner coordinates.
-             * **newfaces** (*numpy array*) -- New face indices.
+   :returns: * **newcorners** (:py:class:`ndarray`) -- New corner coordinates.
+             * **newfaces** (:py:class:`ndarray`) -- New face indices.
 
 
 .. py:function:: calc_norms(faces, vtx)
@@ -235,12 +190,10 @@ Module Contents
    Calculate normals.
 
    :param faces: Array of faces.
-   :type faces: numpy array
    :param vtx: Array of vertices.
-   :type vtx: numpy array.
 
-   :returns: **nrm** -- output normals.
-   :rtype: numpy array
+   :returns: output normals.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: normalize_v3(arr)
@@ -248,13 +201,12 @@ Module Contents
    Normalize a numpy array of 3 component vectors shape=(n,3).
 
    :param arr: Array of 3 component vectors.
-   :type arr: numpy array
 
-   :returns: **arr** -- Output array of 3 component vectors.
-   :rtype: numpy array
+   :returns: Output array of 3 component vectors.
+   :rtype: :py:class:`ndarray`
 
 
-.. py:function:: MarchingCubes(x, y, z, c, iso, *, showlog=print)
+.. py:function:: MarchingCubes(x, y, z, c, iso, *, showlog = print)
 
    Marching cubes.
 
@@ -279,20 +231,14 @@ Module Contents
    duplicate vertices.
 
    :param x: X coordinates.
-   :type x: numpy array
    :param y: Y coordinates.
-   :type y: numpy array
    :param z: Z coordinates.
-   :type z: numpy array
    :param c: Data.
-   :type c: numpy array
    :param iso: Isosurface level.
-   :type iso: float
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
 
-   :returns: * **F** (*numpy array*) -- Face list.
-             * **V** (*numpy array*) -- Vertex list.
+   :returns: * **F** (:py:class:`ndarray`) -- Face list.
+             * **V** (:py:class:`ndarray`) -- Vertex list.
 
 
 .. py:function:: InterpolateVertices(isolevel, p1x, p1y, p1z, p2x, p2y, p2z, valp1, valp2)
@@ -300,26 +246,17 @@ Module Contents
    Interpolate vertices.
 
    :param isolevel: ISO level.
-   :type isolevel: float
    :param p1x: p1 x coordinate.
-   :type p1x: numpy array
    :param p1y: p1 y coordinate.
-   :type p1y: numpy array
    :param p1z: p1 z coordinate.
-   :type p1z: numpy array
    :param p2x: p2 x coordinate.
-   :type p2x: numpy array
    :param p2y: p2 y coordinate.
-   :type p2y: numpy array
    :param p2z: p2 z coordinate.
-   :type p2z: numpy array
    :param valp1: p1 value.
-   :type valp1: numpy array
    :param valp2: p2 value.
-   :type valp2: numpy array
 
-   :returns: **p** -- Interpolated vertices.
-   :rtype: numpy array
+   :returns: Interpolated vertices.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: fancyindex(out, var1, ii, jj, kk)
@@ -327,18 +264,13 @@ Module Contents
    Fancy index.
 
    :param out: Input data.
-   :type out: numpy array
    :param var1: Input data.
-   :type var1: numpy array
    :param ii: i indices.
-   :type ii: numpy array
    :param jj: j indices.
-   :type jj: numpy array
    :param kk: k indices.
-   :type kk: numpy array
 
-   :returns: **out** -- Output data with new values.
-   :rtype: numpy array
+   :returns: Output data with new values.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: bitget(byteval, idx)
@@ -346,12 +278,10 @@ Module Contents
    Bit get.
 
    :param byteval: Input value to get bit from.
-   :type byteval: int
    :param idx: Position of bit to get.
-   :type idx: int
 
    :returns: True if not 0, False otherwise.
-   :rtype: bool
+   :rtype: :py:class:`bool`
 
 
 .. py:function:: bitset(byteval, idx)
@@ -359,12 +289,10 @@ Module Contents
    Bit set.
 
    :param byteval: Input value to get bit from.
-   :type byteval: int
    :param idx: Position of bit to get.
-   :type idx: int
 
    :returns: Output value with bit set.
-   :rtype: int
+   :rtype: :py:class:`int`
 
 
 .. py:function:: sub2ind(msize, row, col, layer)
@@ -372,16 +300,12 @@ Module Contents
    Sub to index.
 
    :param msize: Tuple with number of rows and columns as first two elements.
-   :type msize: tuple
-   :param row: Row.
-   :type row: int
-   :param col: Column.
-   :type col: int
-   :param layer: Layer.
-   :type layer: numpy array
+   :param row: array of rows.
+   :param col: array of columns
+   :param layer: array of layers
 
-   :returns: **tmp** -- Index returned.
-   :rtype: numpy array
+   :returns: Indices returned.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: ind2sub(msize, idx)
@@ -389,13 +313,11 @@ Module Contents
    Index to sub.
 
    :param msize: Tuple with number of rows and columns as first two elements.
-   :type msize: tuple
    :param idx: Array of indices.
-   :type idx: numpy array
 
-   :returns: * **row** (*int*) -- Row.
-             * **col** (*int*) -- Column.
-             * **layer** (*numpy array*) -- Layer.
+   :returns: * **row** (:py:class:`ndarray`) -- Row.
+             * **col** (:py:class:`ndarray`) -- Column.
+             * **layer** (:py:class:`ndarray`) -- Layer.
 
 
 .. py:function:: GetTables()
@@ -403,6 +325,6 @@ Module Contents
    Get tables.
 
    :returns: A list with edgetable and tritable.
-   :rtype: list
+   :rtype: :py:class:`list`
 
 

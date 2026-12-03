@@ -45,24 +45,12 @@ Module Contents
 
    This class allows the editing of the metadata for MT data using a GUI.
 
-   .. attribute:: banddata
-
-      band data
-
-      :type: dictionary
-
-   .. attribute:: bandid
-
-      dictionary of strings containing band names.
-
-      :type: dictionary
+   :param parent: Reference to the parent routine. The default is None.
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -70,23 +58,17 @@ Module Contents
 
       Accept option. Updates self.indata.
 
-      :rtype: None.
-
 
 
    .. py:method:: rename_id()
 
       Rename station name.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_vals()
 
       Update the values on the interface.
-
-      :rtype: None.
 
 
 
@@ -95,7 +77,7 @@ Module Contents
       Entry point into the routine, used to run context menu item.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool.
+      :rtype: :py:class:`bool.`
 
 
 
@@ -111,14 +93,9 @@ Module Contents
 
       Update the plot from point data.
 
-      :param data: EDI data.
-      :type data: EDI data object
-      :param ival: dictionary key.
-      :type ival: str
-      :param itype: dictionary key.
-      :type itype: str
-
-      :rtype: None.
+      :param data: Dictionary of EDI data.
+      :param ival: EDI data dictionary key.
+      :param itype: Graph type.
 
 
 
@@ -130,7 +107,6 @@ Module Contents
    Static shift EDI data.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: acceptall()
@@ -139,7 +115,6 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
 
 
 
@@ -147,15 +122,11 @@ Module Contents
 
       Apply static shift.
 
-      :rtype: None.
-
 
 
    .. py:method:: reset_data()
 
       Reset data.
-
-      :rtype: None.
 
 
 
@@ -163,27 +134,22 @@ Module Contents
 
       Combo to change band.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -195,7 +161,6 @@ Module Contents
    Rotate EDI data.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: acceptall()
@@ -204,7 +169,6 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
 
 
 
@@ -212,15 +176,11 @@ Module Contents
 
       Apply rotation to data.
 
-      :rtype: None.
-
 
 
    .. py:method:: reset_data()
 
       Reset data.
-
-      :rtype: None.
 
 
 
@@ -228,27 +188,22 @@ Module Contents
 
       Combo to change band.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -267,9 +222,6 @@ Module Contents
       Mouse button release callback.
 
       :param event: event variable.
-      :type event: event
-
-      :rtype: None.
 
 
 
@@ -278,9 +230,6 @@ Module Contents
       Mouse button release callback.
 
       :param event: event variable.
-      :type event: event
-
-      :rtype: None.
 
 
 
@@ -289,9 +238,6 @@ Module Contents
       Move mouse callback.
 
       :param event: event variable.
-      :type event: event
-
-      :rtype: None.
 
 
 
@@ -300,36 +246,27 @@ Module Contents
       Picker event.
 
       :param event: event variable.
-      :type event: event
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
-   .. py:method:: revent(width)
+   .. py:method:: revent(event)
 
       Resize event.
 
-      :param width: unused.
-      :type width: event
-
-      :rtype: None.
+      :param event: unused.
 
 
 
-   .. py:method:: update_line(data, ival=None, itype=None)
+   .. py:method:: update_line(data, ival = None, itype = None)
 
       Update the plot from point data.
 
-      :param data: EDI data.
-      :type data: EDI data object
-      :param ival: dictionary key.
-      :type ival: str
-      :param itype: dictionary key.
-      :type itype: str
-
-      :rtype: None.
+      :param data: Dictionary of EDI data.
+      :param ival: EDI data dictionary key.
+      :param itype: Graph type.
 
 
 
@@ -341,7 +278,6 @@ Module Contents
    Edit EDI Class.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: acceptall()
@@ -350,7 +286,6 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
 
 
 
@@ -358,15 +293,11 @@ Module Contents
 
       Apply edited data.
 
-      :rtype: None.
-
 
 
    .. py:method:: reset_data()
 
       Reset data.
-
-      :rtype: None.
 
 
 
@@ -374,27 +305,22 @@ Module Contents
 
       Combo to choose band.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -414,9 +340,6 @@ Module Contents
       Mouse press event.
 
       :param event: event variable.
-      :type event: event
-
-      :rtype: None.
 
 
 
@@ -425,9 +348,6 @@ Module Contents
       Jump to pointer position while moving.
 
       :param event: event variable.
-      :type event: event
-
-      :rtype: None.
 
 
 
@@ -439,24 +359,22 @@ Module Contents
    Matplotlib canvas widget for the actual plot.
 
 
-   .. py:method:: update_line(x, pdata, rdata, *, depths=None, res=None, title=None)
+   .. py:method:: update_line(x, pdata, rdata, *, depths = None, res = None, title = None)
 
       Update the plot from data.
 
       :param x: X coordinates (period).
-      :type x: numpy array
+      :type x: :py:class:`numpy array`
       :param pdata: Phase data.
-      :type pdata: numpy array
+      :type pdata: :py:class:`numpy array`
       :param rdata: Apparent resistivity data.
-      :type rdata: numpy array
+      :type rdata: :py:class:`numpy array`
       :param depths: Model depths. The default is None.
-      :type depths: numpy array, optional
+      :type depths: :py:class:`numpy array`, *optional*
       :param res: Resistivities. The default is None.
-      :type res: numpy array, optional
+      :type res: :py:class:`numpy array`, *optional*
       :param title: Title text. The default is None.
-      :type title: str or None, optional
-
-      :rtype: None.
+      :type title: :py:class:`str` or :py:obj:`None`, *optional*
 
 
 
@@ -468,14 +386,11 @@ Module Contents
    Occam 1D inversion.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: snum()
 
       Change solution graph.
-
-      :rtype: None.
 
 
 
@@ -485,26 +400,20 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
 
 
 
    .. py:method:: apply()
 
-      Apply.
-
-      :rtype: None.
+      Invert the data.
 
 
 
-   .. py:method:: get_occfile(filename='')
+   .. py:method:: get_occfile(filename = '')
 
       Get Occam executable filename.
 
       :param filename: Occam executable filename. The default is ''.
-      :type filename: str, optional
-
-      :rtype: None.
 
 
 
@@ -512,27 +421,22 @@ Module Contents
 
       Reset data.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_band()
 
       Combo to change band.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -540,20 +444,16 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
 
 
-
-.. py:function:: tonumber(test, alttext=None)
+.. py:function:: tonumber(test, alttext = None)
 
    Check if something is a number or matches alttext.
 
    :param test: Text to test.
-   :type test: str
    :param alttext: Alternate text to test. The default is None.
-   :type alttext: str, optional
 
    :returns: Returns a lower case version of alttext, or a number.
-   :rtype: str or int or float
+   :rtype: :py:class:`str` or :py:class:`int` or :py:class:`float`
 
 

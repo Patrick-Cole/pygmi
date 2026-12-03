@@ -1,6 +1,6 @@
 Export Summary to CSV
 ---------------------
-A summary of the events in the database can be exported to a **CSV**, Microsoft Excel (**XLSX**) or shapefile. The summary consists rows of events with the following information in the columns:
+A summary of the events in the database can be exported to a **CSV**, Microsoft Excel (**XLSX**) or shapefile. The summary consists of rows of events with the following information in the columns:
 
 * Year
 * Month

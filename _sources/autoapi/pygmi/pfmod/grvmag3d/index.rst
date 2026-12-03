@@ -24,7 +24,6 @@ Classes
 
 .. autoapisummary::
 
-   pygmi.pfmod.grvmag3d.MyMplCanvas
    pygmi.pfmod.grvmag3d.PlotTest
    pygmi.pfmod.grvmag3d.GravMag
    pygmi.pfmod.grvmag3d.GeoData
@@ -48,12 +47,12 @@ Functions
 Module Contents
 ---------------
 
-.. py:class:: MyMplCanvas
+.. py:class:: PlotTest(data=None)
 
-   Bases: :py:obj:`matplotlib.backends.backend_qtagg.FigureCanvasQTAgg`
+   Bases: :py:obj:`pygmi.misc.ContextModule`
 
 
-   Matplotlib canvas widget for the actual plot.
+   Plot Raster Class.
 
 
    .. py:method:: update_raster(lmod2)
@@ -61,18 +60,7 @@ Module Contents
       Update the raster plot.
 
       :param lmod2: Lithology dataset to be used.
-      :type lmod2: PyGMI lithology data
 
-      :rtype: None.
-
-
-
-.. py:class:: PlotTest(data=None)
-
-   Bases: :py:obj:`pygmi.misc.ContextModule`
-
-
-   Plot Raster Class.
 
 
 .. py:class:: GravMag(parent=None)
@@ -83,14 +71,11 @@ Module Contents
    related code is here as well, such as the inversion routines.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.pfmod.pfmod.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -98,15 +83,11 @@ Module Contents
 
       Pre field-calculation routine.
 
-      :rtype: None.
-
 
 
    .. py:method:: calc_field_grav()
 
       Pre field-calculation routine.
-
-      :rtype: None.
 
 
 
@@ -114,28 +95,20 @@ Module Contents
 
       Calculate only magnetic field changes.
 
-      :rtype: None.
-
 
 
    .. py:method:: calc_field_grav_changes()
 
       Calculate only gravity field changes.
 
-      :rtype: None.
 
 
-
-   .. py:method:: calc_field2(showreports=False, magcalc=False)
+   .. py:method:: calc_field2(showreports = False, magcalc = False)
 
       Calculate magnetic and gravity field.
 
       :param showreports: Flag for showing reports. The default is False.
-      :type showreports: bool, optional
       :param magcalc: Flag for choosing the magnetic calculation. The default is False.
-      :type magcalc: bool, optional
-
-      :rtype: None.
 
 
 
@@ -153,7 +126,6 @@ Module Contents
 
       This routine calculates the last term.
 
-      :rtype: None.
 
 
 
@@ -165,7 +137,6 @@ Module Contents
       idea about how reliable the calculated field on the edge of the model
       is.
 
-      :rtype: None.
 
 
 
@@ -174,17 +145,12 @@ Module Contents
       Update the graph.
 
       :param grvval: Array of gravity values.
-      :type grvval: numpy array
       :param magval: Array of magnetic values.
-      :type magval: numpy array
       :param modind: Model indices.
-      :type modind: numpy array
-
-      :rtype: None.
 
 
 
-.. py:class:: GeoData(parent, ncols=10, nrows=10, numz=10, dxy=10.0, d_z=10.0, mht=80.0, ght=0.0)
+.. py:class:: GeoData(parent, ncols = 10, nrows = 10, numz = 10, dxy = 10.0, d_z = 10.0, mht = 80.0, ght = 0.0)
 
    Data layer class.
 
@@ -196,42 +162,29 @@ Module Contents
    only.
 
    :param parent: Reference to the parent routine.
-   :type parent: pygmi.pfmod.pfmod.MainWidget
    :param ncols: Number of columns in the model.
-   :type ncols: int
    :param nrows: Number of rows in the model.
-   :type nrows: int
    :param numz: Number of layer in the model.
-   :type numz: int
    :param dxy: X and Y size of each voxel.
-   :type dxy: float
    :param d_z: Layer thickness.
-   :type d_z: float
    :param mht: Magnetic sensor height.
-   :type mht: float
    :param ght: Gravity sensor height.
-   :type ght: float
 
 
-   .. py:method:: calc_origin_grav(hcor=None)
-
-      Calculate the field values for the lithologies.
-
-      :param hcor: Height corrections. The default is None.
-      :type hcor: numpy array or None, optional
-
-      :rtype: None.
-
-
-
-   .. py:method:: calc_origin_mag(hcor=None, demag=False)
+   .. py:method:: calc_origin_grav(hcor = None)
 
       Calculate the field values for the lithologies.
 
       :param hcor: Height corrections. The default is None.
-      :type hcor: numpy array or None, optional
 
-      :rtype: None.
+
+
+   .. py:method:: calc_origin_mag(hcor = None, demag = False)
+
+      Calculate the field values for the lithologies.
+
+      :param hcor: Height corrections. The default is None.
+      :param demag: Do demagnetization.
 
 
 
@@ -240,34 +193,32 @@ Module Contents
       Return the density contrast.
 
       :returns: Density contrast.
-      :rtype: float
+      :rtype: :py:class:`float`
 
 
 
-   .. py:method:: set_xyz(ncols, nrows, numz, g_dxy, mht, ght, d_z, dxy=None, modified=True)
+   .. py:method:: set_xyz(ncols, nrows, numz, g_dxy, mht, ght, d_z, dxy = None, modified = True)
 
       Sets/updates xyz parameters.
 
       :param ncols: Number of columns.
-      :type ncols: int
+      :type ncols: :py:class:`int`
       :param nrows: Number of rows.
-      :type nrows: int
+      :type nrows: :py:class:`int`
       :param numz: Number of layers.
-      :type numz: int
+      :type numz: :py:class:`int`
       :param g_dxy: Grid spacing in x and y direction.
-      :type g_dxy: float
+      :type g_dxy: :py:class:`float`
       :param mht: Magnetic sensor height.
-      :type mht: float
+      :type mht: :py:class:`float`
       :param ght: Gravity sensor height.
-      :type ght: float
+      :type ght: :py:class:`float`
       :param d_z: Model spacing in z direction.
-      :type d_z: float
+      :type d_z: :py:class:`float`
       :param dxy: Model spacing in x and y direction. The default is None.
-      :type dxy: float, optional
+      :type dxy: :py:class:`float`, *optional*
       :param modified: Whether the model was modified. The default is True.
-      :type modified: bool, optional
-
-      :rtype: None.
+      :type modified: :py:class:`bool`, *optional*
 
 
 
@@ -277,7 +228,6 @@ Module Contents
 
       This is the limits of the cubes for the model
 
-      :rtype: None.
 
 
 
@@ -304,19 +254,13 @@ Module Contents
       |    Done this way for speed.
 
       :param xobs: Observation X coordinates.
-      :type xobs: numpy array
       :param yobs: Observation Y coordinates.
-      :type yobs: numpy array
       :param zobs: Observation Z coordinates.
-      :type zobs: numpy array
       :param hcor: Height corrections.
-      :type hcor: numpy array
-
-      :rtype: None.
 
 
 
-   .. py:method:: mboxmain(xobs, yobs, zobs, hcor, demag=False)
+   .. py:method:: mboxmain(xobs, yobs, zobs, hcor, demag = False)
 
       Mbox routine by Blakely.
 
@@ -350,15 +294,10 @@ Module Contents
       |    Total field anomaly t, in nT.
 
       :param xobs: Observation X coordinates.
-      :type xobs: numpy array
       :param yobs: Observation Y coordinates.
-      :type yobs: numpy array
-      :param zobs: Observation Z coordinates.
-      :type zobs: numpy array
+      :param zobs: Observation coordinate.
       :param hcor: Height corrections.
-      :type hcor: numpy array
-
-      :rtype: None.
+      :param demag: Do demagnetization.
 
 
 
@@ -367,27 +306,22 @@ Module Contents
    Calculate demagnetisation correction.
 
    :param mvec: Body Magnetisation.
-   :type mvec: numpy array
    :param k: susceptibility.
-   :type k: float
    :param dxy: cell width.
-   :type dxy: float
    :param dz: cell height.
-   :type dz: float
 
-   :returns: **outvec** -- Corrected magnetisation.
-   :rtype: numpy array
+   :returns: Corrected magnetisation.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: save_layer(mlist)
 
    Routine to save the mlayer and glayer to a file.
 
-   :param mlist: List with 2 elements - lithology name and LithModel.
-   :type mlist: list
+   :param mlist: Tuple with 2 elements - lithology name and LithModel.
 
-   :returns: **outfile** -- Link to a temporary file.
-   :rtype: TemporaryFile
+   :returns: Link to a temporary file.
+   :rtype: :py:class:`IO`
 
 
 .. py:function:: gridmatch(lmod, ctxt, rtxt)
@@ -395,17 +329,14 @@ Module Contents
    Match the rows and columns of the second grid to the first grid.
 
    :param lmod: Lithology Model.
-   :type lmod: LithModel
    :param ctxt: First grid text label.
-   :type ctxt: str
    :param rtxt: Second grid text label.
-   :type rtxt: str
 
-   :returns: **dat** -- Numpy array of data.
-   :rtype: numpy array
+   :returns: Numpy array of data.
+   :rtype: :py:class:`ndarray`
 
 
-.. py:function:: calc_field(lmod, pbars=None, showtext=None, parent=None, showreports=False, magcalc=False, demag=False)
+.. py:function:: calc_field(lmod, pbars=None, showtext=None, parent=None, showreports = False, magcalc = False, demag = False)
 
    Calculate magnetic and gravity field.
 
@@ -414,22 +345,15 @@ Module Contents
    then magnetic fields are calculated, otherwise only gravity is calculated.
 
    :param lmod: PyGMI lithological model
-   :type lmod: LithModel
    :param pbars: progress bar routine if available. (internal use)
-   :type pbars: module
    :param showtext: showtext routine if available. (internal use)
-   :type showtext: module
    :param parent: parent routine, the default is None.
-   :type parent: module
    :param showreports: show extra reports, the default is False.
-   :type showreports: bool
    :param magcalc: if True, calculates magnetic data, otherwise only gravity.
-   :type magcalc: bool
    :param demag: calculate demagnetization. The default is False.
-   :type demag: bool
 
-   :returns: **lmod.griddata** -- dictionary of items of type Data.
-   :rtype: dictionary
+   :returns: dictionary of items of type Data.
+   :rtype: :py:class:`dict` of :py:class:`Data`
 
 
 .. py:function:: sum_fields(k, mgval, numx, numy, modind, aaa0, aaa1, mlayers, hcorflat, mijk)
@@ -437,75 +361,46 @@ Module Contents
    Sum magnetic and gravity field datasets to produce final model field.
 
    :param k: k index.
-   :type k: int
    :param mgval: Magnetic or gravity data being summed.
-   :type mgval: numpy array
    :param numx: Number of x elements.
-   :type numx: int
    :param numy: Number of y elements.
-   :type numy: int
    :param modind: model with indices representing lithologies.
-   :type modind: numpy array
    :param aaa0: x indices for offsets.
-   :type aaa0: numpy array
    :param aaa1: y indices for offsets.
-   :type aaa1: numpy array
    :param mlayers: Layer fields for summation.
-   :type mlayers: numpy array
    :param hcorflat: Height correction.
-   :type hcorflat: numpy array
    :param mijk: Current lithology index.
-   :type mijk: int
 
-   :returns: **mgval** -- Output summed data.
-   :rtype: numpy array
+   :returns: Output summed data.
+   :rtype: :py:class:`ndarray`
 
 
-.. py:function:: quick_model(numx=50, numy=40, numz=5, dxy=100.0, d_z=100.0, tlx=0.0, tly=0.0, tlz=0.0, mht=100.0, ght=0.0, finc=-67, fdec=-17, inputliths=None, susc=None, dens=None, minc=None, mdec=None, mstrength=None, hintn=30000.0)
+.. py:function:: quick_model(numx = 50, numy = 40, numz = 5, dxy = 100.0, d_z = 100.0, tlx = 0.0, tly = 0.0, tlz = 0.0, mht = 100.0, ght = 0.0, finc = -67, fdec = -17, inputliths = None, susc = None, dens = None, minc = None, mdec = None, mstrength = None, hintn = 30000.0)
 
    Quick model function.
 
    :param numx: Number of x elements. The default is 50.
-   :type numx: int, optional
    :param numy: Number of y elements. The default is 40.
-   :type numy: int, optional
    :param numz: number of z elements (layers). The default is 5.
-   :type numz: int, optional
    :param dxy: Cell size in x and y direction. The default is 100..
-   :type dxy: float, optional
    :param d_z: Layer thickness. The default is 100..
-   :type d_z: float, optional
    :param tlx: Top left x coordinate. The default is 0..
-   :type tlx: float, optional
    :param tly: Top left y coordinate. The default is 0..
-   :type tly: float, optional
    :param tlz: Top left z coordinate. The default is 0..
-   :type tlz: float, optional
    :param mht: Magnetic sensor height. The default is 100..
-   :type mht: float, optional
    :param ght: Gravity sensor height. The default is 0..
-   :type ght: float, optional
    :param finc: Magnetic field inclination (degrees). The default is -67.
-   :type finc: float, optional
    :param fdec: Magnetic field declination (degrees). The default is -17.
-   :type fdec: float, optional
    :param inputliths: List of input lithologies. The default is None.
-   :type inputliths: list or None, optional
    :param susc: List of susceptibilities. The default is None.
-   :type susc: list or None, optional
    :param dens: List of densities. The default is None.
-   :type dens: list or None, optional
    :param minc: List of remanent inclinations (degrees). The default is None.
-   :type minc: list or None, optional
    :param mdec: List of remanent declinations (degrees). The default is None.
-   :type mdec: list or None, optional
    :param mstrength: List of remanent magnetisations (A/m). The default is None.
-   :type mstrength: list or None, optional
    :param hintn: Magnetic field strength (nT). The default is 30000.
-   :type hintn: float, optional
 
-   :returns: **lmod** -- Output model.
-   :rtype: LithModel
+   :returns: Output model.
+   :rtype: :py:class:`LithModel`
 
 
 .. py:function:: dircos(incl, decl, azim)
@@ -513,15 +408,12 @@ Module Contents
    Compute direction cosines from inclination and declination.
 
    :param incl: inclination in degrees positive below horizontal.
-   :type incl: float
    :param decl: declination in degrees positive east of true north.
-   :type decl: float
    :param azim: azimuth of x axis in degrees positive east of north.
-   :type azim: float
 
-   :returns: * **aaa** (*float*) -- First direction cosine.
-             * **bbb** (*float*) -- Second direction cosine.
-             * **ccc** (*float*) -- Third direction cosine.
+   :returns: * **aaa** (:py:class:`float`) -- First direction cosine.
+             * **bbb** (:py:class:`float`) -- Second direction cosine.
+             * **ccc** (:py:class:`float`) -- Third direction cosine.
 
 
 .. py:function:: dat_extent(dat, axes)
@@ -529,13 +421,11 @@ Module Contents
    Get the extent of the dat variable.
 
    :param dat: PyGMI raster dataset.
-   :type dat: pygmi.raster.datatypes.Data
    :param axes: Matplotlib axes.
-   :type axes: matplotlib.axes._subplots.AxesSubplot
 
-   :returns: * **left** (*float*) -- Left coordinate.
-             * **right** (*float*) -- Right coordinate.
-             * **bottom** (*float*) -- Bottom coordinate.
-             * **top** (*float*) -- Top coordinate.
+   :returns: * :py:class:`left` -- Left coordinate.
+             * :py:class:`right` -- Right coordinate.
+             * :py:class:`bottom` -- Bottom coordinate.
+             * :py:class:`top` -- Top coordinate.
 
 

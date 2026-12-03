@@ -5,8 +5,7 @@ pygmi.test.test_rsense
 
 .. autoapi-nested-parse::
 
-   These are tests. Run pytest on this file from within this directory to do
-   the tests.
+   These are tests. Run pytest on this file from within this directory to do the tests.
 
 
 
@@ -26,21 +25,21 @@ Module Contents
 
 .. py:function:: test_change()
 
-   test change detection.
+   Test change detection.
 
 
 .. py:function:: test_pca()
 
-   test PCA.
+   Test PCA.
 
 
 .. py:function:: test_mnf()
 
-   test MNF.
+   Test MNF.
 
 
 .. py:function:: test_ratios()
 
-   test ratios.
+   Test ratios.
 
 

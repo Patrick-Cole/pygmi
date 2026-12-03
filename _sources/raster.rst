@@ -20,7 +20,6 @@ The Raster menu contains general functions related to raster (grid) data sets. H
     raster.dm.norm
     raster.dm.grad
     raster.dm.visibility
-    raster.dm.cont
     raster.dm.layerstack
     raster.dm.mosaic
     raster.dm.reproj

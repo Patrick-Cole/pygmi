@@ -34,6 +34,7 @@ Functions
 
 .. autoapisummary::
 
+   pygmi.main.get_crs_label
    pygmi.main.main
 
 
@@ -48,35 +49,24 @@ Module Contents
    Class responsible for drawing arrows on the main interface.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget optional
    :param start_item: Starting DiagramItem object.
-   :type start_item: DiagramItem
    :param end_item: End DiagramItem object.
-   :type end_item: DiagramItem
 
    .. attribute:: arrow_head
 
       Arrow head polygon.
 
-      :type: QPolygonF
-
    .. attribute:: my_start_item
 
       Starting DiagramItem object. This will send information to my_end_item
-
-      :type: DiagramItem
 
    .. attribute:: my_end_item
 
       End DiagramItem object. This will get information from my_start_item
 
-      :type: DiagramItem
-
    .. attribute:: my_color
 
-      Color
-
-      :type: QtCore colour
+      Colour
 
 
    .. py:method:: boundingRect()
@@ -86,21 +76,18 @@ Module Contents
       Overloaded bounding rectangle. This is necessary to ensure that the
       line and arrowhead are cleaned properly when moving.
 
-      :returns: **tmp**
-      :rtype: QtCore.QRectF
+      :returns: Bounding rectangle.
+      :rtype: :py:class:`QtCore.QRectF`
 
 
 
-   .. py:method:: paint(painter, option, widget=None)
+   .. py:method:: paint(painter, option, widget = None)
 
       Overloaded paint method.
 
-      :param painter:
-      :type painter: QPainter
-      :param option:
-      :type option: QStyleOptionGraphicsItem
-      :param widget:
-      :type widget: QWidget, optional
+      :param painter: Painter routine.
+      :param option: Style options
+      :param widget: Widget, the default is None.
 
 
 
@@ -112,51 +99,35 @@ Module Contents
    Diagram Item.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
-   :param diagram_type: string denoting the diagram type. Can be 'StartEnd', 'Conditional' or
+   :param diagram_type: String denoting the diagram type. Can be 'StartEnd', 'Conditional' or
                         'Step'
-   :type diagram_type: str
    :param context_menu: Dictionary of context menu options
-   :type context_menu: dict
    :param my_class: Class that the diagram item is linked to.
-   :type my_class: object
 
    .. attribute:: arrows
 
-      list of Arrow objects
-
-      :type: list
+      List of Arrow objects
 
    .. attribute:: diagram_type
 
-      string denoting the diagram type. Can be 'StartEnd', 'Conditional' or
+      String denoting the diagram type. Can be 'StartEnd', 'Conditional' or
       'Step'
-
-      :type: str
 
    .. attribute:: context_menu
 
       Dictionary of context menu options
 
-      :type: dict
-
    .. attribute:: my_class
 
       Class that the diagram item is linked to.
-
-      :type: object
 
    .. attribute:: text_item
 
       Text label associated with item.
 
-      :type: None or QtWidgets.QGraphicsTextItem
-
    .. attribute:: my_class_name
 
       Class name being referenced
-
-      :type: str
 
 
    .. py:method:: add_arrow(arrow)
@@ -164,7 +135,6 @@ Module Contents
       Add Arrow.
 
       :param arrow: Arrow object to add.
-      :type arrow: Arrow
 
 
 
@@ -178,8 +148,7 @@ Module Contents
 
       Overloaded context menu event.
 
-      :param event:
-      :type event: N/A
+      :param event: Context menu event.
 
 
 
@@ -198,7 +167,6 @@ Module Contents
       Remove a single Arrow.
 
       :param arrow: Arrow object to remove.
-      :type arrow: Arrow
 
 
 
@@ -208,16 +176,14 @@ Module Contents
 
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Routine Settings.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
-      :returns: **iflag** -- Returns a boolean reflecting success of the my_class.settings()
-                method.
-      :rtype: bool
+      :returns: Returns a boolean reflecting success of the my_class.settings() method.
+      :rtype: :py:class:`bool`
 
 
 
@@ -229,17 +195,14 @@ Module Contents
    Diagram Scene.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
    :param item_menu: Item menu.
-   :type item_menu: QtWidgets.QMenu
 
 
    .. py:method:: mousePressEvent(mouse_event)
 
       Overloaded Mouse Press Event.
 
-      :param mouse_event: mouse event.
-      :type mouse_event: QGraphicsSceneMouseEvent
+      :param mouse_event: Mouse event.
 
 
 
@@ -253,8 +216,7 @@ Module Contents
 
       Overloaded Mouse Move Event.
 
-      :param mouse_event: mouse event.
-      :type mouse_event: QGraphicsSceneMouseEvent
+      :param mouse_event: Mouse event.
 
 
 
@@ -262,36 +224,21 @@ Module Contents
 
       Overloaded Mouse Release Event.
 
-      :param mouse_event: mouse event.
-      :type mouse_event: QGraphicsSceneMouseEvent
+      :param mouse_event: Mouse event.
 
 
 
-.. py:class:: MainWidget(nocgs=True)
+.. py:class:: MainWidget
 
    Bases: :py:obj:`PySide6.QtWidgets.QMainWindow`
 
 
    Widget class to call the main interface.
 
-   .. attribute:: pdlg
-
-
-
-      :type: list
-
-   .. attribute:: context_menu
-
-
-
-      :type: dictionary
-
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -304,7 +251,6 @@ Module Contents
       under a user defined text label.
 
       :param txt: Label for a group of context menu items
-      :type txt: str
 
 
 
@@ -331,9 +277,6 @@ Module Contents
       Intercept key press for custom key presses.
 
       :param event: Key press event object.
-      :type event: QKeyEvent
-
-      :rtype: None.
 
 
 
@@ -341,8 +284,8 @@ Module Contents
 
       Get input data from the selected item on the main interface.
 
-      :returns: **idata** -- Input list of PyGMI Data.
-      :rtype: list of pygmi.raster.datatypes.Data
+      :returns: Input list of PyGMI Data.
+      :rtype: :py:class:`idata`
 
 
 
@@ -350,8 +293,8 @@ Module Contents
 
       Get output data from the selected item on the main interface.
 
-      :returns: **odata** -- Output list of PyGMI Data.
-      :rtype: list of pygmi.raster.datatypes.Data
+      :returns: Output list of PyGMI Data.
+      :rtype: :py:class:`odata`
 
 
 
@@ -369,26 +312,21 @@ Module Contents
       one of the menu.py routines and is one of the algorithms chosen on
       the main PyGMI menu.
 
-      :param item_type: str describing the shape of the graphic used to describe the item.
-      :type item_type: str
-      :param item_name: str describing the name of the item to be displayed.
-      :type item_name: str
-      :param class_name: class to be called when double clicking on the item.
-      :type class_name: object
+      :param item_type: String describing the shape of the graphic used to describe the item.
+      :param item_name: String describing the name of the item to be displayed.
+      :param class_name: Class to be called when double clicking on the item.
 
-      :returns: **item** -- Return a DiagramItem object
-      :rtype: DiagramItem
+      :returns: Return a DiagramItem object
+      :rtype: :py:class:`DiagramItem` or :py:obj:`None`
 
 
 
-   .. py:method:: launch_context_item(newitem, option=None)
+   .. py:method:: launch_context_item(newitem, option = None)
 
       Launch a context menu item, using output data.
 
       :param newitem: newitem is the class to be called by the context menu item
-      :type newitem: custom class
       :param option: A string option. The default is None.
-      :type option: str
 
 
 
@@ -397,7 +335,6 @@ Module Contents
       Launch a context menu item, using input data.
 
       :param newitem: newitem is the class to be called by the context menu item
-      :type newitem: custom class
 
 
 
@@ -413,12 +350,11 @@ Module Contents
 
 
 
-   .. py:method:: process_is_active(isactive=True)
+   .. py:method:: process_is_active(isactive = True)
 
       Change process log colour when a process is active.
 
-      :param isactive: boolean variable indicating if a process is active.
-      :type isactive: bool, optional
+      :param isactive: Boolean variable indicating if a process is active, by default True.
 
 
 
@@ -426,7 +362,8 @@ Module Contents
 
       Load project state from JSON file.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
@@ -434,15 +371,14 @@ Module Contents
 
       Save project state to a JSON file.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: run()
 
       Run entire script.
-
-      :rtype: None.
 
 
 
@@ -457,19 +393,22 @@ Module Contents
       Show text in the dataset information panel.
 
       :param txt: Message to be displayed in the datainfo panel
-      :type txt: str
 
 
 
-   .. py:method:: showlog(txt, replacelast=False)
+   .. py:method:: showlog(txt, replacelast = False)
 
       Show text on the process log.
 
       :param txt: Message to be displayed in the process log
-      :type txt: str
-      :param replacelast: flag to indicate whether the last row on the log should be
-                          overwritten.
-      :type replacelast: bool, optional
+      :param replacelast: Flag to indicate whether the last row on the log should be
+                          overwritten, by default False.
+
+
+
+   .. py:method:: run_on_startup()
+
+      Run on startup.
 
 
 
@@ -481,7 +420,6 @@ Module Contents
       they are closed
 
       :param dlg: Object to be appended to self.pdlg
-      :type dlg: object
 
 
 
@@ -493,7 +431,6 @@ Module Contents
    Class to provide a startup display while PyGMI loads into memory.
 
    :param pbarmax: Progress bar maximum value.
-   :type pbarmax: int
 
 
    .. py:method:: update()
@@ -502,7 +439,17 @@ Module Contents
 
 
 
-.. py:function:: main(nocgs=False)
+.. py:function:: get_crs_label(crs_input)
+
+   Get CRS label.
+
+   :param crs_input: CRS input
+
+   :returns: CRS simple label
+   :rtype: :py:class:`str`
+
+
+.. py:function:: main()
 
    Entry point for the PyGMI software.
 

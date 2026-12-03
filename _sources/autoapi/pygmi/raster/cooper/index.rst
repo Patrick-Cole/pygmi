@@ -49,44 +49,40 @@ Module Contents
    Class used to gather information via a GUI, for function gradients.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
    .. attribute:: azi
 
       Azimuth/filter direction (degrees)
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: elev
 
       Elevation (for sunshading, degrees from horizontal)
 
-      :type: float
+      :type: :py:class:`float`
 
    .. attribute:: order
 
       Order of DR filter - see paper. Try 1 first.
 
-      :type: int
+      :type: :py:class:`int`
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -94,15 +90,11 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
-
 
 
    .. py:method:: radiochange()
 
       Check radio button state.
-
-      :rtype: None.
 
 
 
@@ -110,20 +102,15 @@ Module Contents
 
    Gradients.
 
-   Compute directional derivative of image data. Based on code by
-   Gordon Cooper.
+   Compute directional derivative of image data. Based on code by Gordon Cooper.
 
    :param data: input numpy data array
-   :type data: numpy array
    :param azi: Filter direction (degrees)
-   :type azi: float
    :param xint: X interval/distance.
-   :type xint: float
    :param yint: Y interval/distance.
-   :type yint: float
 
-   :returns: **dt1** -- returns directional derivative
-   :rtype: float
+   :returns: returns directional derivative
+   :rtype: :py:class:`float`
 
 
 .. py:function:: thgrad(data, xint, yint)
@@ -133,14 +120,11 @@ Module Contents
    Compute total horizontal gradient.
 
    :param data: input numpy data array
-   :type data: numpy array
    :param xint: X interval/distance.
-   :type xint: float
    :param yint: Y interval/distance.
-   :type yint: float
 
-   :returns: **dt1** -- returns gradient.
-   :rtype: float
+   :returns: returns total horizontal gradient.
+   :rtype: :py:class:`float`
 
 
 .. py:function:: derivative_ratio(data, azi, order)
@@ -148,14 +132,11 @@ Module Contents
    Compute derivative ratio of image data. Based on code by Gordon Cooper.
 
    :param data: input numpy data array
-   :type data: numpy array
    :param azi: Filter direction (degrees)
-   :type azi: float
    :param order: Order of DR filter - see paper. Try 1 first.
-   :type order: float
 
-   :returns: **dr** -- returns derivative ratio
-   :rtype: float
+   :returns: returns derivative ratio
+   :rtype: :py:class:`float`
 
 
 .. py:class:: Visibility2d(parent=None)
@@ -166,38 +147,34 @@ Module Contents
    Class used to gather information via a GUI, for function visibility2d.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
    .. attribute:: wsize
 
       window size, must be odd
 
-      :type: int
+      :type: :py:class:`int`
 
    .. attribute:: dh
 
       height of observer above surface
 
-      :type: float
+      :type: :py:class:`float`
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -205,11 +182,9 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
 
 
-
-.. py:function:: visibility2d(data, wsize, dh, piter=iter)
+.. py:function:: visibility2d(idata, wsize, dh, piter = iter)
 
    Compute visibility as a textural measure.
 
@@ -217,17 +192,13 @@ Module Contents
    heights above the surface (see paper)
 
    :param data: input dataset - numpy MxN array
-   :type data: numpy array
    :param wsize: window size, must be odd
-   :type wsize: int
    :param dh: height of observer above surface
-   :type dh: float
    :param piter: Progress bar iterable. The default is iter.
-   :type piter: function, optional
 
-   :returns: * **vtot** (*numpy array*) -- Total visibility.
-             * **vstd** (*numpy array*) -- Visibility variation.
-             * **vsum** (*numpy array*) -- Visibility vector resultant.
+   :returns: * **vtot** (:py:class:`MaskedArray`) -- Total visibility.
+             * **vstd** (:py:class:`MaskedArray`) -- Visibility variation.
+             * **vsum** (:py:class:`MaskedArray`) -- Visibility vector resultant.
 
 
 .. py:function:: visibilitytot(data, wsize, dh)
@@ -238,26 +209,21 @@ Module Contents
    heights above the surface (see paper)
 
    :param data: input dataset - numpy MxN array
-   :type data: numpy array
    :param wsize: window size, must be odd
-   :type wsize: int
    :param dh: height of observer above surface
-   :type dh: float
 
-   :returns: * **vtot** (*numpy array*) -- Total visibility.
-             * **vstd** (*numpy array*) -- Visibility variation.
-             * **vsum** (*numpy array*) -- Visibility vector resultant.
+   :returns: Total visibility.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: nextpow2(n)
 
    Next power of 2.
 
-   :param n: Current value.
-   :type n: float or numpy array
+   :param n: Current value, can be float or array.
 
-   :returns: **m_i** -- Output.
-   :rtype: float or numpy array
+   :returns: Output.
+   :rtype: :py:class:`float` or :py:class:`numpy array`
 
 
 .. py:class:: AGC(parent=None)
@@ -268,32 +234,28 @@ Module Contents
    Class used to gather information via a GUI, for function AGC.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
    .. attribute:: wsize
 
       window size, must be odd
 
-      :type: int
+      :type: :py:class:`int`
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -301,26 +263,19 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
 
 
-
-.. py:function:: agc(data, wsize, atype='mean', nodata=0.0, piter=iter)
+.. py:function:: agc(idata, wsize, atype = 'mean', nodata = 0.0, piter = iter)
 
    AGC for map data, based on code by Gordon Cooper.
 
-   :param data: Raster data.
-   :type data: numpy array
+   :param idata: Raster data.
    :param wsize: Window size, must be odd.
-   :type wsize: int
    :param atype: AGC type - can be median, rms or mean, default is 'mean'.
-   :type atype: str, optional
    :param nodata: no data value, default is 0.
-   :type nodata: float, optional
    :param piter: Progress bar iterable. The default is iter.
-   :type piter: function, optional
 
-   :returns: **agcdata** -- Output AGC data
-   :rtype: numpy array
+   :returns: Output AGC data
+   :rtype: :py:class:`MaskedArray`
 
 

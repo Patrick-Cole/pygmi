@@ -5,7 +5,7 @@ pygmi.rsense.hyperspec
 
 .. autoapi-nested-parse::
 
-   Hyperspectral Interpretation Routines.
+   Hyperspectral interpretation routines.
 
 
 
@@ -14,7 +14,8 @@ Classes
 
 .. autoapisummary::
 
-   pygmi.rsense.hyperspec.GraphMap
+   pygmi.rsense.hyperspec.Graph
+   pygmi.rsense.hyperspec.Map
    pygmi.rsense.hyperspec.AnalSpec
    pygmi.rsense.hyperspec.ProcFeatures
 
@@ -36,7 +37,7 @@ Functions
 Module Contents
 ---------------
 
-.. py:class:: GraphMap
+.. py:class:: Graph
 
    Bases: :py:obj:`matplotlib.backends.backend_qtagg.FigureCanvasQTAgg`
 
@@ -44,12 +45,18 @@ Module Contents
    Graph Map widget.
 
 
-   .. py:method:: init_graph()
+   .. py:method:: compute_spectra()
 
-      Initialise the graph.
+      Compute the spectra.
 
-      :rtype: None.
 
+
+.. py:class:: Map
+
+   Bases: :py:obj:`matplotlib.backends.backend_qtagg.FigureCanvasQTAgg`
+
+
+   Graph Map widget.
 
 
    .. py:method:: compute_initial_figure()
@@ -66,14 +73,11 @@ Module Contents
    Analyse spectra GUI.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -82,9 +86,6 @@ Module Contents
       Button press callback.
 
       :param event: Mouse Event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
@@ -92,10 +93,11 @@ Module Contents
 
       Change library spectra for display.
 
-      :param row: row of table, unused.
-      :type row: int
 
-      :rtype: None.
+
+   .. py:method:: export()
+
+      Export displayed spectra.
 
 
 
@@ -103,28 +105,20 @@ Module Contents
 
       Change depth marker combo.
 
-      :rtype: None.
-
 
 
    .. py:method:: hull()
 
       Change whether hull is removed or not.
 
-      :rtype: None.
 
 
-
-   .. py:method:: load_splib(checked=False, nofile=True)
+   .. py:method:: load_splib(checked = False, nofile = True)
 
       Load ENVI spectral library data.
 
       :param checked: Set check state of button. Default is False.
-      :type checked: bool, optional
       :param nofile: No input filename. The default is True.
-      :type nofile: bool, optional
-
-      :rtype: None.
 
 
 
@@ -132,27 +126,28 @@ Module Contents
 
       On combo.
 
-      :rtype: None.
+
+
+   .. py:method:: toggle_rgb_view()
+
+      Toggle RGB view and single band view.
 
 
 
-   .. py:method:: rotate_view()
+   .. py:method:: overlay()
 
-      Rotates view.
-
-      :rtype: None.
+      Change whether to display extra spectrum.
 
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -160,15 +155,11 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
-
 
 
    .. py:method:: showtext()
 
       Show spectrum description in browser.
-
-      :rtype: None.
 
 
 
@@ -180,14 +171,11 @@ Module Contents
    GUI to process hyperspectral features.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -195,27 +183,22 @@ Module Contents
 
       Change product combo.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -225,36 +208,28 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
-.. py:function:: calcfeatures(dat, mineral, feature, ratio, product, *, cryst=None, rfilt=True, piter=iter, showlog=print)
+.. py:function:: calcfeatures(dat, mineral, feature, ratio, product, *, cryst = None, rfilt = True, piter = iter, showlog = print)
 
    Calculate feature dataset.
 
    :param dat: Input PyGMI data.
-   :type dat: list of pygmi.raster.datatypes.Data
    :param mineral: Mineral description.
-   :type mineral: str
    :param feature: Dictionary containing the hyperspectral features.
-   :type feature: dictionary
    :param ratio: Dictionary containing string definitions of ratios.
-   :type ratio: dictionary
    :param product: Final hyperspectral products. Each dictionary value, is a list of
                    features or ratios with thresholds to be combined.
-   :type product: dictionary
    :param cryst: Crystallinity of the product, if available
-   :type cryst: dictionary, optional
    :param rfilt: Flag to decide whether to filter final ratio products less than 1.0
-   :type rfilt: bool
    :param piter: Progress bar iterable. The default is iter.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
 
-   :returns: **datfin** -- Output datasets.
-   :rtype: list of pygmi.raster.datatypes.Data.
+   :returns: Output datasets.
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
 .. py:function:: indexcalc(formula, dat)
@@ -262,12 +237,10 @@ Module Contents
    Calculate an index using numexpr.
 
    :param formula: string expression containing index formula.
-   :type formula: str
    :param dat: Dictionary of variables to be used in calculation.
-   :type dat: dict
 
    :returns: **out** -- This can be a masked array.
-   :rtype: numpy array
+   :rtype: :py:class:`ndarray` or :py:class:`MaskedArray`
 
 
 .. py:function:: fproc(fdat, ptmp, dtmp, i1a, i2a, xdat, mtmp)
@@ -277,23 +250,16 @@ Module Contents
    This function finds the minimum value of a feature.
 
    :param fdat: Feature data
-   :type fdat: numpy array
    :param ptmp: Feature wavelengths.
-   :type ptmp: numpy array
    :param dtmp: Feature depths.
-   :type dtmp: numpy array
    :param i1a: Start index of feature definition.
-   :type i1a: int
    :param i2a: End Index of feature definition.
-   :type i2a: int
    :param xdat: Wavelengths of feature definition.
-   :type xdat: numpy array
    :param mtmp: Used in crystallinity calculation.
-   :type mtmp: numpy array
 
-   :returns: * **ptmp** (*numpy array*) -- Feature wavelengths.
-             * **dtmp** (*numpy array*) -- Feature depths.
-             * **mtmp** (*numpy array*) -- Used in crystallinity calculation.
+   :returns: * **ptmp** (:py:class:`ndarray`) -- Feature wavelengths.
+             * **dtmp** (:py:class:`ndarray`) -- Feature depths.
+             * **mtmp** (:py:class:`ndarray`) -- Used in crystallinity calculation.
 
 
 .. py:function:: cubic_calc(xdat, crem, imin)
@@ -301,14 +267,11 @@ Module Contents
    Find minimum of function using an analytic cubic calculation for speed.
 
    :param xdat: wavelengths - x data.
-   :type xdat: numpy array
    :param crem: continuum removed data - y data.
-   :type crem: numpy array
    :param imin: Index for estimated minimum.
-   :type imin: int
 
-   :returns: * **x** (*float*) -- wavelength at minimum.
-             * **y** (*float*) -- y value at minimum.
+   :returns: * **x** (:py:class:`float`) -- wavelength at minimum.
+             * **y** (:py:class:`float`) -- y value at minimum.
 
 
 .. py:function:: phulljit(sample1)
@@ -318,10 +281,9 @@ Module Contents
    This is only here to be called from the jit routines
 
    :param sample1: Sample to create a hull for.
-   :type sample1: numpy array
 
-   :returns: **out** -- Output hull.
-   :rtype: numpy array
+   :returns: Output hull.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: phull(y)
@@ -331,10 +293,9 @@ Module Contents
    Based on: https://stackoverflow.com/questions/73382974/how-to-apply-continuum-removal-in-spectral-graph
 
    :param y: Sample to create a hull for.
-   :type y: numpy array
 
-   :returns: **out** -- Output hull.
-   :rtype: numpy array
+   :returns: Output hull.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: readsli(ifile)
@@ -342,9 +303,8 @@ Module Contents
    Read an ENVI sli file.
 
    :param ifile: Input sli spectra file.
-   :type ifile: str
 
-   :returns: **spectra** -- Dictionary of spectra with wavelengths and reflectances.
-   :rtype: dictionary
+   :returns: Dictionary of spectra with wavelengths and reflectances.
+   :rtype: :py:class:`dict`
 
 

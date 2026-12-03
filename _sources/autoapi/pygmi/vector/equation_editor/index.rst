@@ -17,14 +17,6 @@ Classes
    pygmi.vector.equation_editor.EquationEditor
 
 
-Functions
----------
-
-.. autoapisummary::
-
-   pygmi.vector.equation_editor.eqedit
-
-
 Module Contents
 ---------------
 
@@ -40,26 +32,19 @@ Module Contents
    there is a requirement for band ratioing etc. It uses the numexpr library.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
    .. attribute:: equation
 
-      string with the equation in it
-
-      :type: str
+      String with the equation in it
 
    .. attribute:: bands
 
-      dictionary of bands
-
-      :type: dictionary
+      Dictionary of bands
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -67,19 +52,17 @@ Module Contents
 
       Update combo information.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
+      :type nodialog: :py:class:`bool`, *optional*
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -87,24 +70,5 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
-
-
-
-.. py:function:: eqedit(data, equation, colname, showlog=print)
-
-   Use equations on raster data.
-
-   :param data: A GeoDataFrame containing columns of data
-   :type data: GeoDataFrame
-   :param equation: Equation to compute.
-   :type equation: str
-   :param colname: New column name.
-   :type colname: str
-   :param showlog: Show information using a function. The default is print.
-   :type showlog: function, optional
-
-   :returns: **outdata** -- Output GeoDataFrame containing columns of data
-   :rtype: GeoDataFrame
 
 

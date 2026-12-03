@@ -5,7 +5,7 @@ pygmi.raster.menu
 
 .. autoapi-nested-parse::
 
-   Raster Menu Routines.
+   Raster menu routines.
 
 
 
@@ -28,7 +28,6 @@ Module Contents
    interface. Normal as well as context menus are defined here.
 
    :param parent: Reference to MainWidget class found in main.py. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: metadata()
@@ -79,6 +78,12 @@ Module Contents
 
 
 
+   .. py:method:: get_vectorb()
+
+      Raster to vector.
+
+
+
    .. py:method:: gradients()
 
       Compute different gradients.
@@ -94,12 +99,6 @@ Module Contents
    .. py:method:: raster_interp()
 
       Show raster data.
-
-
-
-   .. py:method:: cont()
-
-      Compute Continuation.
 
 
 

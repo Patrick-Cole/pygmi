@@ -34,9 +34,9 @@ Submodules
    /autoapi/pygmi/bholes/index
    /autoapi/pygmi/clust/index
    /autoapi/pygmi/em/index
-   /autoapi/pygmi/grav/index
-   /autoapi/pygmi/mag/index
+   /autoapi/pygmi/maggrv/index
    /autoapi/pygmi/main/index
+   /autoapi/pygmi/maps/index
    /autoapi/pygmi/menu_default/index
    /autoapi/pygmi/misc/index
    /autoapi/pygmi/mt/index

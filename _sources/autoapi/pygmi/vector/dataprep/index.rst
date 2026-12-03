@@ -5,7 +5,7 @@ pygmi.vector.dataprep
 
 .. autoapi-nested-parse::
 
-   Data Preparation for Vector Data.
+   Data preparation for vector data.
 
 
 
@@ -55,26 +55,22 @@ Module Contents
    shapefile.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -88,14 +84,11 @@ Module Contents
    This class grids point data using a nearest neighbourhood technique.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -103,15 +96,11 @@ Module Contents
 
       When dxy is changed on the interface, this updates rows and columns.
 
-      :rtype: None.
-
 
 
    .. py:method:: grid_method_change()
 
       When grid method is changed, this updated hidden controls.
-
-      :rtype: None.
 
 
 
@@ -121,23 +110,20 @@ Module Contents
 
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -147,7 +133,8 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
@@ -161,34 +148,28 @@ Module Contents
    This class reprojects datasets using the GeoPandas routines.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -199,30 +180,14 @@ Module Contents
 
    GUI to display and edit vector metadata.
 
-   This class allows the editing of the metadata for a vector dataset using a
-   GUI.
+   This class allows the editing of the metadata for a vector dataset using a GUI.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
-
-   .. attribute:: banddata
-
-      band data
-
-      :type: dictionary
-
-   .. attribute:: bandid
-
-      dictionary of strings containing band names.
-
-      :type: dictionary
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -230,16 +195,11 @@ Module Contents
 
       Accept option.
 
-      :rtype: None.
-
 
 
    .. py:method:: run()
 
       Entry point into the routine, used to run context menu item.
-
-      :returns: **tmp** -- True if successful, False otherwise.
-      :rtype: bool
 
 
 
@@ -251,14 +211,11 @@ Module Contents
    GUI to split a text file into smaller text files.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -272,27 +229,22 @@ Module Contents
 
       Get input file information.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -302,155 +254,113 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
-
 
 
 .. py:function:: blanking(gdat, x, y, bdist, extent, dxy, nullvalue)
 
    Blanks area further than a defined number of cells from input data.
 
-   :param gdat: grid data to blank.
-   :type gdat: numpy array
-   :param x: x coordinates.
-   :type x: numpy array
-   :param y: y coordinates.
-   :type y: numpy array
+   :param gdat: Grid data to blank.
+   :param x: X coordinates.
+   :param y: Y coordinates.
    :param bdist: Blanking distance in units for cell.
-   :type bdist: int
-   :param extent: extent of grid.
-   :type extent: list
+   :param extent: Extent of grid.
    :param dxy: Cell size.
-   :type dxy: float
    :param nullvalue: Null or nodata value.
-   :type nullvalue: float
 
-   :returns: **gdat** -- Masked output array.
-   :rtype: numpy array
+   :returns: Masked output array.
+   :rtype: :py:class:`ndarray`
 
 
-.. py:function:: cut_point(data, ifile, showlog=print)
-
-   Cuts a point dataset.
+.. py:function:: cut_point(data, ifile, showlog = print)
 
    Cut a point dataset using a shapefile.
 
    :param data: GeoPandas GeoDataFrame
-   :type data: GeoDataFrame
-   :param ifile: shapefile used to cut data
-   :type ifile: str
+   :param ifile: Shapefile used to cut data
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
 
-   :returns: **data** -- GeoPandas GeoDataFrame
-   :rtype: GeoDataFrame
+   :returns: GeoPandas GeoDataFrame
+   :rtype: :py:class:`GeoDataFrame`
 
 
 .. py:function:: txtlinecnt(filename)
 
    Count lines in text file.
 
-   :param filename: filename of text file.
-   :type filename: str
+   :param filename: Filename of text file.
 
-   :returns: **linecnt** -- Total number of lines in a file.
-   :rtype: int
+   :returns: Total number of lines in a file.
+   :rtype: :py:class:`int`
 
 
-.. py:function:: filesplit(ifile, num, mode='bytes', showlog=print, piter=None)
+.. py:function:: filesplit(ifile, num, mode = 'bytes', showlog = print, piter = ProgressBarText().iter)
 
    Split an input file into a number of output files.
 
    :param ifile: Input filename.
-   :type ifile: str
    :param num: Number of bytes or lines to split by.
-   :type num: int
    :param mode: Can be 'bytes', 'files' or 'lines'. The default is 'bytes'.
-   :type mode: str, optional
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
    :param piter: Progress iterator. The default is None.
-   :type piter: function, optional
-
-   :rtype: None.
 
 
-.. py:function:: gridxyz(x, y, z, dxy, *, nullvalue=1e+20, method='Nearest Neighbour', bdist=4.0, showlog=print)
+.. py:function:: gridxyz(x, y, z, dxy, *, nullvalue = 1e+20, method = 'Nearest Neighbour', bdist = 4.0, showlog = print)
 
    Grid xyz data.
 
    :param x: X coordinate values.
-   :type x: numpy array
    :param y: Y coordinate values.
-   :type y: numpy array
    :param z: Z or data values.
-   :type z: numpy array
    :param dxy: Grid cell size, in distance units.
-   :type dxy: float
    :param nullvalue: null or nodata value. The default is 1e+20.
-   :type nullvalue: float, optional
    :param method: Gridding method. The default is 'Nearest Neighbour'.
-   :type method: str, optional
    :param bdist: Blanking distance. The default is 4.0.
-   :type bdist: float, optional
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
 
-   :returns: **dat** -- Output raster dataset.
-   :rtype: pygmi.raster.datatypes.Data.
+   :returns: Output raster dataset.
+   :rtype: :py:class:`Data`
 
 
-.. py:function:: gridvolume(x, y, z, val, dxy, *, dat=None, showlog=print)
+.. py:function:: gridvolume(x, y, z, val, dxy, *, dat = None, showlog = print)
 
    Grid volume data.
 
    :param x: X coordinate values.
-   :type x: numpy array
    :param y: Y coordinate values.
-   :type y: numpy array
    :param z: Z coordinate values.
-   :type z: numpy array
    :param val: Data values.
-   :type val: numpy array
    :param dxy: Grid cell size, in distance units.
-   :type dxy: float
    :param dat: DEM data used to constrain surface. The default is None.
-   :type dat: pygmi.raster.datatypes.Data
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
 
-   :returns: **dat** -- Output raster dataset.
-   :rtype: pygmi.raster.datatypes.Data.
+   :returns: Output raster dataset.
+   :rtype: :py:class:`VoxModel`
 
 
 .. py:function:: lltomap(lat, lon)
 
-   Convert a latitude and longitude to a 1:50,000 sheet name.
+   Convert a latitude and longitude to a 1:50,000 map sheet name.
 
    :param lat: Latitude.
-   :type lat: float
    :param lon: Longitude.
-   :type lon: float
 
-   :returns: **mapsheet** -- Map sheet number.
-   :rtype: str
+   :returns: Map sheet number.
+   :rtype: :py:class:`str`
 
 
-.. py:function:: maptobounds(mapsheet, crs_to=None, showlog=print)
+.. py:function:: maptobounds(mapsheet, crs_to = None, showlog = print)
 
    Convert a South African map sheet name to bounds.
 
    :param mapsheet: Map sheet number. Four numbers and up to two letters denoting NE corner
                     in latitude and longitude and quadrants (A to D). Eg, 2928AB is
                     latitude 29, longitude 28, quadrant B of quadrant A.
-   :type mapsheet: str
    :param crs_to: Destination projection. The default is None.
-   :type crs_to: CRS, optional
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
 
-   :returns: **bounds** -- output bounds.
-   :rtype: list
+   :returns: Output bounds, defined as (xmin, ymin, xmax, ymax).
+   :rtype: :py:class:`tuple` of :py:class:`float`
 
 
 .. py:function:: maptovector(maplist)
@@ -458,78 +368,63 @@ Module Contents
    Create a vector layer from map numbers.
 
    :param maplist: List of strings containing map sheet numbers.
-   :type maplist: list
 
-   :returns: **data** -- GeoPandas GeoDataFrame
-   :rtype: GeoDataFrame
+   :returns: GeoPandas GeoDataFrame
+   :rtype: :py:class:`GeoDataFrame`
 
 
-.. py:function:: quickgrid(x, y, z, dxy, *, numits=4, showlog=print)
+.. py:function:: quickgrid(x, y, z, dxy, *, numits = 4, showlog = print)
 
    Do a quick grid.
 
-   :param x: array of x coordinates
-   :type x: numpy array
-   :param y: array of y coordinates
-   :type y: numpy array
-   :param z: array of z values - this is the column being gridded
-   :type z: numpy array
-   :param dxy: cell size for the grid, in both the x and y direction.
-   :type dxy: float
-   :param numits: number of iterations. By default its 4. If this is negative, a maximum
+   :param x: Array of x coordinates
+   :param y: Array of y coordinates
+   :param z: Array of z values - this is the column being gridded
+   :param dxy: Cell size for the grid, in both the x and y direction.
+   :param numits: Number of iterations. By default its 4. If this is negative, a maximum
                   will be calculated and used.
-   :type numits: int
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
 
-   :returns: **newz** -- M x N array of z values
-   :rtype: numpy array
+   :returns: M x N array of z values
+   :rtype: :py:class:`MaskedArray`
 
 
-.. py:function:: reprojxy(x, y, iwkt, owkt, showlog=print)
+.. py:function:: reprojxy(x, y, iwkt, owkt, showlog = print)
 
    Reproject x and y coordinates.
 
-   :param x: x coordinates
-   :type x: numpy array or float
-   :param y: y coordinates
-   :type y: numpy array or float
+   :param x: X coordinates
+   :param y: Y coordinates
    :param iwkt: Input wkt description or EPSG code (int) or CRS
-   :type iwkt: str, int, CRS
    :param owkt: Output wkt description or EPSG code (int) or CRS
-   :type owkt: str, int, CRS
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
 
-   :returns: * **xout** (*numpy array*) -- x coordinates.
-             * **yout** (*numpy array*) -- y coordinates.
+   :returns: * **xout** (:py:class:`ndarray` or :py:obj:`None`) -- X coordinates.
+             * **yout** (:py:class:`ndarray` or :py:obj:`None`) -- Y coordinates.
 
 
-.. py:function:: xy_to_r(x, y, piter=iter)
+.. py:function:: xy_to_r(x, y, piter = iter)
 
    Convert x an y values on a section to r.
 
    This will take into account r being reset for each depth.
 
-   :param x: x coordinates
-   :type x: numpy array or float
-   :param y: y coordinates
-   :type y: numpy array or float
+   :param x: X coordinates
+   :param y: Y coordinates
+   :param piter: Progress bar iterable, default is iter.
 
-   :returns: **r** -- r coordinates.
-   :rtype: numpy array
+   :returns: r coordinates.
+   :rtype: :py:class:`ndarray`
 
 
-.. py:function:: fast_sort(points, piter=iter)
+.. py:function:: fast_sort(pointsin, piter = iter)
 
    Fast sort of coordinate pairs.
 
-   :param points: Coordinates.
-   :type points: numpy array
-   :param piter: progress bar iterable, default is iter.
-   :type piter: function, optional
+   :param pointsin: Coordinates.
+   :param piter: Progress bar iterable, default is iter.
 
-   :returns: **sorted_pts** -- Sorted coordinates.
-   :rtype: list
+   :returns: Sorted coordinates.
+   :rtype: :py:class:`list`
 
 

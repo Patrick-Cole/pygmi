@@ -29,6 +29,7 @@ Functions
    pygmi.rsense.transforms.pca_calc_fitlist
    pygmi.rsense.transforms.blockwise_cov
    pygmi.rsense.transforms.blockwise_dot
+   pygmi.rsense.transforms.standardise_signs
 
 
 Module Contents
@@ -42,26 +43,22 @@ Module Contents
    GUI to perform MNF transform.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -69,15 +66,11 @@ Module Contents
 
       Change the interface to reflect whether full calculation is needed.
 
-      :rtype: None.
-
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -87,7 +80,8 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
@@ -99,26 +93,22 @@ Module Contents
    GUI to perform PCA transform.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -126,15 +116,11 @@ Module Contents
 
       Change the interface to reflect whether full calculation is needed.
 
-      :rtype: None.
-
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -144,89 +130,73 @@ Module Contents
 
       Updates self.outdata, which is used as input to other modules.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
-.. py:function:: get_noise(x2d, mask, noisetype='', piter=iter)
+.. py:function:: get_noise(x2d, mask, noisetype = '', piter = iter)
 
    Calculate noise dataset from original data.
 
    :param x2d: Input array, of dimension (MxNxChannels).
-   :type x2d: numpy array
+   :type x2d: :py:class:`numpy array`
    :param mask: mask of dimension (MxN).
-   :type mask: numpy array
+   :type mask: :py:class:`numpy array`
    :param noisetype: Noise type to calculate. Can be 'diagonal', 'hv average' or ''.
                      The default is ''.
-   :type noisetype: str, optional
+   :type noisetype: :py:class:`str`, *optional*
    :param piter: Iteration function, used for progress bars. The default is iter.
-   :type piter: function, optional
+   :type piter: :py:class:`function`, *optional*
 
-   :returns: * **nevals** (*numpy array*) -- Noise eigenvalues.
-             * **nevecs** (*numpy array*) -- Noise eigenvectors.
+   :returns: W array.
+   :rtype: :py:class:`ndarray`
 
 
-.. py:function:: mnf_calc(dat, *, ncmps=None, noisetxt='hv average', showlog=print, piter=iter, fwdonly=True)
+.. py:function:: mnf_calc(idat, *, ncmps = None, noisetxt = 'hv average', showlog = print, piter = iter, fwdonly = True)
 
    MNF Calculation.
 
-   :param dat: List of PyGMI Data.
-   :type dat: list of pygmi.raster.datatypes.Data.
+   :param idat: List of PyGMI Data.
    :param ncmps: Number of components to use for filtering. The default is None
                  (meaning all).
-   :type ncmps: int or None, optional
    :param noisetxt: Noise type. Can be 'diagonal', 'hv average' or 'quad'. The default is
                     'hv average'.
-   :type noisetxt: txt, optional
    :param showlog: Function for printing text. The default is print.
-   :type showlog: function, optional
    :param piter: Iteration function, used for progress bars. The default is iter.
-   :type piter: function, optional
    :param fwdonly: Option to perform forward calculation only. The default is True.
-   :type fwdonly: bool, optional
 
-   :returns: * **odata** (*list of pygmi.raster.datatypes.Data.*) -- Output list of PyGMI Data. Can be forward or inverse transformed data.
-             * **ev** (*numpy array*) -- Explained variance, from PCA.
+   :returns: * **odata** (:py:class:`list` of :py:class:`Data`) -- Output list of PyGMI Data. Can be forward or inverse transformed data.
+             * **ev** (:py:class:`ndarray`) -- Explained variance, from PCA.
 
 
-.. py:function:: pca_calc(dat, ncmps=None, showlog=print, piter=iter, fwdonly=True)
+.. py:function:: pca_calc(idat, ncmps = None, showlog = print, piter = iter, fwdonly = True)
 
    PCA Calculation.
 
-   :param dat: List of PyGMI Data.
-   :type dat: list of pygmi.raster.datatypes.Data.
-   :param ncmps: Number of components to use for filtering. The default is None
-                 (meaning all).
-   :type ncmps: int or None, optional
+   :param idat: List of PyGMI Data.
+   :param ncmps: Number of components to use for filtering. The default is None. (meaning all).
    :param showlog: Function for printing text. The default is print.
-   :type showlog: function, optional
    :param piter: Iteration function, used for progress bars. The default is iter.
-   :type piter: function, optional
    :param fwdonly: Option to perform forward calculation only. The default is True.
-   :type fwdonly: bool, optional
 
-   :returns: * **odata** (*list of pygmi.raster.datatypes.Data.*) -- Output list of PyGMI Data. Can be forward or inverse transformed data.
-             * **ev** (*numpy array*) -- Explained variance, from PCA.
+   :returns: * **odata** (:py:class:`list` of :py:class:`Data`) -- Output list of PyGMI Data. Can be forward or inverse transformed data.
+             * **ev** (:py:class:`ndarray`) -- Explained variance, from PCA.
 
 
-.. py:function:: pca_calc_fitlist(flist, ncmps=None, showlog=print, piter=iter, fwdonly=True)
+.. py:function:: pca_calc_fitlist(flist, ncmps = None, showlog = print, piter = iter, fwdonly = True)
 
    PCA Calculation with using list of files in common fit.
 
    :param flist: List of PyGMI Data. Can be 2D for multiple files.
-   :type flist: list of pygmi.raster.datatypes.Data.
    :param ncmps: Number of components to use for filtering. The default is None
                  (meaning all).
-   :type ncmps: int or None, optional
    :param showlog: Function for printing text. The default is print.
-   :type showlog: function, optional
    :param piter: Iteration function, used for progress bars. The default is iter.
-   :type piter: function, optional
    :param fwdonly: Option to perform forward calculation only. The default is True.
-   :type fwdonly: bool, optional
 
-   :returns: * **odata** (*list of pygmi.raster.datatypes.Data.*) -- Output list of PyGMI Data.Can be forward or inverse transformed data.
-             * **ev** (*numpy array*) -- Explained variance, from PCA.
+   :returns: * **odata** (:py:class:`list` of :py:class:`Data`) -- Output list of PyGMI Data.Can be forward or inverse transformed data.
+             * **ev** (:py:class:`ndarray`) -- Explained variance, from PCA.
 
 
 .. py:function:: blockwise_cov(A)
@@ -234,13 +204,12 @@ Module Contents
    Blockwise covariance.
 
    :param A: Matrix.
-   :type A: numpy array
 
-   :returns: **ncov** -- Covariance matrix.
-   :rtype: numpy array
+   :returns: Covariance matrix.
+   :rtype: :py:class:`ndarray`
 
 
-.. py:function:: blockwise_dot(A, B, max_elements=int(2**27))
+.. py:function:: blockwise_dot(A, B, max_elements = 2**27)
 
    Compute the dot product of two matrices in a block-wise fashion.
 
@@ -250,13 +219,23 @@ Module Contents
    from : https://stackoverflow.com/questions/20983882/efficient-dot-products-of-large-memory-mapped-arrays
 
    :param A: MxN matrix.
-   :type A: numpy array
    :param B: NxO matrix.
-   :type B: Numpy array
    :param max_elements: Maximum number of elements in a block. The default is int(2**27).
-   :type max_elements: int, optional
 
-   :returns: **out** -- Output dot product.
-   :rtype: numpy array
+   :returns: Output dot product.
+   :rtype: :py:class:`ndarray`
+
+
+.. py:function:: standardise_signs(u, vh)
+
+   Standardize the signs of U and Vh matrices from SVD.
+
+   Ensures the largest absolute value in each column of U is positive.
+
+   :param u: U matrix from SVD.
+   :param vh: Vh matrix from SVD.
+
+   :returns: * **u_std** (:py:class:`ndarray`) -- Standardized U matrix.
+             * **vh_std** (:py:class:`ndarray`) -- Standardized Vh matrix.
 
 

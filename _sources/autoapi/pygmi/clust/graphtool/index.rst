@@ -44,10 +44,9 @@ Module Contents
       Routine to get the scattergram with histogram overlay.
 
       :param bins: Number of bins.
-      :type bins: int
 
-      :returns: **xymahist** -- Output data.
-      :rtype: numpy array
+      :returns: Output data.
+      :rtype: :py:class:`ndarray`
 
 
 
@@ -56,14 +55,11 @@ Module Contents
       Routine to get the scattergram with cluster overlay.
 
       :param bins: Number of bins.
-      :type bins: int
-      :param dattmp: List of PyGMI raster data (pygmi.raster.datatypes.Data).
-      :type dattmp: list
+      :param dattmp: List of PyGMI raster data.
       :param ctmp: Cluster indices.
-      :type ctmp: list
 
-      :returns: **xymahist** -- Output data.
-      :rtype: numpy array
+      :returns: Output data.
+      :rtype: :py:class:`ndarray`
 
 
 
@@ -71,15 +67,11 @@ Module Contents
 
       Initialize the Graph.
 
-      :rtype: None.
-
 
 
    .. py:method:: polyint()
 
       Polygon Interactor routine.
-
-      :rtype: None.
 
 
 
@@ -87,26 +79,19 @@ Module Contents
 
       Routine to setup the coordinates for the scattergram.
 
-      :rtype: None.
-
 
 
    .. py:method:: setup_hist()
 
       Routine to setup the 1D histograms.
 
-      :rtype: None.
 
 
-
-   .. py:method:: update_graph(clearaxis=False)
+   .. py:method:: update_graph(clearaxis = False)
 
       Draw Routine.
 
       :param clearaxis: True to clear the axis. The default is False.
-      :type clearaxis: bool, optional
-
-      :rtype: None.
 
 
 
@@ -122,23 +107,17 @@ Module Contents
 
       Initialize the Graph.
 
-      :rtype: None.
-
 
 
    .. py:method:: polyint()
 
       Polygon Integrator.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_graph()
 
       Draw routine.
-
-      :rtype: None.
 
 
 
@@ -149,24 +128,25 @@ Module Contents
 
    Polygon Interactor for the graph tool.
 
+   :param axtmp: Matplotlib axis.
+   :param pntxy: X and Y mouse coordinates in N by 2 array.
+
    .. attribute:: epsilon
 
       Epsilon tolerance for index detection.
 
-      :type: int
+      :type: :py:class:`int`
 
    .. attribute:: polyi_changed
 
       Qt signal when polygon has changed.
 
-      :type: QtCore.Signal
+      :type: :py:class:`QtCore.Signal`
 
 
    .. py:method:: draw_callback()
 
       Draw callback.
-
-      :rtype: None.
 
 
 
@@ -175,9 +155,6 @@ Module Contents
       Create new Polygon.
 
       :param npoly: New polygon coordinates.
-      :type npoly: list
-
-      :rtype: None.
 
 
 
@@ -186,10 +163,9 @@ Module Contents
       Get the index of vertex under point if within epsilon tolerance.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
 
       :returns: **ind** -- Index of vertex under point.
-      :rtype: int or None
+      :rtype: :py:class:`int` or :py:obj:`None`
 
 
 
@@ -198,9 +174,6 @@ Module Contents
       Button press callback.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
@@ -209,17 +182,12 @@ Module Contents
       Button release callback.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
    .. py:method:: update_plots()
 
       Update plots.
-
-      :rtype: None.
 
 
 
@@ -228,9 +196,6 @@ Module Contents
       Mouse notify callback.
 
       :param event: Mouse event.
-      :type event: matplotlib.backend_bases.MouseEvent
-
-      :rtype: None.
 
 
 
@@ -242,14 +207,11 @@ Module Contents
    Main graph tool GUI routine.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -257,15 +219,11 @@ Module Contents
 
       On cross plot, delete polygon.
 
-      :rtype: None.
-
 
 
    .. py:method:: on_map_dpoly()
 
       On map delete polygon.
-
-      :rtype: None.
 
 
 
@@ -273,15 +231,11 @@ Module Contents
 
       On cross plot, combo.
 
-      :rtype: None.
-
 
 
    .. py:method:: on_cp_combo2()
 
       On cross plot, combo 2.
-
-      :rtype: None.
 
 
 
@@ -289,15 +243,11 @@ Module Contents
 
       On cross plot, combo 3.
 
-      :rtype: None.
-
 
 
    .. py:method:: on_map_combo()
 
       On map combo.
-
-      :rtype: None.
 
 
 
@@ -305,19 +255,16 @@ Module Contents
 
       On map combo 2.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -325,23 +272,17 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_map()
 
       Update map.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_hist()
 
       Update histogram.
-
-      :rtype: None.
 
 
 
@@ -353,13 +294,10 @@ Module Contents
    depreciated. Follows http://geomalgorithms.com/a02-_lines.html
 
    :param p: Point.
-   :type p: numpy array
    :param s0: Start of segment.
-   :type s0: numpy array
    :param s1: End of segment.
-   :type s1: numpy array
 
    :returns: Distance of point to segment.
-   :rtype: numpy array
+   :rtype: :py:class:`ndarray`
 
 

@@ -28,22 +28,17 @@ Module Contents
    MagInvert - GUI class for magnetic inversion.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
-
 
 
    .. py:method:: apply_changes()
 
       Apply changes.
-
-      :rtype: None.
 
 
 
@@ -52,11 +47,9 @@ Module Contents
       Combo box choice routine.
 
       :param combo: Combo box.
-      :type combo: QComboBox
+      :type combo: :py:class:`QComboBox`
       :param dtxt: Text to describe new raster data entry.
-      :type dtxt: str
-
-      :rtype: None.
+      :type dtxt: :py:class:`str`
 
 
 
@@ -64,15 +57,11 @@ Module Contents
 
       Combo box to choose current DTM.
 
-      :rtype: None.
-
 
 
    .. py:method:: choose_model()
 
       Choose model file.
-
-      :rtype: None.
 
 
 
@@ -83,10 +72,10 @@ Module Contents
       Uses a masked grid.
 
       :param gdata: Raster dataset.
-      :type gdata: numpy array
+      :type gdata: :py:class:`numpy array`
 
       :returns: Output dataset.
-      :rtype: numpy masked array
+      :rtype: :py:class:`numpy masked array`
 
 
 
@@ -94,15 +83,11 @@ Module Contents
 
       Get current grid extents and parameters.
 
-      :rtype: None.
-
 
 
    .. py:method:: init()
 
       Initialise parameters.
-
-      :rtype: None.
 
 
 
@@ -110,15 +95,11 @@ Module Contents
 
       Update layers.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_model_combos()
 
       Update model combos.
-
-      :rtype: None.
 
 
 
@@ -126,15 +107,11 @@ Module Contents
 
       Update combos.
 
-      :rtype: None.
-
 
 
    .. py:method:: update_vals()
 
       Update the visible model extent parameters.
-
-      :rtype: None.
 
 
 
@@ -143,9 +120,6 @@ Module Contents
       Adjust XY dimensions when cell size changes.
 
       :param dxy: Cell dimension.
-      :type dxy: float
-
-      :rtype: None.
 
 
 
@@ -154,25 +128,21 @@ Module Contents
       Adjust Z dimension when cell size changes.
 
       :param d_z: Layer thickness.
-      :type d_z: float
-
-      :rtype: None.
 
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -182,7 +152,8 @@ Module Contents
 
       Based on the SimPEG example.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 

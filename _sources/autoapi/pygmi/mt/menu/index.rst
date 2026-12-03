@@ -5,7 +5,7 @@ pygmi.mt.menu
 
 .. autoapi-nested-parse::
 
-   MT Menu Routines.
+   MT menu routines.
 
 
 
@@ -28,7 +28,6 @@ Module Contents
    interface. Normal as well as context menus are defined here.
 
    :param parent: Reference to MainWidget class found in main.py. Default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: birrp()

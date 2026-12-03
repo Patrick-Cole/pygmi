@@ -5,7 +5,7 @@ pygmi.rsense.iodefs
 
 .. autoapi-nested-parse::
 
-   Import remote sensing data.
+   Import and export of remote sensing data.
 
 
 
@@ -64,26 +64,22 @@ Module Contents
    Import Data GUI - Interfaces with rasterio routines.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -91,13 +87,14 @@ Module Contents
 
       Get the satellite filename.
 
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
+
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -112,38 +109,39 @@ Module Contents
    to be used by other routines.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
    .. attribute:: idir
 
       Input directory.
 
-      :type: str
+      :type: :py:class:`str`
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
-   .. py:method:: get_sfile(nodialog=False)
+   .. py:method:: get_sfile(nodialog = False)
 
       Get the satellite filenames.
+
+      :param nodialog: Run settings without a dialog. The default is False.
+
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
@@ -151,15 +149,11 @@ Module Contents
 
       Set the sensor band data.
 
-      :rtype: None.
-
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -171,26 +165,22 @@ Module Contents
    GUI import Sentinel 5P data and export to shapefile.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -198,15 +188,11 @@ Module Contents
 
       Choose clip style.
 
-      :rtype: None.
-
 
 
    .. py:method:: loadshp()
 
       Load shapefile filename.
-
-      :rtype: None.
 
 
 
@@ -214,16 +200,14 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
-
 
 
    .. py:method:: get_5P_meta()
 
       Get 5P metadata.
 
-      :returns: **meta** -- Dictionary containing metadata.
-      :rtype: Dictionary
+      :returns: Dictionary containing metadata.
+      :rtype: :py:class:`dict`
 
 
 
@@ -232,10 +216,9 @@ Module Contents
       Get 5P data.
 
       :param meta: Dictionary containing metadata.
-      :type meta: Dictionary
 
-      :returns: **gdf** -- geopandas dataframe.
-      :rtype: DataFrame
+      :returns: GeoPandas dataframe.
+      :rtype: :py:class:`DataFrame`
 
 
 
@@ -247,14 +230,11 @@ Module Contents
    GUI to export Raster File List.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -262,16 +242,11 @@ Module Contents
 
       Click ternary event.
 
-      :rtype: None.
-
 
 
    .. py:method:: run()
 
       Entry point into the routine, used to run context menu item.
-
-      :returns: True if successful, False otherwise.
-      :rtype: bool
 
 
 
@@ -281,41 +256,35 @@ Module Contents
 
 
 
-   .. py:method:: get_odir(odir='')
+   .. py:method:: get_odir(odir = '')
 
       Get output directory.
 
       :param odir: Output directory submitted for testing. The default is ''.
-      :type odir: str, optional
-
-      :rtype: None.
 
 
 
-.. py:function:: calculate_toa(dat, showlog=print)
+.. py:function:: calculate_toa(dat, showlog = print)
 
    Top of atmosphere correction.
 
    Includes VNIR, SWIR and TIR bands.
 
    :param dat: PyGMI raster dataset
-   :type dat: pygmi.raster.datatypes.Data
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
 
-   :returns: **out** -- PyGMI raster dataset
-   :rtype: pygmi.raster.datatypes.Data
+   :returns: PyGMI raster dataset
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
 .. py:function:: consolidate_aster_list(flist)
 
    Consolidate ASTER files from a file list, getting rid of extra files.
 
-   :param flist: List of filenames.
-   :type flist: list
+   :param flist: List of all filenames.
 
-   :returns: **flist** -- List of filenames.
-   :rtype: list
+   :returns: List of consolidated filenames.
+   :rtype: :py:class:`list` of :py:class:`str`
 
 
 .. py:function:: convert_ll_to_utm(lon, lat)
@@ -325,12 +294,10 @@ Module Contents
    https://stackoverflow.com/a/40140326/4556479
 
    :param lon: Longitude.
-   :type lon: float
-   :param lat: latitude.
-   :type lat: float
+   :param lat: Latitude.
 
-   :returns: **epsg_code** -- EPSG code.
-   :rtype: str
+   :returns: EPSG code.
+   :rtype: :py:class:`str`
 
 
 .. py:function:: etree_to_dict(t)
@@ -340,236 +307,172 @@ Module Contents
    From K3--rnc: https://stackoverflow.com/questions/7684333/converting-xml-to-dictionary-using-elementtree
 
    :param t: Root.
-   :type t: Elementtree
 
-   :returns: **d** -- Dictionary of ElementTree items.
-   :rtype: dictionary
+   :returns: Dictionary of ElementTree items.
+   :rtype: :py:class:`dict`
 
 
-.. py:function:: export_batch(indata, odir, filt, *, tnames=None, piter=None, showlog=print, otype=None, sunfile=None, cell=25.0, alpha=0.75)
+.. py:function:: export_batch(indata, odir, filt, *, tnames = None, piter = ProgressBarText().iter, showlog = print, otype = None, sunfile = None, cell = 25.0, alpha = 0.75)
 
    Export a batch of files directly from satellite format to disk.
 
    :param indata: Dictionary containing 'RasterFileList' as one of its keys.
-   :type indata: dictionary
    :param odir: Output Directory.
-   :type odir: str
-   :param filt: type of file to export.
-   :type filt: str
-   :param tnames: list of band names to import, in order. the default is None.
-   :type tnames: list, optional
+   :param filt: Type of file to export.
+   :param tnames: List of band names to import, in order. the default is None.
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param otype: output type of file, regular or RGB ternary (with possible sunshading)
-   :type otype: str
-   :param sunfile: either a filename of an external file to be used for sunshading, or an
+   :param otype: Output type of file, regular or RGB ternary (with possible sunshading)
+   :param sunfile: Either a filename of an external file to be used for sunshading, or an
                    existing band name. the default is None.
-   :type sunfile: str
    :param cell: Between 1 and 100 - controls sunshade detail. The default is 25.
-   :type cell: float
    :param alpha: How much incident light is reflected (0 to 1). The default is .75.
-   :type alpha: float
-
-   :rtype: None.
 
 
-.. py:function:: files_to_rastermeta(allfiles, piter=iter, showlog=print)
+.. py:function:: files_to_rastermeta(allfiles, piter=iter, showlog = print)
 
    Import files to a RasterMeta item.
 
    :param allfiles: List of filenames.
-   :type allfiles: list
    :param piter: Progress bar iterable. Default is iter.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
 
-   :returns: * **bands** (*dict*) -- Bands
-             * **tnames** (*dict*) -- Sensor types
-             * **filelist** (*list*) -- List of RasterMeta data.
+   :returns: * **bands** (:py:class:`dict`) -- Bands
+             * **tnames** (:py:class:`dict`) -- Sensor types
+             * **filelist** (:py:class:`list`) -- List of RasterMeta data.
 
 
-.. py:function:: get_data(ifile, *, piter=None, showlog=print, tnames=None, metaonly=False, bounds=None)
+.. py:function:: get_data(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False, bounds = None)
 
    Load a raster dataset off the disk using the rasterio libraries.
 
    It returns the data in a PyGMI data object.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
    :param bounds: Bounds of data to import as (left, bottom, right, top)
-   :type bounds: tuple
 
-   :returns: **dat** -- Dataset imported
-   :rtype: list of pygmi.raster.datatypes.Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_from_rastermeta(ldata, *, piter=None, showlog=print, tnames=None, metaonly=False, bounds=None)
+.. py:function:: get_from_rastermeta(ldata, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False, bounds = None)
 
    Import data from a RasterMeta item.
 
    For convenience a Data object is also accepted as input.
 
-   :param ldata: RasterMeta item.
-   :type ldata: RasterMeta or pygmi.raster.datatypes.Data
+   :param ldata: RasterMeta or Data item.
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the files. The default is False.
-   :type metaonly: bool, optional
    :param bounds: Bounds of data to import as (left, bottom, right, top)
-   :type bounds: tuple
 
-   :returns: **dat** -- List of data.
-   :rtype: list  of pygmi.raster.datatypes.Data
+   :returns: List of Data
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_emit(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_emit(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get EMIT Data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_modisv6(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_modisv6(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get MODIS v006 data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_landsat(ifilet, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_landsat(ifilet, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get Landsat Data.
 
-   :param ifilet: filename to import
-   :type ifilet: str
+   :param ifilet: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- PyGMI raster dataset
-   :rtype: pygmi.raster.datatypes.Data
+   :returns: Dataset imported.
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_worldview(ifilet, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_worldview(ifilet, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get WorldView Data.
 
-   :param ifilet: filename to import
-   :type ifilet: str
+   :param ifilet: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- PyGMI raster dataset
-   :rtype: pygmi.raster.datatypes.Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_hyperion(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_hyperion(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get Hyperion Data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- PyGMI raster dataset
-   :rtype: pygmi.raster.datatypes.Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_sentinel1(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_sentinel1(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get Sentinel-1 Data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_sentinel2(ifile, *, piter=None, showlog=print, tnames=None, metaonly=False, bounds=None)
+.. py:function:: get_sentinel2(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False, bounds = None)
 
    Get Sentinel-2 Data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
    :param bounds: Bounds of data to import as (left, bottom, right, top)
-   :type bounds: tuple
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
 .. py:function:: get_sentinel2_metadata(ifile)
@@ -577,67 +480,51 @@ Module Contents
    Get extra metadata from xml files which rasterio does not access.
 
    :param ifile: Input filename.
-   :type ifile: str
 
-   :returns: **meta** -- Output metadata.
-   :rtype: dictionary
+   :returns: Output metadata.
+   :rtype: :py:class:`dict`
 
 
-.. py:function:: get_spot(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_spot(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get Spot DIMAP Data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_aster_zip(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_aster_zip(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get ASTER zip Data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_aster_tif(ifiles, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_aster_tif(ifiles, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get ASTER tif Data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifiles: Filenames to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
 .. py:function:: get_aster_metadata(ifile)
@@ -645,50 +532,39 @@ Module Contents
    Get extra metadata from met files which rasterio does not access.
 
    :param ifile: Input filename.
-   :type ifile: str
 
-   :returns: **meta** -- Output metadata.
-   :rtype: dictionary
+   :returns: Output metadata.
+   :rtype: :py:class:`dict`
 
 
-.. py:function:: get_aster_hdf(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_aster_hdf(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get ASTER hdf Data.
 
    This function needs the original filename to extract the date.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_aster_ged(ifile, piter=None, showlog=print, tnames=None, metaonly=False)
+.. py:function:: get_aster_ged(ifile, piter = ProgressBarText().iter, showlog = print, tnames = None, metaonly = False)
 
    Get ASTER GED data.
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
-   :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
+   :param tnames: List of band names to import, in order. The default is None.
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
 .. py:function:: get_aster_ged_bin(ifile)
@@ -714,39 +590,30 @@ Module Contents
    Geolocation_Longitude_Description: Longitude
    ASTER_GDEM_ASTGDEM_Description: ASTER GDEM resampled to NAALSED
 
-   :param ifile: filename to import
-   :type ifile: str
+   :param ifile: Filename to import
 
-   :returns: **dat** -- dataset imported
-   :rtype: PyGMI raster Data
+   :returns: Dataset imported
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: get_ternary(dat, sunfile=None, clippercl=1.0, clippercu=1.0, cell=25.0, alpha=0.75, piter=iter, showlog=print)
+.. py:function:: get_ternary(dat, sunfile = None, clippercl = 1.0, clippercu = 1.0, cell = 25.0, alpha = 0.75, piter = iter, showlog = print)
 
    Create a ternary image, with optional sunshading.
 
-   :param dat: PyGMI Data.
-   :type dat: list of pygmi.raster.datatypes.Data
+   :param dat: PyGMI Data list.
    :param sunfile: Sunshading band or filename. The default is None.
-   :type sunfile: str, optional
    :param clippercl: Lower clip percentage for colour bar. The default is 1.
-   :type clippercl: float, optional
    :param clippercu: Upper clip percentage for colour bar. The default is 1.
-   :type clippercu: float, optional
    :param cell: Between 1 and 100 - controls sunshade detail. The default is 25.
-   :type cell: float, optional
    :param alpha: How much incident light is reflected (0 to 1). The default is .75.
-   :type alpha: float, optional
    :param piter: Progress bar iterable. Default is None.
-   :type piter: function, optional
    :param showlog: Routine to show text messages. The default is print.
-   :type showlog: function, optional
 
-   :returns: **newimg** -- list of PyGMI data.
-   :rtype: list of pygmi.raster.datatypes.Data.
+   :returns: List of PyGMI data.
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 
-.. py:function:: set_export_filename(dat, odir, otype=None)
+.. py:function:: set_export_filename(dat, odir, otype = None)
 
    Set the export filename according to convention.
 
@@ -754,24 +621,20 @@ Module Contents
    output filenames to avoid names getting too long.
 
    :param dat: List of PyGMI data.
-   :type dat: list of pygmi.raster.datatypes.Data.
    :param odir: Output directory.
-   :type odir: str
    :param otype: Output file type. Default is None.
-   :type otype: str, optional.
 
-   :returns: **ofile** -- Output file name.
-   :rtype: str
+   :returns: Output file name.
+   :rtype: :py:class:`str`
 
 
 .. py:function:: utm_to_south(dat)
 
    Make sure all UTM labels are for southern hemisphere.
 
-   :param dat: List of Data.
-   :type dat: list of pygmi.raster.datatypes.Data
+   :param dat: List of Data
 
-   :returns: **dat** -- List of Data.
-   :rtype: list of pygmi.raster.datatypes.Data
+   :returns: List of Data
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 

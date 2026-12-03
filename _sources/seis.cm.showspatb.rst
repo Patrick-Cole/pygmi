@@ -2,7 +2,7 @@ Show Spatial Variation of the b-value
 -------------------------------------
 This allows for the calculation of the b-value over an area rather than over the complete list of events. The function sorts the events proximity to a grid value, defined in terms of latitudes and longitudes, only using grid values with more than a predefined number of events. Each grid value has its b-value calculated. This shows how the b-value changes over an area. Only local magnitudes are used for the calculation. 
 
-The calculation of the variation is based on the description by Wesseloo (2014), although thee b-value calculation uses the CMAX method (Mignan and Woessner, 2012)
+The calculation of the variation is based on the description by Wesseloo (2014), although the b-value calculation uses the CMAX method (Mignan and Woessner, 2012)
 
 The options are:
 

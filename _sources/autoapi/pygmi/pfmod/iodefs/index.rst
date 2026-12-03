@@ -31,26 +31,23 @@ Module Contents
    Import Data.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
+      :type nodialog: :py:class:`bool`, *optional*
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 
@@ -59,9 +56,6 @@ Module Contents
       Import leapfrog csv block models.
 
       :param filename: Input filename.
-      :type filename: str
-
-      :rtype: None.
 
 
 
@@ -70,22 +64,15 @@ Module Contents
       Use to import ASCII XYZ Models of the form x,y,z,label.
 
       :param filename: Input filename.
-      :type filename: str
-
-      :rtype: None.
 
 
 
-   .. py:method:: dict2lmod(indict, pre='')
+   .. py:method:: dict2lmod(indict, pre = '')
 
       Convert a dictionary to a LithModel.
 
       :param indict: Imported dictionary.
-      :type indict: dictionary
       :param pre: Text. The default is ''.
-      :type pre: str, optional
-
-      :rtype: None.
 
 
 
@@ -97,14 +84,11 @@ Module Contents
    Export 3D model data.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: run()
 
       Entry point into the routine, used to run context menu item.
-
-      :rtype: None.
 
 
 
@@ -112,29 +96,23 @@ Module Contents
 
       Save model.
 
-      :rtype: None.
 
 
-
-   .. py:method:: lmod2dict(outdict, pre='')
+   .. py:method:: lmod2dict(outdict, pre = '')
 
       Convert LithModel to a dictionary.
 
       :param outdict: Output dictionary.
-      :type outdict: dictionary
       :param pre: Text. The default is ''.
-      :type pre: str, optional
 
-      :returns: **outdict** -- Output dictionary.
-      :rtype: dictionary
+      :returns: Output dictionary.
+      :rtype: :py:class:`dict`
 
 
 
    .. py:method:: mod3dtocsv()
 
       Save the 3D model in a csv file.
-
-      :rtype: None.
 
 
 
@@ -145,18 +123,17 @@ Module Contents
       Only the boundary of the area is in degrees. The actual coordinates
       are still in meters.
 
-      :rtype: None.
 
 
 
-   .. py:method:: mod3dtoshp(nodialog=False)
+   .. py:method:: mod3dtoshp(nodialog = False)
 
       Save the 3D model and grids in a shapefile file.
 
       Only the boundary of the area is in degrees. The actual coordinates
       are still in meters.
 
-      :rtype: None.
+      :param nodialog: Run without a dialog. The default is False.
 
 
 
@@ -168,16 +145,12 @@ Module Contents
    Export kmz dialog.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
    :param wkt: Well Known Text (wkt) representation of the projection.
-   :type wkt: str
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -189,22 +162,12 @@ Module Contents
    Message combo box.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
    :param combotext: List of text for combo.
-   :type combotext: list
-
-   .. attribute:: parent
-
-      Reference to the parent routine.
-
-      :type: parent
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -213,7 +176,7 @@ Module Contents
       Accept option.
 
       :returns: Returns current text.
-      :rtype: str
+      :rtype: :py:class:`str`
 
 
 

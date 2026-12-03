@@ -59,11 +59,9 @@ Module Contents
       Set data.
 
       :param A: A numpy or PIL image.
-      :type A: numpy/PIL Image A
+      :type A: :py:class:`numpy/PIL Image A`
 
       :raises TypeError: Error when data has incorrect dimensions.
-
-      :rtype: None.
 
 
 
@@ -72,25 +70,21 @@ Module Contents
       Set the shade information.
 
       :param doshade: Check for whether to shade or not.
-      :type doshade: bool
+      :type doshade: :py:class:`bool`
       :param cell: Sunshade detail, between 1 and 100. The default is None.
-      :type cell: float, optional
+      :type cell: :py:class:`float`, *optional*
       :param theta: Sun inclination or elevation. The default is None.
-      :type theta: float, optional
+      :type theta: :py:class:`float`, *optional*
       :param phi: Sun declination or azimuth. The default is None.
-      :type phi: float, optional
+      :type phi: :py:class:`float`, *optional*
       :param alpha: Light reflectance, between 0 and 1. The default is None.
-      :type alpha: float, optional
-
-      :rtype: None.
+      :type alpha: :py:class:`float`, *optional*
 
 
 
    .. py:method:: invalidate_cache()
 
       Invalidate cache.
-
-      :rtype: None.
 
 
 
@@ -99,9 +93,7 @@ Module Contents
       Set extent.
 
       :param extent: Extent of data.
-      :type extent: tuple
-
-      :rtype: None.
+      :type extent: :py:class:`tuple`
 
 
 
@@ -110,7 +102,7 @@ Module Contents
       Override to return the full-resolution array.
 
       :returns: Return data array of full resolution.
-      :rtype: numpy array
+      :rtype: :py:class:`numpy array`
 
 
 
@@ -119,10 +111,10 @@ Module Contents
       Correct z-value display when zoomed.
 
       :param event: Cursor event.
-      :type event: matplotlib cursor event.
+      :type event: :py:class:`matplotlib cursor event.`
 
       :returns: z-value or NAN.
-      :rtype: float
+      :rtype: :py:class:`float`
 
 
 
@@ -131,10 +123,10 @@ Module Contents
       Format z data on graph.
 
       :param data: Data value to display.
-      :type data: float
+      :type data: :py:class:`float`
 
       :returns: **zval** -- Formatted string to display.
-      :rtype: str
+      :rtype: :py:class:`str`
 
 
 
@@ -148,15 +140,11 @@ Module Contents
 
       Draw ternary.
 
-      :rtype: None.
-
 
 
    .. py:method:: draw_sunshade(colormap=None)
 
       Apply sunshading.
-
-      :rtype: None.
 
 
 
@@ -167,20 +155,17 @@ Module Contents
       This routine only works on a 2D array.
 
       :param mult: Multiplier.
-      :type mult: float
-
-      :rtype: None.
 
 
 
-.. py:function:: imshow(axes, X, cmap=None, norm=None, aspect=None, interpolation=None, alpha=None, vmin=None, vmax=None, origin=None, extent=None, shape=None, filternorm=1, filterrad=4.0, imlim=None, resample=None, url=None, suncell=None, suntheta=None, sunphi=None, sunalpha=None, piter=iter, showlog=print, **kwargs)
+.. py:function:: imshow(axes, X, cmap=None, norm=None, aspect=None, interpolation=None, alpha=None, vmin=None, vmax=None, origin=None, extent=None, shape=None, filternorm=1, filterrad=4.0, imlim=None, resample=None, url=None, suncell=None, suntheta=None, sunphi=None, sunalpha=None, piter = iter, showlog = print, **kwargs)
 
    Similar to matplotlib's imshow command, but produces a ModestImage.
 
    Unlike matplotlib version, must explicitly specify axes.
 
 
-.. py:function:: extract_matched_slices(axes=None, shape=None, transform=IDENTITY_TRANSFORM)
+.. py:function:: extract_matched_slices(axes = None, shape = None, transform=IDENTITY_TRANSFORM)
 
    Determine the slice parameters to use, matched to the screen.
 
@@ -189,18 +174,15 @@ Module Contents
 
    :param axes: Axes object to query. It's extent and pixel size determine the slice
                 parameters. The default is None.
-   :type axes: Axes, optional
    :param shape: Tuple of the full image shape to slice into. Upper boundaries for
                  slices will be cropped to fit within this shape. The default is None.
-   :type shape: tuple, optional
    :param transform: Rasterio transform. The default is IDENTITY_TRANSFORM.
-   :type transform: rasterio transform, optional
 
-   :returns: * **x0** (*int*) -- x minimum.
-             * **x1** (*int*) -- x maximum.
-             * **sx** (*int*) -- x stride.
-             * **y0** (*int*) -- y minimum.
-             * **y1** (*int*) -- y maximum.
-             * **sy** (*int*) -- y stride.
+   :returns: * **x0** (:py:class:`int`) -- x minimum.
+             * **x1** (:py:class:`int`) -- x maximum.
+             * **sx** (:py:class:`int`) -- x stride.
+             * **y0** (:py:class:`int`) -- y minimum.
+             * **y1** (:py:class:`int`) -- y maximum.
+             * **sy** (:py:class:`int`) -- y stride.
 
 

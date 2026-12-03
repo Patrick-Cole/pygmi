@@ -5,7 +5,7 @@ pygmi.raster.show_table
 
 .. autoapi-nested-parse::
 
-   Routine which displays a table graphically with various stats.
+   Routine which displays a table graphically with various statistics.
 
 
 
@@ -38,14 +38,11 @@ Module Contents
    Show a summary of basic stats.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -53,15 +50,11 @@ Module Contents
 
       Combo.
 
-      :rtype: None.
-
 
 
    .. py:method:: run()
 
       Entry point into the routine, used to run context menu item.
-
-      :rtype: None.
 
 
 
@@ -70,7 +63,7 @@ Module Contents
       Save Table.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -79,11 +72,10 @@ Module Contents
    Calculate statistics.
 
    :param data: PyGMI raster dataset.
-   :type data: pygmi.raster.datatypes.Data.
 
-   :returns: * **bands** (*list*) -- Band list, currently only 'Data Column'
-             * **cols** (*list*) -- Columns for the table
-             * **dattmp** (*list*) -- List of arrays containing statistics.
+   :returns: * **bands** (:py:class:`list`) -- Band list, currently only 'Data Column'
+             * **cols** (:py:class:`list`) -- Columns for the table
+             * **dattmp** (:py:class:`list`) -- List of arrays containing statistics.
 
 
 .. py:class:: ClusterStats(parent=None)
@@ -94,22 +86,17 @@ Module Contents
    Show a summary of basic statistics.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
-
 
 
    .. py:method:: combo()
 
       Combo.
-
-      :rtype: None.
 
 
 
@@ -118,7 +105,7 @@ Module Contents
       Entry point into the routine, used to run context menu item.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -127,7 +114,7 @@ Module Contents
       Save Table.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -136,14 +123,12 @@ Module Contents
    Save tabular data.
 
    :param ofile: Output file name.
-   :type ofile: str
+   :type ofile: :py:class:`str`
    :param bands: List of bands.
-   :type bands: list
+   :type bands: :py:class:`list`
    :param cols: List of column headings.
-   :type cols: list
+   :type cols: :py:class:`list`
    :param data: List of arrays containing statistics.
-   :type data: list
-
-   :rtype: None.
+   :type data: :py:class:`list`
 
 

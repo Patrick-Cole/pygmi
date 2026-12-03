@@ -5,7 +5,7 @@ pygmi.vector.vvis3d
 
 .. autoapi-nested-parse::
 
-   Code for the 3d voxel model display.
+   Code for the 3D voxel model display.
 
 
 
@@ -28,14 +28,11 @@ Module Contents
    Widget class to call the main interface.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
-
-      :rtype: None.
 
 
 
@@ -44,17 +41,12 @@ Module Contents
       Close event.
 
       :param QCloseEvent: Close event.
-      :type QCloseEvent: TYPE
-
-      :rtype: None.
 
 
 
    .. py:method:: save()
 
-      Save a jpg.
-
-      :rtype: None.
+      Save a JPG or PNG.
 
 
 
@@ -62,11 +54,8 @@ Module Contents
 
       Initialise Data.
 
-      Entry point into routine. This entry point exists for
-      the case  where data must be initialised before entering at the
-      standard 'settings' sub module.
-
-      :rtype: None.
+      Entry point into routine. This entry point exists for the case where data
+      must be initialised before entering at the standard 'settings' sub module.
 
 
 
@@ -75,15 +64,13 @@ Module Contents
       Entry point into the routine, used to run context menu item.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
    .. py:method:: update_plot()
 
       Update 3D model.
-
-      :rtype: None.
 
 
 

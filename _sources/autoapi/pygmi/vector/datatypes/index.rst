@@ -5,7 +5,9 @@ pygmi.vector.datatypes
 
 .. autoapi-nested-parse::
 
-   Class for vector data types.
+   Vector data types.
+
+   This module contains custom vector data types.
 
 
 
@@ -30,18 +32,18 @@ Module Contents
 
       Voxel data.
 
-      :type: numpy masked array
+      :type: :py:class:`numpy masked array`
 
    .. attribute:: origin
 
       Origin coordinates as x, y, z
 
-      :type: list
+      :type: :py:class:`list`
 
    .. attribute:: spacing
 
       Spacing in x, y and z directions.
 
-      :type: list
+      :type: :py:class:`list`
 
 

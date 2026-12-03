@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pygmi.raster.ginterp &#8212; PyGMI 3.3.0.0 documentation</title>
+    <title>pygmi.raster.ginterp &#8212; PyGMI 3.3.1.0 documentation</title>
   
   
   
@@ -16,32 +16,36 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f6912064"></script>
+    <script src="../../../../_static/documentation_options.js?v=0a4b1588"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/pygmi/raster/ginterp/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -49,14 +53,19 @@
     <link rel="prev" title="pygmi.raster.fft" href="../fft/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.3.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
 <style>
 .parent {
   zindex: 1;
@@ -98,21 +107,12 @@
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
       method="get">
@@ -120,7 +120,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -128,15 +127,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -145,7 +188,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -170,7 +214,7 @@
   
   
   
-    <p class="title logo__title">PyGMI 3.3.0.0 documentation</p>
+    <p class="title logo__title">PyGMI 3.3.1.0 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -184,8 +228,7 @@
           
           
           
-          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -223,15 +266,11 @@
 </ul></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <ul class="current nav bd-sidenav">
@@ -249,7 +288,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.norm.html">Normalisation/Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.grad.html">Gradients</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.visibility.html">Visibility Calculation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.cont.html">Continuation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.layerstack.html">Layer Stack and Resampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.mosaic.html">Dataset Mosaic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.reproj.html">Dataset Reprojection</a></li>
@@ -320,18 +358,16 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../em.dm.tdem1dinv.html">TDEM 1D Inversion</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../gravity.html">Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.import.html">Import CG-5 or CG-6 Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.process.html">Process Gravity Data</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mag.html">Magnetics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.asig.html">Analytic Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.rtp.html">Reduction to the Pole</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.match.html">Matched Filtering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../maggrv.html">Magnetics and Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.rtp.html">Reduction to the Pole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.asig.html">Analytic Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.cont.html">Continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.match.html">Matched Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.importgravity.html">Import CG-5 or CG-6 Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.processgravity.html">Process Gravity Data</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mt.html">Magnetotellurics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -422,7 +458,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../clust/menu/index.html">pygmi.clust.menu</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/segmentation/index.html">pygmi.clust.segmentation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/super_class/index.html">pygmi.clust.super_class</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../clust/var_ratio/index.html">pygmi.clust.var_ratio</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../em/index.html">pygmi.em</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -430,21 +465,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../../em/tdem/index.html">pygmi.em.tdem</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../grav/index.html">pygmi.grav</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/dataprep/index.html">pygmi.grav.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/iodefs/index.html">pygmi.grav.iodefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/menu/index.html">pygmi.grav.menu</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../mag/index.html">pygmi.mag</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/dataprep/index.html">pygmi.mag.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/igrf/index.html">pygmi.mag.igrf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/matchedfilt/index.html">pygmi.mag.matchedfilt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/menu/index.html">pygmi.mag.menu</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/tiltdepth/index.html">pygmi.mag.tiltdepth</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../maggrv/index.html">pygmi.maggrv</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/dataprep/index.html">pygmi.maggrv.dataprep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/gravproc/index.html">pygmi.maggrv.gravproc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/igrf/index.html">pygmi.maggrv.igrf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/iodefs/index.html">pygmi.maggrv.iodefs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/matchedfilt/index.html">pygmi.maggrv.matchedfilt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/menu/index.html">pygmi.maggrv.menu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/tiltdepth/index.html">pygmi.maggrv.tiltdepth</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../main/index.html">pygmi.main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../maps/index.html">pygmi.maps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../menu_default/index.html">pygmi.menu_default</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../misc/index.html">pygmi.misc</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../mt/index.html">pygmi.mt</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -464,10 +496,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/mvis3d/index.html">pygmi.pfmod.mvis3d</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfinvert/index.html">pygmi.pfmod.pfinvert</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod/index.html">pygmi.pfmod.pfmod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_mext/index.html">pygmi.pfmod.pfmod_mext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_param/index.html">pygmi.pfmod.pfmod_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_prof/index.html">pygmi.pfmod.pfmod_prof</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/show_table/index.html">pygmi.pfmod.show_table</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_mext/index.html">pygmi.pfmod.tab_mext</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_param/index.html">pygmi.pfmod.tab_param</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_prof/index.html">pygmi.pfmod.tab_prof</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="../index.html">pygmi.raster</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -520,8 +552,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../test/index.html">pygmi.test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_cluster/index.html">pygmi.test.test_cluster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_gravity/index.html">pygmi.test.test_gravity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_mag/index.html">pygmi.test.test_mag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../test/test_maggrv/index.html">pygmi.test.test_maggrv</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_pfmod/index.html">pygmi.test.test_pfmod</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_raster/index.html">pygmi.test.test_raster</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_rsense/index.html">pygmi.test.test_rsense</a></li>
@@ -552,9 +583,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -637,7 +673,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -651,25 +687,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -691,12 +726,11 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.htype"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.htype</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.hstype"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.hstype</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.cbar"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.cbar</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.data"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.sdata"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.sdata</span></code></a></li>
@@ -735,8 +769,6 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas"><code class="docutils literal notranslate"><span class="pre">MySunCanvas</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas.sun"><code class="docutils literal notranslate"><span class="pre">MySunCanvas.sun</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas.axes"><code class="docutils literal notranslate"><span class="pre">MySunCanvas.axes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas.init_graph"><code class="docutils literal notranslate"><span class="pre">MySunCanvas.init_graph()</span></code></a></li>
 </ul>
 </li>
@@ -749,6 +781,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_cbar"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_cbar()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_clipband"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_clipband()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_dtype"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_dtype()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_interp"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_interp()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_green"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_green()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_htype"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_htype()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_kval"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_kval()</span></code></a></li>
@@ -758,8 +791,10 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_sun_checkbox"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_sun_checkbox()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_sunsliders"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_sunsliders()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.data_init"><code class="docutils literal notranslate"><span class="pre">PlotInterp.data_init()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.set_minmax"><code class="docutils literal notranslate"><span class="pre">PlotInterp.set_minmax()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.move"><code class="docutils literal notranslate"><span class="pre">PlotInterp.move()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.run"><code class="docutils literal notranslate"><span class="pre">PlotInterp.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.save_png"><code class="docutils literal notranslate"><span class="pre">PlotInterp.save_png()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.save_img"><code class="docutils literal notranslate"><span class="pre">PlotInterp.save_img()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.settings"><code class="docutils literal notranslate"><span class="pre">PlotInterp.settings()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.saveproj"><code class="docutils literal notranslate"><span class="pre">PlotInterp.saveproj()</span></code></a></li>
@@ -780,7 +815,7 @@ document.write(`
                   
   <section id="module-pygmi.raster.ginterp">
 <span id="pygmi-raster-ginterp"></span><h1>pygmi.raster.ginterp<a class="headerlink" href="#module-pygmi.raster.ginterp" title="Link to this heading">#</a></h1>
-<p>Raster Data Display.</p>
+<p>Raster data display.</p>
 <p>This is the raster data display module.  This module allows for the
 display of raster data in a variety of modes, as well as the export of that
 display to GeoTIFF format.</p>
@@ -823,21 +858,10 @@ supports GeoTIFF files.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.htype">
 <span class="sig-name descname"><span class="pre">htype</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.htype" title="Link to this definition">#</a></dt>
-<dd><p>string indicating the histogram stretch to apply to the data</p>
+<dd><p>String indicating the histogram stretch to apply to the data</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.hstype">
-<span class="sig-name descname"><span class="pre">hstype</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.hstype" title="Link to this definition">#</a></dt>
-<dd><p>string indicating the histogram stretch to apply to the sun data</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -845,10 +869,10 @@ supports GeoTIFF files.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.cbar">
 <span class="sig-name descname"><span class="pre">cbar</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.cbar" title="Link to this definition">#</a></dt>
-<dd><p>colour map to be used for pseudo colour bars</p>
+<dd><p>Colour map to be used for pseudo colour bars</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib colour map</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">colour</span> <span class="pre">map</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -856,10 +880,10 @@ supports GeoTIFF files.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.data">
 <span class="sig-name descname"><span class="pre">data</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.data" title="Link to this definition">#</a></dt>
-<dd><p>list of PyGMI raster data objects - used for colour images</p>
+<dd><p>List of PyGMI raster data objects - used for colour images</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -867,10 +891,10 @@ supports GeoTIFF files.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.sdata">
 <span class="sig-name descname"><span class="pre">sdata</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.sdata" title="Link to this definition">#</a></dt>
-<dd><p>list of PyGMI raster data objects - used for shaded images</p>
+<dd><p>List of PyGMI raster data objects - used for shaded images</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -878,11 +902,11 @@ supports GeoTIFF files.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.gmode">
 <span class="sig-name descname"><span class="pre">gmode</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.gmode" title="Link to this definition">#</a></dt>
-<dd><p>string containing the graphics mode - Contour, Ternary, Sunshade,
+<dd><p>String containing the graphics mode - Contour, Ternary, Sunshade,
 Single Colour Map.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -890,10 +914,10 @@ Single Colour Map.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.argb">
 <span class="sig-name descname"><span class="pre">argb</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.argb" title="Link to this definition">#</a></dt>
-<dd><p>list of matplotlib subplots. There are up to three.</p>
+<dd><p>List of matplotlib subplots. There are up to three.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -901,10 +925,10 @@ Single Colour Map.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.hhist">
 <span class="sig-name descname"><span class="pre">hhist</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.hhist" title="Link to this definition">#</a></dt>
-<dd><p>matplotlib hist associated with argb</p>
+<dd><p>Matplotlib hist associated with argb</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -912,10 +936,10 @@ Single Colour Map.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.hband">
 <span class="sig-name descname"><span class="pre">hband</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.hband" title="Link to this definition">#</a></dt>
-<dd><p>list of strings containing the band names to be used.</p>
+<dd><p>List of strings containing the band names to be used.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -923,11 +947,11 @@ Single Colour Map.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.htxt">
 <span class="sig-name descname"><span class="pre">htxt</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.htxt" title="Link to this definition">#</a></dt>
-<dd><p>list of strings associated with hhist, denoting a raster value (where
+<dd><p>List of strings associated with hhist, denoting a raster value (where
 mouse is currently hovering over on image)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -935,10 +959,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.image">
 <span class="sig-name descname"><span class="pre">image</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.image" title="Link to this definition">#</a></dt>
-<dd><p>imshow instance - this is the primary way of displaying an image.</p>
+<dd><p>Imshow instance - this is the primary way of displaying an image.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>imshow</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">imshow</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -946,10 +970,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.cnt">
 <span class="sig-name descname"><span class="pre">cnt</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.cnt" title="Link to this definition">#</a></dt>
-<dd><p>contour instance - used for the contour image</p>
+<dd><p>Contour instance - used for the contour image</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib contour</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">contour</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -957,10 +981,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.cntf">
 <span class="sig-name descname"><span class="pre">cntf</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.cntf" title="Link to this definition">#</a></dt>
-<dd><p>contourf instance - used for the contour image</p>
+<dd><p>Contourf instance - used for the contour image</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib contourf</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">contourf</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -968,10 +992,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.background">
 <span class="sig-name descname"><span class="pre">background</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.background" title="Link to this definition">#</a></dt>
-<dd><p>image bounding box - used in blitting</p>
+<dd><p>Image bounding box - used in blitting</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib bounding box</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">bounding</span> <span class="pre">box</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -979,10 +1003,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.bbox_hist_red">
 <span class="sig-name descname"><span class="pre">bbox_hist_red</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.bbox_hist_red" title="Link to this definition">#</a></dt>
-<dd><p>red histogram bounding box</p>
+<dd><p>Red histogram bounding box</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib bounding box</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">bounding</span> <span class="pre">box</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -990,10 +1014,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.bbox_hist_green">
 <span class="sig-name descname"><span class="pre">bbox_hist_green</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.bbox_hist_green" title="Link to this definition">#</a></dt>
-<dd><p>green histogram bounding box</p>
+<dd><p>Green histogram bounding box</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib bounding box</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">bounding</span> <span class="pre">box</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1001,10 +1025,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.bbox_hist_blue">
 <span class="sig-name descname"><span class="pre">bbox_hist_blue</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.bbox_hist_blue" title="Link to this definition">#</a></dt>
-<dd><p>blue histogram bounding box</p>
+<dd><p>Blue histogram bounding box</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib bounding box</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">bounding</span> <span class="pre">box</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1012,10 +1036,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.axes">
 <span class="sig-name descname"><span class="pre">axes</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.axes" title="Link to this definition">#</a></dt>
-<dd><p>axes for the plot</p>
+<dd><p>Axes for the plot</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib axes</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">axes</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1023,10 +1047,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.pinit">
 <span class="sig-name descname"><span class="pre">pinit</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.pinit" title="Link to this definition">#</a></dt>
-<dd><p>calculated with aspect - used in sunshading</p>
+<dd><p>Calculated with aspect - used in sunshading</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">array</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1034,10 +1058,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.qinit">
 <span class="sig-name descname"><span class="pre">qinit</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.qinit" title="Link to this definition">#</a></dt>
-<dd><p>calculated with aspect - used in sunshading</p>
+<dd><p>Calculated with aspect - used in sunshading</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">array</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1045,10 +1069,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.phi">
 <span class="sig-name descname"><span class="pre">phi</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.phi" title="Link to this definition">#</a></dt>
-<dd><p>azimuth (sunshading)</p>
+<dd><p>Azimuth (sunshading)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1056,10 +1080,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.theta">
 <span class="sig-name descname"><span class="pre">theta</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.theta" title="Link to this definition">#</a></dt>
-<dd><p>sun elevation (sunshading)</p>
+<dd><p>Sun elevation (sunshading)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1070,7 +1094,7 @@ mouse is currently hovering over on image)</p>
 <dd><p>between 1 and 100 - controls sunshade detail.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1078,10 +1102,10 @@ mouse is currently hovering over on image)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.alpha">
 <span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.alpha" title="Link to this definition">#</a></dt>
-<dd><p>how much incident light is reflected (0 to 1)</p>
+<dd><p>How much incident light is reflected (0 to 1)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1092,7 +1116,7 @@ mouse is currently hovering over on image)</p>
 <dd><p>k value for CMYK mode</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1105,21 +1129,13 @@ mouse is currently hovering over on image)</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>event</strong> (<em>matplotlib.backend_bases.ResizeEvent</em>) – Resize event.</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.init_graph">
-<span class="sig-name descname"><span class="pre">init_graph</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.init_graph" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">init_graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.init_graph" title="Link to this definition">#</a></dt>
 <dd><p>Initialize the graph.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1128,10 +1144,7 @@ mouse is currently hovering over on image)</p>
 <dd><p>Mouse is moving over canvas.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>event</strong> (<em>matplotlib.backend_bases.MouseEvent</em>) – Mouse event.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
+<dd class="field-odd"><p><strong>event</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">MouseEvent</span></code>) – Mouse event.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1140,22 +1153,12 @@ mouse is currently hovering over on image)</p>
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.update_contour">
 <span class="sig-name descname"><span class="pre">update_contour</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.update_contour" title="Link to this definition">#</a></dt>
 <dd><p>Update contours.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.update_graph">
 <span class="sig-name descname"><span class="pre">update_graph</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.update_graph" title="Link to this definition">#</a></dt>
 <dd><p>Update plot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1164,13 +1167,13 @@ mouse is currently hovering over on image)</p>
 <dd><p>Update the rgb histograms.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>zval</strong> (<em>numpy array</em>) – Data values.</p>
+<dd class="field-odd"><p><strong>zval</strong> (<em>numpy.typing.NDArray</em>) – Data values.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>bnum</strong> – Bin numbers.</p>
+<dd class="field-even"><p>List of bin numbers.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1182,15 +1185,15 @@ mouse is currently hovering over on image)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>zval</strong> (<em>float</em>) – Data value.</p></li>
-<li><p><strong>hno</strong> (<em>int</em><em>, </em><em>optional</em>) – Histogram number. The default is 0.</p></li>
+<li><p><strong>zval</strong> (<em>float</em><em> | </em><em>None</em>) – Data value.</p></li>
+<li><p><strong>hno</strong> (<em>int</em>) – Histogram number. The default is 0.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>binnum</strong> – Number of bins.</p>
+<dd class="field-even"><p>Number of bins.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1202,12 +1205,9 @@ mouse is currently hovering over on image)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>hst</strong> (<em>histogram</em>) – Histogram.</p></li>
+<li><p><strong>hst</strong> – Histogram.</p></li>
 <li><p><strong>zval</strong> (<em>float</em>) – Data value.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1216,33 +1216,18 @@ mouse is currently hovering over on image)</p>
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.update_rgb">
 <span class="sig-name descname"><span class="pre">update_rgb</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.update_rgb" title="Link to this definition">#</a></dt>
 <dd><p>Update the RGB Ternary Map.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.update_single_color_map">
 <span class="sig-name descname"><span class="pre">update_single_color_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.update_single_color_map" title="Link to this definition">#</a></dt>
 <dd><p>Update the single colour map.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MyMplCanvas.update_shade">
 <span class="sig-name descname"><span class="pre">update_shade</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MyMplCanvas.update_shade" title="Link to this definition">#</a></dt>
 <dd><p>Update sun shade plot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1251,10 +1236,10 @@ mouse is currently hovering over on image)</p>
 <dd><p>Update shade plot for export.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Sunshader data.</p>
+<dd class="field-odd"><p>Sunshader data, or 1 if nor sun shading.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy array</p>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1266,37 +1251,10 @@ mouse is currently hovering over on image)</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygmi.raster.ginterp.</span></span><span class="sig-name descname"><span class="pre">MySunCanvas</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MySunCanvas" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">matplotlib.backends.backend_qtagg.FigureCanvasQTAgg</span></code></p>
 <p>Canvas widget for the sunshading tool.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pygmi.raster.ginterp.MySunCanvas.sun">
-<span class="sig-name descname"><span class="pre">sun</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MySunCanvas.sun" title="Link to this definition">#</a></dt>
-<dd><p>plot of a circle ‘o’ showing where the sun is</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib plot instance</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pygmi.raster.ginterp.MySunCanvas.axes">
-<span class="sig-name descname"><span class="pre">axes</span></span><a class="headerlink" href="#pygmi.raster.ginterp.MySunCanvas.axes" title="Link to this definition">#</a></dt>
-<dd><p>axes on which the sun is drawn</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib axes instance</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.MySunCanvas.init_graph">
 <span class="sig-name descname"><span class="pre">init_graph</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.MySunCanvas.init_graph" title="Link to this definition">#</a></dt>
 <dd><p>Initialise graph.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1312,16 +1270,16 @@ over the sunshading.</p>
 modes, as well as the export of that display to GeoTIFF format.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.self.mmc">
 <span class="sig-prename descclassname"><span class="pre">self.</span></span><span class="sig-name descname"><span class="pre">mmc</span></span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.self.mmc" title="Link to this definition">#</a></dt>
-<dd><p>main canvas containing the image</p>
+<dd><p>Main canvas containing the image.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#pygmi.raster.ginterp.MyMplCanvas" title="pygmi.raster.ginterp.MyMplCanvas">pygmi.raster.ginterp.MyMplCanvas</a>, FigureCanvas</p>
+<dd class="field-odd"><p><a class="reference internal" href="#pygmi.raster.ginterp.MyMplCanvas" title="pygmi.raster.ginterp.MyMplCanvas"><code class="xref py py-class docutils literal notranslate"><span class="pre">MyMplCanvas</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1329,10 +1287,10 @@ modes, as well as the export of that display to GeoTIFF format.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.self.msc">
 <span class="sig-prename descclassname"><span class="pre">self.</span></span><span class="sig-name descname"><span class="pre">msc</span></span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.self.msc" title="Link to this definition">#</a></dt>
-<dd><p>small canvas containing the sunshading control</p>
+<dd><p>Small canvas containing the sunshading control.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#pygmi.raster.ginterp.MySunCanvas" title="pygmi.raster.ginterp.MySunCanvas">pygmi.raster.ginterp.MySunCanvas</a>, FigureCanvas</p>
+<dd class="field-odd"><p><a class="reference internal" href="#pygmi.raster.ginterp.MySunCanvas" title="pygmi.raster.ginterp.MySunCanvas"><code class="xref py py-class docutils literal notranslate"><span class="pre">MySunCanvas</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1341,168 +1299,104 @@ modes, as well as the export of that display to GeoTIFF format.</p>
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_allclip">
 <span class="sig-name descname"><span class="pre">change_allclip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_allclip" title="Link to this definition">#</a></dt>
 <dd><p>Change all clip percentages to the current one.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_blue">
 <span class="sig-name descname"><span class="pre">change_blue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_blue" title="Link to this definition">#</a></dt>
 <dd><p>Change the blue or third display band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_cbar">
 <span class="sig-name descname"><span class="pre">change_cbar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_cbar" title="Link to this definition">#</a></dt>
 <dd><p>Change the colour map for the colour bar.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_clipband">
 <span class="sig-name descname"><span class="pre">change_clipband</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_clipband" title="Link to this definition">#</a></dt>
 <dd><p>Change the clip percentage band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_dtype">
 <span class="sig-name descname"><span class="pre">change_dtype</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_dtype" title="Link to this definition">#</a></dt>
 <dd><p>Change display type.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_interp">
+<span class="sig-name descname"><span class="pre">change_interp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_interp" title="Link to this definition">#</a></dt>
+<dd><p>Change the interpolation method.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_green">
 <span class="sig-name descname"><span class="pre">change_green</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_green" title="Link to this definition">#</a></dt>
 <dd><p>Change the green or second band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_htype">
 <span class="sig-name descname"><span class="pre">change_htype</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_htype" title="Link to this definition">#</a></dt>
 <dd><p>Change the histogram stretch to apply to the normal data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_kval">
 <span class="sig-name descname"><span class="pre">change_kval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_kval" title="Link to this definition">#</a></dt>
 <dd><p>Change the CMYK K value.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_lclip">
 <span class="sig-name descname"><span class="pre">change_lclip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_lclip" title="Link to this definition">#</a></dt>
 <dd><p>Change the linear clip percentage.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_red">
 <span class="sig-name descname"><span class="pre">change_red</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_red" title="Link to this definition">#</a></dt>
 <dd><p>Change the red or first band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_sun">
 <span class="sig-name descname"><span class="pre">change_sun</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_sun" title="Link to this definition">#</a></dt>
 <dd><p>Change the sunshade band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_sun_checkbox">
 <span class="sig-name descname"><span class="pre">change_sun_checkbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_sun_checkbox" title="Link to this definition">#</a></dt>
 <dd><p>Use when sunshading checkbox is clicked.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.change_sunsliders">
 <span class="sig-name descname"><span class="pre">change_sunsliders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.change_sunsliders" title="Link to this definition">#</a></dt>
 <dd><p>Change the sun shading sliders.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.data_init">
 <span class="sig-name descname"><span class="pre">data_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.data_init" title="Link to this definition">#</a></dt>
 <dd><p>Initialise Data.</p>
-<p>Entry point into routine. This entry point exists for
-the case  where data must be initialised before entering at the
-standard ‘settings’ sub module.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
+<p>Entry point into routine. This entry point exists for the case where data must
+be initialised before entering at the standard ‘settings’ sub module.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.set_minmax">
+<span class="sig-name descname"><span class="pre">set_minmax</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.set_minmax" title="Link to this definition">#</a></dt>
+<dd><p>Get minimum and maximum of histogram band.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1512,9 +1406,6 @@ standard ‘settings’ sub module.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>event</strong> (<em>matplotlib.backend_bases.MouseEvent</em>) – Mouse event.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1526,6 +1417,20 @@ standard ‘settings’ sub module.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.save_png">
+<span class="sig-name descname"><span class="pre">save_png</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.save_png" title="Link to this definition">#</a></dt>
+<dd><p>Save image as a PNG.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if successful, False otherwise.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.save_img">
 <span class="sig-name descname"><span class="pre">save_img</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.save_img" title="Link to this definition">#</a></dt>
 <dd><p>Save image as a GeoTIFF.</p>
@@ -1534,7 +1439,7 @@ standard ‘settings’ sub module.</p>
 <dd class="field-odd"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>bool</p>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1545,13 +1450,13 @@ standard ‘settings’ sub module.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1560,11 +1465,6 @@ standard ‘settings’ sub module.</p>
 <dt class="sig sig-object py" id="pygmi.raster.ginterp.PlotInterp.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.ginterp.PlotInterp.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1608,20 +1508,21 @@ standard ‘settings’ sub module.</p>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.htype"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.htype</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.hstype"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.hstype</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.cbar"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.cbar</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.data"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MyMplCanvas.sdata"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.sdata</span></code></a></li>
@@ -1660,8 +1561,6 @@ standard ‘settings’ sub module.</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas"><code class="docutils literal notranslate"><span class="pre">MySunCanvas</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas.sun"><code class="docutils literal notranslate"><span class="pre">MySunCanvas.sun</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas.axes"><code class="docutils literal notranslate"><span class="pre">MySunCanvas.axes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.MySunCanvas.init_graph"><code class="docutils literal notranslate"><span class="pre">MySunCanvas.init_graph()</span></code></a></li>
 </ul>
 </li>
@@ -1674,6 +1573,7 @@ standard ‘settings’ sub module.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_cbar"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_cbar()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_clipband"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_clipband()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_dtype"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_dtype()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_interp"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_interp()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_green"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_green()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_htype"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_htype()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_kval"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_kval()</span></code></a></li>
@@ -1683,8 +1583,10 @@ standard ‘settings’ sub module.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_sun_checkbox"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_sun_checkbox()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.change_sunsliders"><code class="docutils literal notranslate"><span class="pre">PlotInterp.change_sunsliders()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.data_init"><code class="docutils literal notranslate"><span class="pre">PlotInterp.data_init()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.set_minmax"><code class="docutils literal notranslate"><span class="pre">PlotInterp.set_minmax()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.move"><code class="docutils literal notranslate"><span class="pre">PlotInterp.move()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.run"><code class="docutils literal notranslate"><span class="pre">PlotInterp.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.save_png"><code class="docutils literal notranslate"><span class="pre">PlotInterp.save_png()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.save_img"><code class="docutils literal notranslate"><span class="pre">PlotInterp.save_img()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.settings"><code class="docutils literal notranslate"><span class="pre">PlotInterp.settings()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.ginterp.PlotInterp.saveproj"><code class="docutils literal notranslate"><span class="pre">PlotInterp.saveproj()</span></code></a></li>
@@ -1740,8 +1642,8 @@ By Patrick Cole
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

@@ -5,8 +5,7 @@ pygmi.test.test_cluster
 
 .. autoapi-nested-parse::
 
-   These are tests. Run pytest on this file from within this directory to do
-   the tests.
+   These are tests. Run pytest on this file from within this directory to do the tests.
 
 
 
@@ -26,17 +25,17 @@ Module Contents
 
 .. py:function:: test_cluster()
 
-   test cluster.
+   Test cluster.
 
 
 .. py:function:: test_crisp()
 
-   test crisp cluster.
+   Test crisp cluster.
 
 
 .. py:function:: test_fuzzy()
 
-   test fuzzy cluster.
+   Test fuzzy cluster.
 
 
 .. py:function:: test_segment()

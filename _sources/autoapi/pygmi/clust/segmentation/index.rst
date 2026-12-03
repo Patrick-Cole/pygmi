@@ -37,26 +37,22 @@ Module Contents
    Image Segmentation GUI.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -64,31 +60,22 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
 
 
-
-.. py:function:: segment1(data, *, scale=500, wcolor=0.5, wcompact=0.5, doshape=True, showlog=print, piter=iter)
+.. py:function:: segment1(data, *, scale = 500, wcolor = 0.5, wcompact = 0.5, doshape = True, showlog = print, piter = iter)
 
    Perform image segmentation.
 
    :param data: Input data.
-   :type data: numpy array
    :param scale: Scale. The default is 500.
-   :type scale: int, optional
    :param wcolor: Colour weight. The default is 0.5.
-   :type wcolor: float, optional
    :param wcompact: Compactness weight. The default is 0.5.
-   :type wcompact: float, optional
    :param doshape: Perform shape segmentation. The default is True.
-   :type doshape: bool, optional
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
    :param piter: Progress bar iterator. The default is iter.
-   :type piter: function, optional
 
    :returns: **omap** -- Output data.
-   :rtype: numpy array
+   :rtype: :py:class:`numpy array`
 
 
 .. py:function:: get_l(data)
@@ -96,9 +83,8 @@ Module Contents
    Get bounding box length.
 
    :param data: Input data.
-   :type data: numpy array
 
-   :returns: **ltmp** -- Bounding box length.
-   :rtype: int
+   :returns: Bounding box length.
+   :rtype: :py:class:`float`
 
 

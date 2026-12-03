@@ -21,13 +21,12 @@ Functions
    pygmi.rsense.emit.coord_vects
    pygmi.rsense.emit.ortho_xr
    pygmi.rsense.emit.xr_to_pygmi
-   pygmi.rsense.emit.main
 
 
 Module Contents
 ---------------
 
-.. py:function:: emit_xarray(filepath, ortho=False, qmask=None, unpackedbmask=None)
+.. py:function:: emit_xarray(filepath, ortho = False, qmask = None, unpackedbmask = None)
 
    EMIT xarray.
 
@@ -35,24 +34,20 @@ Module Contents
    opening an EMIT dataset as an xarray.Dataset.
 
    :param filepath: a file path to an EMIT netCDF file.
-   :type filepath: str
    :param ortho: Whether to orthorectify the dataset or leave in crosstrack/downtrack
                  coordinates. The default is False.
-   :type ortho: bool, optional
    :param qmask: Output from the quality_mask function used to mask
                  pixels based on quality flags selected in that function. Any
                  non-orthorectified array with the proper crosstrack and downtrack
                  dimensions can also be used. The default is None.
-   :type qmask: numpy array, optional
    :param unpackedbmask: From the band_mask function, used to mask band-specific pixels that
                          have been interpolated. The default is None.
-   :type unpackedbmask: numpy array, optional
 
-   :returns: **out_xr** -- Dataset constructed based on the parameters provided.
-   :rtype: xarray.Dataset
+   :returns: Dataset constructed based on the parameters provided.
+   :rtype: :py:class:`xarray.Dataset`
 
 
-.. py:function:: apply_glt(ds_array, glt_array, fill_value=-9999, GLT_NODATA_VALUE=0)
+.. py:function:: apply_glt(ds_array, glt_array, fill_value = -9999, GLT_NODATA_VALUE = 0)
 
    Apply GLT.
 
@@ -60,16 +55,12 @@ Module Contents
    dimensions.
 
    :param ds_array: A numpy array of the desired variable.
-   :type ds_array: numpy array
    :param glt_array: A GLT array constructed from EMIT GLT data.
-   :type glt_array: GLT array
    :param fill_value: Fill value. The default is -9999.
-   :type fill_value: int, optional
    :param GLT_NODATA_VALUE: GLT nodata value. The default is 0.
-   :type GLT_NODATA_VALUE: int, optional
 
-   :returns: **out_ds** -- a numpy array of orthorectified data.
-   :rtype: numpy array
+   :returns: a numpy array of orthorectified data.
+   :rtype: :py:class:`ndarray`
 
 
 .. py:function:: coord_vects(ds)
@@ -81,28 +72,24 @@ Module Contents
 
    :param ds: an xarray.Dataset containing the root variable and metadata of an EMIT
               dataset.
-   :type ds: xarray.Dataset
 
-   :returns: * **lon** (*numpy array*) -- Longitude.
-             * **lat** (*numpy array*) -- Latitude.
+   :returns: * **lon** (:py:class:`ndarray`) -- Longitude.
+             * **lat** (:py:class:`ndarray`) -- Latitude.
 
 
-.. py:function:: ortho_xr(ds, GLT_NODATA_VALUE=0, fill_value=-9999)
+.. py:function:: ortho_xr(ds, GLT_NODATA_VALUE = 0, fill_value = -9999)
 
    Use `apply_glt` to create an orthorectified xarray dataset.
 
    :param ds: Dataset produced by emit_xarray.
-   :type ds: xarray.Dataset
    :param GLT_NODATA_VALUE: No data value for the GLT tables. The default is 0.
-   :type GLT_NODATA_VALUE: int, optional
    :param fill_value: The fill value for EMIT datasets. The default is -9999.
-   :type fill_value: int, optional
 
-   :returns: **out_xr** -- an orthocorrected xarray dataset.
-   :rtype: xarray.Dataset
+   :returns: an orthocorrected xarray dataset.
+   :rtype: :py:class:`xarray.Dataset`
 
 
-.. py:function:: xr_to_pygmi(xrds, piter=iter, showlog=print, tnames=None, metaonly=False)
+.. py:function:: xr_to_pygmi(xrds, piter = iter, showlog = print, tnames = None, metaonly = False)
 
    Xarray to PyGMI dataset.
 
@@ -110,22 +97,12 @@ Module Contents
    function and convert to PyGMI dataset.
 
    :param xrds: an EMIT dataset read into xarray using the emit_xarray function.
-   :type xrds: xarray.Dataset
    :param piter: Progress bar iterator. The default is iter.
-   :type piter: function, optional
    :param showlog: Display information. The default is print.
-   :type showlog: function, optional
    :param tnames: list of band names to import, in order. The default is None.
-   :type tnames: list, optional
    :param metaonly: Retrieve only the metadata for the file. The default is False.
-   :type metaonly: bool, optional
 
-   :returns: **dat** -- list of pygmi.raster.datatypes.Data
-   :rtype: list of pygmi.raster.datatypes.Data
-
-
-.. py:function:: main()
-
-   EMIT data.
+   :returns: **dat** -- list of pygmi raster Data.
+   :rtype: :py:class:`list` of :py:class:`Data`
 
 

@@ -28,22 +28,17 @@ Module Contents
    GUI to show a summary of basic statistics.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: setupui()
 
       Set up UI.
 
-      :rtype: None.
-
 
 
    .. py:method:: run()
 
       Entry point into the routine, used to run context menu item.
-
-      :rtype: None.
 
 
 
@@ -52,7 +47,7 @@ Module Contents
       Save Table.
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 

@@ -27,8 +27,7 @@ Table of Contents
    bholes
    cluster
    em
-   gravity
-   mag
+   maggrv
    mt
    pfmod
    rsense

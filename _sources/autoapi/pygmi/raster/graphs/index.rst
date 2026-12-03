@@ -23,7 +23,6 @@ Classes
 
 .. autoapisummary::
 
-   pygmi.raster.graphs.MyMplCanvas
    pygmi.raster.graphs.PlotCCoef
    pygmi.raster.graphs.PlotRaster
    pygmi.raster.graphs.PlotSurface
@@ -43,97 +42,6 @@ Functions
 Module Contents
 ---------------
 
-.. py:class:: MyMplCanvas
-
-   Bases: :py:obj:`matplotlib.backends.backend_qtagg.FigureCanvasQTAgg`
-
-
-   Matplotlib canvas widget for the actual plot.
-
-
-   .. py:method:: format_coord(x, y)
-
-      Set format coordinate for correlation coefficient plot.
-
-      :param x: x coordinate.
-      :type x: float
-      :param y: y coordinate.
-      :type y: float
-
-      :returns: Output string to display.
-      :rtype: str
-
-
-
-   .. py:method:: update_ccoef(data1, dmat)
-
-      Update the correlation coefficient plot.
-
-      :param data1: raster dataset to be used.
-      :type data1: PyGMI raster Data
-      :param dmat: dummy matrix of numbers to be plotted using pcolor.
-      :type dmat: numpy array
-
-      :rtype: None.
-
-
-
-   .. py:method:: update_raster(data1, cmap, plotlog)
-
-      Update the raster plot.
-
-      :param data1: raster dataset to be used in contouring
-      :type data1: PyGMI raster Data
-      :param cmap: Matplotlib colormap description
-      :type cmap: str
-      :param plotlog: Use a logarithmic colour scale.
-      :type plotlog: bool
-
-      :rtype: None.
-
-
-
-   .. py:method:: update_hexbin(data1, data2)
-
-      Update the hexbin plot.
-
-      :param data1: raster dataset to be used
-      :type data1: PyGMI raster Data
-      :param data2: raster dataset to be used
-      :type data2: PyGMI raster Data
-
-      :rtype: None.
-
-
-
-   .. py:method:: update_surface(data, cmap)
-
-      Update the surface plot.
-
-      :param data: raster dataset to be used
-      :type data: PyGMI raster Data
-      :param cmap: Matplotlib colormap description
-      :type cmap: str
-
-      :rtype: None.
-
-
-
-   .. py:method:: update_hist(data1, ylog, iscum)
-
-      Update the histogram plot.
-
-      :param data1: raster dataset to be used
-      :type data1: PyGMI raster Data
-      :param ylog: Boolean for a log scale on y-axis.
-      :type ylog: bool
-      :param iscum: Boolean for a cumulative distribution.
-      :type iscum: bool
-
-      :rtype: None.
-
-
-
 .. py:class:: PlotCCoef(parent=None)
 
    Bases: :py:obj:`pygmi.misc.ContextModule`
@@ -142,14 +50,20 @@ Module Contents
    Plot 2D Correlation Coefficients.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: run()
 
       Entry point into the routine, used to run context menu item.
 
-      :rtype: None.
+
+
+   .. py:method:: update_ccoef(data1, dmat)
+
+      Update the correlation coefficient plot.
+
+      :param data1: Raster dataset to be used.
+      :param dmat: Dummy matrix of numbers to be plotted using pcolor.
 
 
 
@@ -161,14 +75,23 @@ Module Contents
    Plot Raster Class.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: change_band()
 
       Combo box to choose band.
 
-      :rtype: None.
+
+
+   .. py:method:: format_coord(x, y)
+
+      Set format coordinate for section plot.
+
+      :param x: X coordinate.
+      :param y: Y coordinate.
+
+      :returns: Output string to display.
+      :rtype: :py:class:`str`
 
 
 
@@ -176,7 +99,16 @@ Module Contents
 
       Entry point into the routine, used to run context menu item.
 
-      :rtype: None.
+
+
+   .. py:method:: update_raster(data1, cmap, plotlog, aspect = 1, interp = 'none')
+
+      Update the raster plot.
+
+      :param data1: Raster dataset to be used in contouring
+      :param cmap: Matplotlib colormap description
+      :param plotlog: Use a logarithmic colour scale.
+      :param aspect: Aspect ratio of colour bar.
 
 
 
@@ -188,14 +120,17 @@ Module Contents
    Plot Surface Class.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: change_band()
 
       Combo box to choose band.
 
-      :rtype: None.
+
+
+   .. py:method:: closeEvent(event)
+
+      Close event.
 
 
 
@@ -203,13 +138,11 @@ Module Contents
 
       Entry point into the routine, used to run context menu item.
 
-      :rtype: None.
-
 
 
    .. py:method:: slider()
 
-      Vertical slider used to scale 3d view.
+      Vertical slider used to scale 3D view.
 
 
 
@@ -223,14 +156,11 @@ Module Contents
    A Hexbin is a type of scatter plot which is raster.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: change_band()
 
       Combo box to choose band.
-
-      :rtype: None.
 
 
 
@@ -238,7 +168,14 @@ Module Contents
 
       Entry point into the routine, used to run context menu item.
 
-      :rtype: None.
+
+
+   .. py:method:: update_hexbin(data1, data2)
+
+      Update the hexbin plot.
+
+      :param data1: Raster dataset to be used
+      :param data2: Raster dataset to be used
 
 
 
@@ -250,14 +187,11 @@ Module Contents
    Plot Histogram Class.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: change_band()
 
       Combo box to choose band.
-
-      :rtype: None.
 
 
 
@@ -265,7 +199,15 @@ Module Contents
 
       Entry point into the routine, used to run context menu item.
 
-      :rtype: None.
+
+
+   .. py:method:: update_hist(data1, ylog, iscum)
+
+      Update the histogram plot.
+
+      :param data1: Raster dataset to be used
+      :param ylog: Boolean for a log scale on y-axis.
+      :param iscum: Boolean for a cumulative distribution.
 
 
 
@@ -274,22 +216,19 @@ Module Contents
    Check that band sizes are the same.
 
    :param data: PyGMI raster dataset.
-   :type data: list of pygmi.raster.datatypes.Data
 
    :returns: **chk** -- True if sizes are the same, False otherwise.
-   :rtype: bool
+   :rtype: :py:class:`bool`
 
 
-.. py:function:: corr2d(dat1, dat2)
+.. py:function:: corr2d(idat1, idat2)
 
    Calculate the 2D correlation.
 
-   :param dat1: dataset 1 for use in correlation calculation.
-   :type dat1: numpy array
-   :param dat2: dataset 2 for use in correlation calculation.
-   :type dat2: numpy array
+   :param idat1: Dataset 1 for use in correlation calculation.
+   :param idat2: Dataset 2 for use in correlation calculation.
 
-   :returns: **out** -- array of correlation coefficients
-   :rtype: numpy array
+   :returns: Array of correlation coefficients
+   :rtype: :py:class:`ndarray`
 
 

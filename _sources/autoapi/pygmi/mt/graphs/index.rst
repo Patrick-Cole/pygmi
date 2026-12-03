@@ -22,7 +22,7 @@ Classes
 Module Contents
 ---------------
 
-.. py:class:: MyMplCanvas(width=8, height=6, dpi=100)
+.. py:class:: MyMplCanvas(width = 8, height = 6, dpi = 100)
 
    Bases: :py:obj:`matplotlib.backends.backend_qtagg.FigureCanvasQTAgg`
 
@@ -32,7 +32,9 @@ Module Contents
    This routine will also allow the picking and movement of nodes of data.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: PlotPoints, PlotPhaseTensor, optional
+   :param width: Canvas width.
+   :param height: Canvas height.
+   :param dpi: Canvas dpi.
 
 
    .. py:method:: button_release_callback(event)
@@ -40,9 +42,6 @@ Module Contents
       Mouse button release callback.
 
       :param event: event variable.
-      :type event: event
-
-      :rtype: None.
 
 
 
@@ -51,9 +50,6 @@ Module Contents
       Move mouse callback.
 
       :param event: event variable.
-      :type event: event
-
-      :rtype: None.
 
 
 
@@ -62,10 +58,9 @@ Module Contents
       Picker event.
 
       :param event: event variable.
-      :type event: event
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -73,29 +68,24 @@ Module Contents
 
       Update the plot from point data.
 
-      :param data: EDI data.
-      :type data: EDI data object
-      :param ival: dictionary key.
-      :type ival: str
-      :param itype: dictionary key.
-      :type itype: str
-
-      :rtype: None.
+      :param data: Dictionary of EDI data.
+      :param ival: EDI data dictionary key.
+      :param itype: Graph type.
 
 
 
    .. py:method:: update_phase(edi_list, plot_freq, plot_tipper, ellipse_colorby, ellipse_size, asize, ahwidth, ahlength)
 
-      Update the plot from point data.
+      Update phase.
 
-      :param data: EDI data.
-      :type data: EDI data object
-      :param ival: dictionary key.
-      :type ival: str
-      :param itype: dictionary key.
-      :type itype: str
-
-      :rtype: None.
+      :param edi_list: list of EDI files.
+      :param plot_freq: Frequency to plot.
+      :param plot_tipper: 'y' + 'r' and/or 'i' to plot.
+      :param ellipse_colorby: Colour by "skew", "phimin", "phimax"
+      :param ellipse_size: Scaling factor for the ellipses.
+      :param asize: arrow size.
+      :param ahwidth: arrow head width.
+      :param ahlength: arrow head length.
 
 
 
@@ -107,22 +97,17 @@ Module Contents
    Plot points class.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: change_band()
 
       Combo to choose band.
 
-      :rtype: None.
-
 
 
    .. py:method:: run()
 
       Entry point into the routine, used to run context menu item.
-
-      :rtype: None.
 
 
 
@@ -134,22 +119,17 @@ Module Contents
    Plot phase tensor.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: reset_data()
 
       Reset data.
 
-      :rtype: None.
-
 
 
    .. py:method:: change_band()
 
       Combo to change band.
-
-      :rtype: None.
 
 
 
@@ -163,15 +143,11 @@ Module Contents
 
       Entry point into the routine, used to run context menu item.
 
-      :rtype: None.
-
 
 
    .. py:method:: saveproj()
 
       Save project data from class.
-
-      :rtype: None.
 
 
 

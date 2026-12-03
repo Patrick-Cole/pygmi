@@ -74,11 +74,11 @@ If you get the following error: *qt.qpa.plugin: Could not load the Qt platform p
 
 Anaconda
 ^^^^^^^^
-Anaconda users are advised not to use pip since it can break PyQt5. However, one package is installed only by pip, so a Conda environment should be created.
+Anaconda users are advised not to use pip since it can break PySide6. However, one package is installed only by pip, so a Conda environment should be created.
 
 The process to install is as follows:
 
-   conda create -n pygmi python=3.13
+   conda create -n pygmi python=3.14
 
    conda activate pygmi
 
@@ -127,6 +127,8 @@ The process to install is as follows:
    conda install pyyaml
 
    conda install pwlf
+   
+   pip install matplotlib-map-utils
 
    conda update --all
 

@@ -5,7 +5,7 @@ This case study shows how to create a 3D model. In this example we will use magn
 
 Data preparation
 ^^^^^^^^^^^^^^^^
-The observed data are Bouguer anomaly gravity data and :doc:`IGRF-corrected<mag.dm.igrf>` magnetic data. A DTM extracted from the SRTM will define the upper surface of the model. Additionally, a georeferenced RGB image of the 1:250 000 geology of the area will help to constrain the model at the surface.
+The observed data are Bouguer anomaly gravity data and :doc:`IGRF-corrected<maggrv.dm.igrf>` magnetic data. A DTM extracted from the SRTM will define the upper surface of the model. Additionally, a georeferenced RGB image of the 1:250 000 geology of the area will help to constrain the model at the surface.
 
 .. figure:: _images/tut3dmodel1.png
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pygmi.raster.dataprep &#8212; PyGMI 3.3.0.0 documentation</title>
+    <title>pygmi.raster.dataprep &#8212; PyGMI 3.3.1.0 documentation</title>
   
   
   
@@ -16,32 +16,36 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f6912064"></script>
+    <script src="../../../../_static/documentation_options.js?v=0a4b1588"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/pygmi/raster/dataprep/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -49,14 +53,19 @@
     <link rel="prev" title="pygmi.raster.cooper" href="../cooper/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.3.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
 <style>
 .parent {
   zindex: 1;
@@ -98,21 +107,12 @@
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
       method="get">
@@ -120,7 +120,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -128,15 +127,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -145,7 +188,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -170,7 +214,7 @@
   
   
   
-    <p class="title logo__title">PyGMI 3.3.0.0 documentation</p>
+    <p class="title logo__title">PyGMI 3.3.1.0 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -184,8 +228,7 @@
           
           
           
-          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -223,15 +266,11 @@
 </ul></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <ul class="current nav bd-sidenav">
@@ -249,7 +288,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.norm.html">Normalisation/Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.grad.html">Gradients</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.visibility.html">Visibility Calculation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.cont.html">Continuation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.layerstack.html">Layer Stack and Resampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.mosaic.html">Dataset Mosaic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.reproj.html">Dataset Reprojection</a></li>
@@ -320,18 +358,16 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../em.dm.tdem1dinv.html">TDEM 1D Inversion</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../gravity.html">Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.import.html">Import CG-5 or CG-6 Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.process.html">Process Gravity Data</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mag.html">Magnetics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.asig.html">Analytic Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.rtp.html">Reduction to the Pole</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.match.html">Matched Filtering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../maggrv.html">Magnetics and Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.rtp.html">Reduction to the Pole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.asig.html">Analytic Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.cont.html">Continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.match.html">Matched Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.importgravity.html">Import CG-5 or CG-6 Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.processgravity.html">Process Gravity Data</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mt.html">Magnetotellurics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -422,7 +458,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../clust/menu/index.html">pygmi.clust.menu</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/segmentation/index.html">pygmi.clust.segmentation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/super_class/index.html">pygmi.clust.super_class</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../clust/var_ratio/index.html">pygmi.clust.var_ratio</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../em/index.html">pygmi.em</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -430,21 +465,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../../em/tdem/index.html">pygmi.em.tdem</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../grav/index.html">pygmi.grav</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/dataprep/index.html">pygmi.grav.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/iodefs/index.html">pygmi.grav.iodefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/menu/index.html">pygmi.grav.menu</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../mag/index.html">pygmi.mag</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/dataprep/index.html">pygmi.mag.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/igrf/index.html">pygmi.mag.igrf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/matchedfilt/index.html">pygmi.mag.matchedfilt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/menu/index.html">pygmi.mag.menu</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/tiltdepth/index.html">pygmi.mag.tiltdepth</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../maggrv/index.html">pygmi.maggrv</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/dataprep/index.html">pygmi.maggrv.dataprep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/gravproc/index.html">pygmi.maggrv.gravproc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/igrf/index.html">pygmi.maggrv.igrf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/iodefs/index.html">pygmi.maggrv.iodefs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/matchedfilt/index.html">pygmi.maggrv.matchedfilt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/menu/index.html">pygmi.maggrv.menu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/tiltdepth/index.html">pygmi.maggrv.tiltdepth</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../main/index.html">pygmi.main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../maps/index.html">pygmi.maps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../menu_default/index.html">pygmi.menu_default</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../misc/index.html">pygmi.misc</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../mt/index.html">pygmi.mt</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -464,10 +496,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/mvis3d/index.html">pygmi.pfmod.mvis3d</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfinvert/index.html">pygmi.pfmod.pfinvert</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod/index.html">pygmi.pfmod.pfmod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_mext/index.html">pygmi.pfmod.pfmod_mext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_param/index.html">pygmi.pfmod.pfmod_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_prof/index.html">pygmi.pfmod.pfmod_prof</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/show_table/index.html">pygmi.pfmod.show_table</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_mext/index.html">pygmi.pfmod.tab_mext</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_param/index.html">pygmi.pfmod.tab_param</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_prof/index.html">pygmi.pfmod.tab_prof</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="../index.html">pygmi.raster</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -520,8 +552,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../test/index.html">pygmi.test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_cluster/index.html">pygmi.test.test_cluster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_gravity/index.html">pygmi.test.test_gravity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_mag/index.html">pygmi.test.test_mag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../test/test_maggrv/index.html">pygmi.test.test_maggrv</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_pfmod/index.html">pygmi.test.test_pfmod</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_raster/index.html">pygmi.test.test_raster</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_rsense/index.html">pygmi.test.test_rsense</a></li>
@@ -552,9 +583,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -637,7 +673,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -651,25 +687,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -691,17 +726,10 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation"><code class="docutils literal notranslate"><span class="pre">Continuation</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.setupui"><code class="docutils literal notranslate"><span class="pre">Continuation.setupui()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.settings"><code class="docutils literal notranslate"><span class="pre">Continuation.settings()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.saveproj"><code class="docutils literal notranslate"><span class="pre">Continuation.saveproj()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.acceptall"><code class="docutils literal notranslate"><span class="pre">Continuation.acceptall()</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.DataCut"><code class="docutils literal notranslate"><span class="pre">DataCut</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.DataCut.settings"><code class="docutils literal notranslate"><span class="pre">DataCut.settings()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.DataCut.saveproj"><code class="docutils literal notranslate"><span class="pre">DataCut.saveproj()</span></code></a></li>
@@ -753,16 +781,19 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVector.saveproj"><code class="docutils literal notranslate"><span class="pre">RasterToVector.saveproj()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary.setupui"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary.setupui()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary.settings"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary.settings()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary.saveproj"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary.saveproj()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.cluster_to_raster"><code class="docutils literal notranslate"><span class="pre">cluster_to_raster()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.fftcont"><code class="docutils literal notranslate"><span class="pre">fftcont()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.get_shape_bounds"><code class="docutils literal notranslate"><span class="pre">get_shape_bounds()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_median"><code class="docutils literal notranslate"><span class="pre">merge_median()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_min"><code class="docutils literal notranslate"><span class="pre">merge_min()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_max"><code class="docutils literal notranslate"><span class="pre">merge_max()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_median_last"><code class="docutils literal notranslate"><span class="pre">merge_median_last()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_median_first"><code class="docutils literal notranslate"><span class="pre">merge_median_first()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_order"><code class="docutils literal notranslate"><span class="pre">merge_order()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.mosaic"><code class="docutils literal notranslate"><span class="pre">mosaic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.redistribute_vertices"><code class="docutils literal notranslate"><span class="pre">redistribute_vertices()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.taylorcont"><code class="docutils literal notranslate"><span class="pre">taylorcont()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.trim_raster"><code class="docutils literal notranslate"><span class="pre">trim_raster()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.verticalp"><code class="docutils literal notranslate"><span class="pre">verticalp()</span></code></a></li>
 </ul>
@@ -780,34 +811,34 @@ document.write(`
                   
   <section id="module-pygmi.raster.dataprep">
 <span id="pygmi-raster-dataprep"></span><h1>pygmi.raster.dataprep<a class="headerlink" href="#module-pygmi.raster.dataprep" title="Link to this heading">#</a></h1>
-<p>A set of Raster Data Preparation routines.</p>
+<p>A set of raster data preparation routines.</p>
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.Continuation" title="pygmi.raster.dataprep.Continuation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Continuation</span></code></a></p></td>
-<td><p>GUI to perform upward and downward continuation on potential field data.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataCut" title="pygmi.raster.dataprep.DataCut"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataCut</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataCut" title="pygmi.raster.dataprep.DataCut"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataCut</span></code></a></p></td>
 <td><p>GUI to Cut Data using shapefiles.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataLayerStack" title="pygmi.raster.dataprep.DataLayerStack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataLayerStack</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataLayerStack" title="pygmi.raster.dataprep.DataLayerStack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataLayerStack</span></code></a></p></td>
 <td><p>Data Layer Stack GUI.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataMerge" title="pygmi.raster.dataprep.DataMerge"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataMerge</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataMerge" title="pygmi.raster.dataprep.DataMerge"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataMerge</span></code></a></p></td>
 <td><p>Data merge or mosaic GUI.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataReproj" title="pygmi.raster.dataprep.DataReproj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataReproj</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.DataReproj" title="pygmi.raster.dataprep.DataReproj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataReproj</span></code></a></p></td>
 <td><p>Raster reprojection GUI.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.GetProf" title="pygmi.raster.dataprep.GetProf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetProf</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.GetProf" title="pygmi.raster.dataprep.GetProf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetProf</span></code></a></p></td>
 <td><p>GUI to extract a profile from a raster dataset.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.Metadata" title="pygmi.raster.dataprep.Metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Metadata</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.Metadata" title="pygmi.raster.dataprep.Metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Metadata</span></code></a></p></td>
 <td><p>Edit raster metadata.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.RasterToVector" title="pygmi.raster.dataprep.RasterToVector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RasterToVector</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.RasterToVector" title="pygmi.raster.dataprep.RasterToVector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RasterToVector</span></code></a></p></td>
 <td><p>Raster to vector GUI.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.RasterToVectorBoundary" title="pygmi.raster.dataprep.RasterToVectorBoundary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RasterToVectorBoundary</span></code></a></p></td>
+<td><p>Raster to vector boundary GUI.</p></td>
 </tr>
 </tbody>
 </table>
@@ -820,20 +851,14 @@ document.write(`
 <tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.cluster_to_raster" title="pygmi.raster.dataprep.cluster_to_raster"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cluster_to_raster</span></code></a>(indata)</p></td>
 <td><p>Convert cluster datasets to raster datasets.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.fftcont" title="pygmi.raster.dataprep.fftcont"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fftcont</span></code></a>(data, h[, showlog, piter])</p></td>
-<td><p>Continuation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.get_shape_bounds" title="pygmi.raster.dataprep.get_shape_bounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_shape_bounds</span></code></a>(sfile[, crs, showlog])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.get_shape_bounds" title="pygmi.raster.dataprep.get_shape_bounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_shape_bounds</span></code></a>(sfile[, crs, showlog])</p></td>
 <td><p>Get bounds from a shape file.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.merge_median" title="pygmi.raster.dataprep.merge_median"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_median</span></code></a>(merged_data, new_data, merged_mask, new_mask)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.merge_median_last" title="pygmi.raster.dataprep.merge_median_last"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_median_last</span></code></a>(merged_data, new_data, merged_mask, ...)</p></td>
 <td><p>Merge using median for rasterio, taking minimum value.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.merge_min" title="pygmi.raster.dataprep.merge_min"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_min</span></code></a>(merged_data, new_data, merged_mask, new_mask)</p></td>
-<td><p>Merge using minimum for rasterio, taking minimum value.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.merge_max" title="pygmi.raster.dataprep.merge_max"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_max</span></code></a>(merged_data, new_data, merged_mask, new_mask)</p></td>
-<td><p>Merge using maximum for rasterio, taking maximum value.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.merge_median_first" title="pygmi.raster.dataprep.merge_median_first"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_median_first</span></code></a>(merged_data, new_data, merged_mask, ...)</p></td>
+<td><p>Merge using median for rasterio, taking minimum value.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.merge_order" title="pygmi.raster.dataprep.merge_order"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_order</span></code></a>(ifiles, igeoms)</p></td>
 <td><p>Sort data in an order which ensures overlaps.</p></td>
@@ -844,13 +869,10 @@ document.write(`
 <tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.redistribute_vertices" title="pygmi.raster.dataprep.redistribute_vertices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">redistribute_vertices</span></code></a>(geom, distance)</p></td>
 <td><p>Redistribute vertices in a geometry.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.taylorcont" title="pygmi.raster.dataprep.taylorcont"><code class="xref py py-obj docutils literal notranslate"><span class="pre">taylorcont</span></code></a>(data, h[, showlog, piter])</p></td>
-<td><p>Taylor Continuation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.trim_raster" title="pygmi.raster.dataprep.trim_raster"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trim_raster</span></code></a>(olddata)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.trim_raster" title="pygmi.raster.dataprep.trim_raster"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trim_raster</span></code></a>(olddata)</p></td>
 <td><p>Trim nulls from a raster dataset.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.verticalp" title="pygmi.raster.dataprep.verticalp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">verticalp</span></code></a>(data[, order, showlog, piter])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.raster.dataprep.verticalp" title="pygmi.raster.dataprep.verticalp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">verticalp</span></code></a>(data[, order, showlog, piter])</p></td>
 <td><p>Vertical derivative.</p></td>
 </tr>
 </tbody>
@@ -860,69 +882,6 @@ document.write(`
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">#</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.Continuation">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">Continuation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Continuation" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="../../misc/index.html#pygmi.misc.BasicModule" title="pygmi.misc.BasicModule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pygmi.misc.BasicModule</span></code></a></p>
-<p>GUI to perform upward and downward continuation on potential field data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.Continuation.setupui">
-<span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Continuation.setupui" title="Link to this definition">#</a></dt>
-<dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.Continuation.settings">
-<span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodialog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Continuation.settings" title="Link to this definition">#</a></dt>
-<dd><p>Entry point into item.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if successful, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.Continuation.saveproj">
-<span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Continuation.saveproj" title="Link to this definition">#</a></dt>
-<dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.Continuation.acceptall">
-<span class="sig-name descname"><span class="pre">acceptall</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Continuation.acceptall" title="Link to this definition">#</a></dt>
-<dd><p>Accept option.</p>
-<p>Updates self.outdata, which is used as input to other modules.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataCut">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">DataCut</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataCut" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="../../misc/index.html#pygmi.misc.BasicModule" title="pygmi.misc.BasicModule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pygmi.misc.BasicModule</span></code></a></p>
@@ -931,7 +890,7 @@ document.write(`
 shapefile.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -940,13 +899,13 @@ shapefile.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -955,11 +914,6 @@ shapefile.</p>
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataCut.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataCut.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -973,18 +927,13 @@ shapefile.</p>
 resamples them so that they have the same rows and columns.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataLayerStack.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataLayerStack.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -992,11 +941,6 @@ resamples them so that they have the same rows and columns.</p>
 <span class="sig-name descname"><span class="pre">dxy_change</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataLayerStack.dxy_change" title="Link to this definition">#</a></dt>
 <dd><p>Update dxy.</p>
 <p>This is the size of a grid cell in the x and y directions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1005,13 +949,13 @@ resamples them so that they have the same rows and columns.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1020,11 +964,6 @@ resamples them so that they have the same rows and columns.</p>
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataLayerStack.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataLayerStack.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1032,11 +971,6 @@ resamples them so that they have the same rows and columns.</p>
 <span class="sig-name descname"><span class="pre">acceptall</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataLayerStack.acceptall" title="Link to this definition">#</a></dt>
 <dd><p>Accept option.</p>
 <p>Updates self.outdata, which is used as input to other modules.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1050,40 +984,25 @@ resamples them so that they have the same rows and columns.</p>
 resamples them so that they have the same rows and columns.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataMerge.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataMerge.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataMerge.method_change">
 <span class="sig-name descname"><span class="pre">method_change</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataMerge.method_change" title="Link to this definition">#</a></dt>
 <dd><p>Change method.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataMerge.get_idir">
 <span class="sig-name descname"><span class="pre">get_idir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataMerge.get_idir" title="Link to this definition">#</a></dt>
 <dd><p>Get the input directory.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1091,8 +1010,11 @@ resamples them so that they have the same rows and columns.</p>
 <span class="sig-name descname"><span class="pre">get_sfile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataMerge.get_sfile" title="Link to this definition">#</a></dt>
 <dd><p>Get the input shapefile.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if successful, False otherwise.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1103,13 +1025,13 @@ resamples them so that they have the same rows and columns.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>optional</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1118,11 +1040,6 @@ resamples them so that they have the same rows and columns.</p>
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataMerge.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataMerge.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1135,7 +1052,7 @@ resamples them so that they have the same rows and columns.</p>
 <dd class="field-odd"><p>Success of routine.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>bool</p>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1150,18 +1067,13 @@ resamples them so that they have the same rows and columns.</p>
 <p>This class reprojects datasets using the rasterio routines.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataReproj.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataReproj.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1169,11 +1081,6 @@ resamples them so that they have the same rows and columns.</p>
 <span class="sig-name descname"><span class="pre">acceptall</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataReproj.acceptall" title="Link to this definition">#</a></dt>
 <dd><p>Accept option.</p>
 <p>Updates self.outdata, which is used as input to other modules.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1182,13 +1089,13 @@ resamples them so that they have the same rows and columns.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1197,11 +1104,6 @@ resamples them so that they have the same rows and columns.</p>
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.DataReproj.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.DataReproj.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1214,7 +1116,7 @@ resamples them so that they have the same rows and columns.</p>
 <p>This class extracts a profile from a raster dataset using a line shapefile.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1223,13 +1125,13 @@ resamples them so that they have the same rows and columns.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1238,11 +1140,6 @@ resamples them so that they have the same rows and columns.</p>
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.GetProf.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.GetProf.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1256,7 +1153,7 @@ resamples them so that they have the same rows and columns.</p>
 GUI.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -1265,7 +1162,7 @@ GUI.</p>
 <dd><p>band data</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dictionary</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dictionary</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1276,7 +1173,7 @@ GUI.</p>
 <dd><p>dictionary of strings containing band names.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dictionary</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dictionary</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1285,58 +1182,30 @@ GUI.</p>
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.Metadata.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Metadata.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.Metadata.acceptall">
 <span class="sig-name descname"><span class="pre">acceptall</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Metadata.acceptall" title="Link to this definition">#</a></dt>
 <dd><p>Accept option.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.Metadata.rename_id">
 <span class="sig-name descname"><span class="pre">rename_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Metadata.rename_id" title="Link to this definition">#</a></dt>
 <dd><p>Rename the band name.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.Metadata.update_vals">
 <span class="sig-name descname"><span class="pre">update_vals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Metadata.update_vals" title="Link to this definition">#</a></dt>
 <dd><p>Update the values on the interface.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.Metadata.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.Metadata.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>tmp</strong> – True if successful, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>bool</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1348,18 +1217,13 @@ GUI.</p>
 <p>Raster to vector GUI.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.RasterToVector.setupui">
 <span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.RasterToVector.setupui" title="Link to this definition">#</a></dt>
 <dd><p>Set up UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1368,13 +1232,13 @@ GUI.</p>
 <dd><p>Entry point into item.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Run settings without a dialog. The default is False.</p>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1383,11 +1247,47 @@ GUI.</p>
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.RasterToVector.saveproj">
 <span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.RasterToVector.saveproj" title="Link to this definition">#</a></dt>
 <dd><p>Save project data from class.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pygmi.raster.dataprep.RasterToVectorBoundary">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">RasterToVectorBoundary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.RasterToVectorBoundary" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="../../misc/index.html#pygmi.misc.BasicModule" title="pygmi.misc.BasicModule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pygmi.misc.BasicModule</span></code></a></p>
+<p>Raster to vector boundary GUI.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.raster.dataprep.RasterToVectorBoundary.setupui">
+<span class="sig-name descname"><span class="pre">setupui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.RasterToVectorBoundary.setupui" title="Link to this definition">#</a></dt>
+<dd><p>Set up UI.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.raster.dataprep.RasterToVectorBoundary.settings">
+<span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodialog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.RasterToVectorBoundary.settings" title="Link to this definition">#</a></dt>
+<dd><p>Entry point into item.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nodialog</strong> (<em>bool</em>) – Run settings without a dialog. The default is False.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if successful, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.raster.dataprep.RasterToVectorBoundary.saveproj">
+<span class="sig-name descname"><span class="pre">saveproj</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.RasterToVectorBoundary.saveproj" title="Link to this definition">#</a></dt>
+<dd><p>Save project data from class.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1401,35 +1301,13 @@ analysis routines, since they are designated ‘Cluster’ and not ‘Raster’.
 This provides a work-around for that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>indata</strong> (<em>dict</em>) – Dictionary of PyGMI datasets (pygmi.raster.datatypes.Data).</p>
+<dd class="field-odd"><p><strong>indata</strong> (<em>dict</em>) – Dictionary of PyGMI datasets (Data).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>indata</strong> – Dictionary of PyGMI datasets (pygmi.raster.datatypes.Data).</p>
+<dd class="field-even"><p>Dictionary of PyGMI datasets (Data).</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.fftcont">
-<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">fftcont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">iter</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.fftcont" title="Link to this definition">#</a></dt>
-<dd><p>Continuation.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – PyGMI raster data.</p></li>
-<li><p><strong>h</strong> (<em>float</em>) – Height.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Function for printing text. The default is print.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. The default is iter.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – PyGMI raster data.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1442,84 +1320,55 @@ This provides a work-around for that.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>sfile</strong> (<em>str</em>) – Filename for shapefile.</p></li>
-<li><p><strong>crs</strong> (<em>rasterio CRS</em>) – target crs for shapefile</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Display information. The default is print.</p></li>
+<li><p><strong>crs</strong> (<em>int</em><em> | </em><em>str</em><em> | </em><em>pyproj.crs.CRS</em><em> | </em><em>None</em>) – Target CRS for shapefile</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Display information. The default is print.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>bounds</strong> – Rasterio bounds.</p>
+<dd class="field-even"><p>Rasterio bounds.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">floats</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.merge_median">
-<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">merge_median</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">merged_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merged_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.merge_median" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="pygmi.raster.dataprep.merge_median_last">
+<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">merge_median_last</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">merged_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merged_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.merge_median_last" title="Link to this definition">#</a></dt>
 <dd><p>Merge using median for rasterio, taking minimum value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>merged_data</strong> (<em>numpy array</em>) – Old data.</p></li>
-<li><p><strong>new_data</strong> (<em>numpy array</em>) – New data to merge to old data.</p></li>
-<li><p><strong>merged_mask</strong> (<em>float</em>) – Old mask.</p></li>
-<li><p><strong>new_mask</strong> (<em>float</em>) – New mask.</p></li>
-<li><p><strong>index</strong> (<em>int</em><em>, </em><em>optional</em>) – index of the current dataset within the merged dataset collection.
+<li><p><strong>merged_data</strong> (<em>numpy.typing.NDArray</em>) – Old data.</p></li>
+<li><p><strong>new_data</strong> (<em>numpy.typing.NDArray</em>) – New data to merge to old data.</p></li>
+<li><p><strong>merged_mask</strong> (<em>numpy.typing.NDArray</em>) – Old mask.</p></li>
+<li><p><strong>new_mask</strong> (<em>numpy.typing.NDArray</em>) – New mask.</p></li>
+<li><p><strong>index</strong> (<em>int</em><em> | </em><em>None</em>) – index of the current dataset within the merged dataset collection.
 The default is None.</p></li>
-<li><p><strong>roff</strong> (<em>int</em><em>, </em><em>optional</em>) – row offset in base array. The default is None.</p></li>
-<li><p><strong>coff</strong> (<em>int</em><em>, </em><em>optional</em>) – col offset in base array. The default is None.</p></li>
+<li><p><strong>roff</strong> (<em>int</em><em> | </em><em>None</em>) – row offset in base array. The default is None.</p></li>
+<li><p><strong>coff</strong> (<em>int</em><em> | </em><em>None</em>) – col offset in base array. The default is None.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.merge_min">
-<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">merge_min</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">merged_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merged_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.merge_min" title="Link to this definition">#</a></dt>
-<dd><p>Merge using minimum for rasterio, taking minimum value.</p>
+<dt class="sig sig-object py" id="pygmi.raster.dataprep.merge_median_first">
+<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">merge_median_first</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">merged_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merged_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.merge_median_first" title="Link to this definition">#</a></dt>
+<dd><p>Merge using median for rasterio, taking minimum value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>merged_data</strong> (<em>numpy array</em>) – Old data.</p></li>
-<li><p><strong>new_data</strong> (<em>numpy array</em>) – New data to merge to old data.</p></li>
-<li><p><strong>merged_mask</strong> (<em>float</em>) – Old mask.</p></li>
-<li><p><strong>new_mask</strong> (<em>float</em>) – New mask.</p></li>
-<li><p><strong>index</strong> (<em>int</em><em>, </em><em>optional</em>) – index of the current dataset within the merged dataset collection.
+<li><p><strong>merged_data</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">array</span></code>) – Old data.</p></li>
+<li><p><strong>new_data</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">array</span></code>) – New data to merge to old data.</p></li>
+<li><p><strong>merged_mask</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Old mask.</p></li>
+<li><p><strong>new_mask</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – New mask.</p></li>
+<li><p><strong>index</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>optional</em>) – index of the current dataset within the merged dataset collection.
 The default is None.</p></li>
-<li><p><strong>roff</strong> (<em>int</em><em>, </em><em>optional</em>) – row offset in base array. The default is None.</p></li>
-<li><p><strong>coff</strong> (<em>int</em><em>, </em><em>optional</em>) – col offset in base array. The default is None.</p></li>
+<li><p><strong>roff</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>optional</em>) – row offset in base array. The default is None.</p></li>
+<li><p><strong>coff</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>optional</em>) – col offset in base array. The default is None.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.merge_max">
-<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">merge_max</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">merged_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merged_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.merge_max" title="Link to this definition">#</a></dt>
-<dd><p>Merge using maximum for rasterio, taking maximum value.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>merged_data</strong> (<em>numpy array</em>) – Old data.</p></li>
-<li><p><strong>new_data</strong> (<em>numpy array</em>) – New data to merge to old data.</p></li>
-<li><p><strong>merged_mask</strong> (<em>float</em>) – Old mask.</p></li>
-<li><p><strong>new_mask</strong> (<em>float</em>) – New mask.</p></li>
-<li><p><strong>index</strong> (<em>int</em><em>, </em><em>optional</em>) – index of the current dataset within the merged dataset collection.
-The default is None.</p></li>
-<li><p><strong>roff</strong> (<em>int</em><em>, </em><em>optional</em>) – row offset in base array. The default is None.</p></li>
-<li><p><strong>coff</strong> (<em>int</em><em>, </em><em>optional</em>) – col offset in base array. The default is None.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1531,50 +1380,51 @@ The default is None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ifiles</strong> (<em>list</em>) – list of filenames</p></li>
-<li><p><strong>igeoms</strong> (<em>list</em>) – list of geometries</p></li>
+<li><p><strong>ifiles</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – list of filenames</p></li>
+<li><p><strong>igeoms</strong> (<em>list</em><em>[</em><em>shapely.geometry.base.BaseGeometry</em><em>]</em>) – list of geometries</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ofiles</strong> – list of filenames</p>
+<dd class="field-even"><p>list of filenames</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.raster.dataprep.mosaic">
-<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">mosaic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dat</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">idir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bfile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandstofiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">singleband</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forcetype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shifttomedian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'first'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ifiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.mosaic" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">mosaic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dat</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">idir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bfile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandstofiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">singleband</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forcetype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shifttomedian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'first'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ifiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resampling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'nearest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.mosaic" title="Link to this definition">#</a></dt>
 <dd><p>Merge files with different numbers of bands and/or band order.</p>
 <p>This uses more memory, but is flexible.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dat</strong> (<em>list</em>) – List of PyGMI data bands to be merged. Can be empty if idir is
+<li><p><strong>dat</strong> (<em>list</em><em>[</em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – List of PyGMI data bands to be merged. Can be empty if idir is
 provided.</p></li>
-<li><p><strong>idir</strong> (<em>str</em><em>, </em><em>optional</em>) – Directory where file to be mosaiced are found. The default is None.</p></li>
-<li><p><strong>bfile</strong> (<em>str</em><em>, </em><em>optional</em>) – Path to boundary file. Can be shapefile or raster. The default is None.</p></li>
-<li><p><strong>bandstofiles</strong> (<em>bool</em><em>, </em><em>optional</em>) – Export output bands to files. The default is False.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. The default is iter.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Function for printing text. The default is print.</p></li>
-<li><p><strong>singleband</strong> (<em>bool</em><em>, </em><em>optional</em>) – Ignore band names, since there is only one band. The default is False.</p></li>
-<li><p><strong>forcetype</strong> (<em>bool</em><em>, </em><em>optional</em>) – Force input data type. The default is None.</p></li>
-<li><p><strong>shifttomedian</strong> (<em>bool</em><em>, </em><em>optional</em>) – Shift bands to median value. The default is False.</p></li>
-<li><p><strong>tmpdir</strong> (<em>str</em><em>, </em><em>optional</em>) – Alternate directory for temporary files. The default is None.</p></li>
-<li><p><strong>nodata</strong> (<em>float</em><em>, </em><em>optional</em>) – Nodata value. The default is None.</p></li>
-<li><p><strong>method</strong> (<em>str</em><em>, </em><em>optional</em>) – Mosaic method. Can be ‘first’, ‘last’, ‘merge_min’, ‘merge_max’ or
-‘merge_median’. The default is ‘first’.</p></li>
-<li><p><strong>res</strong> (<em>float</em><em>, </em><em>optional</em>) – Output resolution. Can be a tuple. The default is None.</p></li>
-<li><p><strong>ifiles</strong> (<em>list</em><em>, </em><em>optional</em>) – List of input files.</p></li>
+<li><p><strong>idir</strong> (<em>str</em><em> | </em><em>None</em>) – Directory where file to be mosaiced are found. The default is None.</p></li>
+<li><p><strong>bfile</strong> (<em>str</em><em> | </em><em>None</em>) – Path to boundary file. Can be shapefile or raster. The default is None.</p></li>
+<li><p><strong>bandstofiles</strong> (<em>bool</em>) – Export output bands to files. The default is False.</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. The default is iter.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Function for printing text. The default is print.</p></li>
+<li><p><strong>singleband</strong> (<em>bool</em>) – Ignore band names, since there is only one band. The default is False.</p></li>
+<li><p><strong>forcetype</strong> (<em>bool</em><em> | </em><em>None</em>) – Force input data type. The default is None.</p></li>
+<li><p><strong>shifttomedian</strong> (<em>bool</em>) – Shift bands to median value. The default is False.</p></li>
+<li><p><strong>tmpdir</strong> (<em>str</em><em> | </em><em>None</em>) – Alternate directory for temporary files. The default is None.</p></li>
+<li><p><strong>nodata</strong> (<em>float</em><em> | </em><em>numpy.floating</em><em> | </em><em>None</em>) – Nodata value. The default is None.</p></li>
+<li><p><strong>method</strong> (<em>str</em><em> | </em><em>object</em>) – Mosaic method. Can be ‘first’, ‘last’, ‘min’, ‘max’,
+‘merge_median_last’ or ‘merge_median_first. The default is ‘first’.</p></li>
+<li><p><strong>res</strong> (<em>float</em><em> | </em><em>None</em>) – Output resolution. Can be a tuple. The default is None.</p></li>
+<li><p><strong>ifiles</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – List of input files.</p></li>
+<li><p><strong>resampling</strong> (<em>str</em>) – Resampling type to use.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>outdat</strong> – Output mosaiced dataset.</p>
+<dd class="field-even"><p>Output mosaiced dataset.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>PyGMI raster data</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1589,7 +1439,7 @@ and by Mike-T.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>geom</strong> (<em>shapely geometry</em>) – Geometry from geopandas.</p></li>
+<li><p><strong>geom</strong> (<em>shapely.geometry.base.BaseGeometry</em>) – Geometry from geopandas.</p></li>
 <li><p><strong>distance</strong> (<em>float</em>) – sampling distance.</p></li>
 </ul>
 </dd>
@@ -1600,29 +1450,7 @@ and by Mike-T.</p>
 <dd class="field-odd"><p>New geometry.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>shapely geometry</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="pygmi.raster.dataprep.taylorcont">
-<span class="sig-prename descclassname"><span class="pre">pygmi.raster.dataprep.</span></span><span class="sig-name descname"><span class="pre">taylorcont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showlog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">print</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">iter</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.raster.dataprep.taylorcont" title="Link to this definition">#</a></dt>
-<dd><p>Taylor Continuation.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – PyGMI raster data.</p></li>
-<li><p><strong>h</strong> (<em>float</em>) – Height.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Function for printing text. The default is print.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. The default is iter.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dat</strong> – PyGMI raster data.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseGeometry</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1636,13 +1464,13 @@ and are on the edges of the dataset. Masked values are set to the null
 value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>olddata</strong> (<em>list</em><em> of </em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – PyGMI dataset.</p>
+<dd class="field-odd"><p><strong>olddata</strong> (<em>list</em><em>[</em><a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a><em>]</em>) – PyGMI dataset.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>olddata</strong> – PyGMI dataset.</p>
+<dd class="field-even"><p>Trimmed PyGMI dataset.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of <a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data">pygmi.raster.datatypes.Data</a></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1654,17 +1482,17 @@ value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – Input data.</p></li>
-<li><p><strong>order</strong> (<em>float</em><em>, </em><em>optional</em>) – Order. The default is 1.</p></li>
-<li><p><strong>showlog</strong> (<em>function</em><em>, </em><em>optional</em>) – Function for printing text. The default is print.</p></li>
-<li><p><strong>piter</strong> (<em>function</em><em>, </em><em>optional</em>) – Progress bar iterable. The default is iter.</p></li>
+<li><p><strong>data</strong> (<a class="reference internal" href="../datatypes/index.html#pygmi.raster.datatypes.Data" title="pygmi.raster.datatypes.Data"><em>pygmi.raster.datatypes.Data</em></a>) – Input raster data.</p></li>
+<li><p><strong>order</strong> (<em>float</em>) – Order. The default is 1.</p></li>
+<li><p><strong>showlog</strong> (<em>collections.abc.Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Function for printing text. The default is print.</p></li>
+<li><p><strong>piter</strong> (<em>collections.abc.Iterable</em>) – Progress bar iterable. The default is iter.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>dout</strong> – Output data</p>
+<dd class="field-even"><p>Output data</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>numpy array</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1708,25 +1536,20 @@ value.</p>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation"><code class="docutils literal notranslate"><span class="pre">Continuation</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.setupui"><code class="docutils literal notranslate"><span class="pre">Continuation.setupui()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.settings"><code class="docutils literal notranslate"><span class="pre">Continuation.settings()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.saveproj"><code class="docutils literal notranslate"><span class="pre">Continuation.saveproj()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.Continuation.acceptall"><code class="docutils literal notranslate"><span class="pre">Continuation.acceptall()</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.DataCut"><code class="docutils literal notranslate"><span class="pre">DataCut</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.DataCut.settings"><code class="docutils literal notranslate"><span class="pre">DataCut.settings()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.DataCut.saveproj"><code class="docutils literal notranslate"><span class="pre">DataCut.saveproj()</span></code></a></li>
@@ -1778,16 +1601,19 @@ value.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVector.saveproj"><code class="docutils literal notranslate"><span class="pre">RasterToVector.saveproj()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary.setupui"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary.setupui()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary.settings"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary.settings()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.RasterToVectorBoundary.saveproj"><code class="docutils literal notranslate"><span class="pre">RasterToVectorBoundary.saveproj()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.cluster_to_raster"><code class="docutils literal notranslate"><span class="pre">cluster_to_raster()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.fftcont"><code class="docutils literal notranslate"><span class="pre">fftcont()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.get_shape_bounds"><code class="docutils literal notranslate"><span class="pre">get_shape_bounds()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_median"><code class="docutils literal notranslate"><span class="pre">merge_median()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_min"><code class="docutils literal notranslate"><span class="pre">merge_min()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_max"><code class="docutils literal notranslate"><span class="pre">merge_max()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_median_last"><code class="docutils literal notranslate"><span class="pre">merge_median_last()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_median_first"><code class="docutils literal notranslate"><span class="pre">merge_median_first()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.merge_order"><code class="docutils literal notranslate"><span class="pre">merge_order()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.mosaic"><code class="docutils literal notranslate"><span class="pre">mosaic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.redistribute_vertices"><code class="docutils literal notranslate"><span class="pre">redistribute_vertices()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.taylorcont"><code class="docutils literal notranslate"><span class="pre">taylorcont()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.trim_raster"><code class="docutils literal notranslate"><span class="pre">trim_raster()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.raster.dataprep.verticalp"><code class="docutils literal notranslate"><span class="pre">verticalp()</span></code></a></li>
 </ul>
@@ -1840,8 +1666,8 @@ By Patrick Cole
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

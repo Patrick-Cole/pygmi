@@ -14,7 +14,7 @@ Classes
 
 .. autoapisummary::
 
-   pygmi.em.tdem.MyMplCanvas2
+   pygmi.em.tdem.MyMplCanvas
    pygmi.em.tdem.TDEM1D
 
 
@@ -29,7 +29,7 @@ Functions
 Module Contents
 ---------------
 
-.. py:class:: MyMplCanvas2
+.. py:class:: MyMplCanvas
 
    Bases: :py:obj:`matplotlib.backends.backend_qtagg.FigureCanvasQTAgg`
 
@@ -42,17 +42,10 @@ Module Contents
       Update the plot from data.
 
       :param sigma: Conductivity values.
-      :type sigma: numpy array
       :param z: Depth values.
-      :type z: numpy array
       :param times_off: Time.
-      :type times_off: numpy array
       :param zobs: Observed dBz/dt.
-      :type zobs: numpy array
       :param zpred: Predicted dBz/dt.
-      :type zpred: numpy array
-
-      :rtype: None.
 
 
 
@@ -61,13 +54,8 @@ Module Contents
       Display waveform.
 
       :param times: Times.
-      :type times: numpy array
       :param wave: Waveform amplitude.
-      :type wave: numpy array
       :param title: Title.
-      :type title: str
-
-      :rtype: None.
 
 
 
@@ -79,14 +67,11 @@ Module Contents
    TDEM 1D inversion GUI.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: apply()
 
       Invert the data.
-
-      :rtype: None.
 
 
 
@@ -94,15 +79,11 @@ Module Contents
 
       Change Source.
 
-      :rtype: None.
-
 
 
    .. py:method:: disp_wave()
 
       Display the waveform.
-
-      :rtype: None.
 
 
 
@@ -110,19 +91,16 @@ Module Contents
 
       Update the waveform.
 
-      :returns: **wform** -- Waveform.
-      :rtype: tdem waveform.
+      :returns: TDEM Waveform.
+      :rtype: :py:class:`object`
 
 
 
-   .. py:method:: get_wfile(filename='')
+   .. py:method:: get_wfile(filename = '')
 
       Get the window time filename.
 
       :param filename: filename (txt). The default is ''.
-      :type filename: str, optional
-
-      :rtype: None.
 
 
 
@@ -130,19 +108,16 @@ Module Contents
 
       Combo to change line.
 
-      :rtype: None.
 
 
-
-   .. py:method:: settings(nodialog=False)
+   .. py:method:: settings(nodialog = False)
 
       Entry point into item.
 
       :param nodialog: Run settings without a dialog. The default is False.
-      :type nodialog: bool, optional
 
       :returns: True if successful, False otherwise.
-      :rtype: bool
+      :rtype: :py:class:`bool`
 
 
 
@@ -150,20 +125,16 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
 
 
-
-.. py:function:: tonumber(test, alttext=None)
+.. py:function:: tonumber(test, alttext = None)
 
    Check if something is a number or matches alttext.
 
    :param test: Text to test.
-   :type test: str
    :param alttext: Alternate text to test. The default is None.
-   :type alttext: str, optional
 
    :returns: Returns a lower case version of alttext, or a number.
-   :rtype: str or int or float
+   :rtype: :py:class:`str` or :py:class:`int` or :py:class:`float`
 
 

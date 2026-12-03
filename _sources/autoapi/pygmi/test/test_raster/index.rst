@@ -5,8 +5,7 @@ pygmi.test.test_raster
 
 .. autoapi-nested-parse::
 
-   These are tests. Run pytest on this file from within this directory to do
-   the tests.
+   These are tests. Run pytest on this file from within this directory to do the tests.
 
 
 
@@ -20,7 +19,6 @@ Functions
    pygmi.test.test_raster.test_thgrad
    pygmi.test.test_raster.test_vertical
    pygmi.test.test_raster.test_raps
-   pygmi.test.test_raster.test_cont
    pygmi.test.test_raster.test_viz
    pygmi.test.test_raster.test_check_dataid
    pygmi.test.test_raster.test_trimraster
@@ -45,97 +43,92 @@ Module Contents
 
 .. py:function:: test_gradients()
 
-   test directional derivative.
+   Test directional derivative.
 
 
 .. py:function:: test_dratio()
 
-   test derivative ratio.
+   Test derivative ratio.
 
 
 .. py:function:: test_thgrad()
 
-   test total horizontal gradient.
+   Test total horizontal gradient.
 
 
 .. py:function:: test_vertical()
 
-   test vertical derivative.
+   Test vertical derivative.
 
 
 .. py:function:: test_raps()
 
-   test raps.
-
-
-.. py:function:: test_cont()
-
-   test continuation.
+   Test raps.
 
 
 .. py:function:: test_viz()
 
-   test visibility.
+   Test visibility.
 
 
 .. py:function:: test_check_dataid()
 
-   test check dataid.
+   Test check dataid.
 
 
 .. py:function:: test_trimraster()
 
-   test trim raster.
+   Test trim raster.
 
 
 .. py:function:: test_equation()
 
-   tests equation editor.
+   Tests equation editor.
 
 
 .. py:function:: test_hmode()
 
-   tests hmode.
+   Tests hmode.
 
 
 .. py:function:: test_aspect()
 
-   tests aspect.
+   Tests aspect.
 
 
 .. py:function:: test_shader()
 
-   tests shader.
+   Tests shader.
 
 
 .. py:function:: test_histcomp()
 
-   tests histogram compaction.
+   Tests histogram compaction.
 
 
 .. py:function:: test_histeq()
 
-   tests histogram equalisation.
+   Tests histogram equalisation.
 
 
 .. py:function:: test_img2rgb()
 
-   tests img to RGB.
+   Tests img to RGB.
 
 
 .. py:function:: test_norm()
 
-   tests norm2.
+   Tests norm2.
 
 
 .. py:function:: test_norm255()
 
-   tests norm255.
+   Tests norm255.
 
 
 .. py:function:: test_corr2d()
 
-   tests corr2d.
+   Tests corr2d.
 
 
 .. py:function:: smalldata()

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pygmi.vector.graphs &#8212; PyGMI 3.3.0.0 documentation</title>
+    <title>pygmi.vector.graphs &#8212; PyGMI 3.3.1.0 documentation</title>
   
   
   
@@ -16,32 +16,36 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f6912064"></script>
+    <script src="../../../../_static/documentation_options.js?v=0a4b1588"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/pygmi/vector/graphs/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -49,14 +53,19 @@
     <link rel="prev" title="pygmi.vector.equation_editor" href="../equation_editor/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.3.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
 <style>
 .parent {
   zindex: 1;
@@ -98,21 +107,12 @@
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
       method="get">
@@ -120,7 +120,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -128,15 +127,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -145,7 +188,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -170,7 +214,7 @@
   
   
   
-    <p class="title logo__title">PyGMI 3.3.0.0 documentation</p>
+    <p class="title logo__title">PyGMI 3.3.1.0 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -184,8 +228,7 @@
           
           
           
-          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/Patrick-Cole/pygmi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -223,15 +266,11 @@
 </ul></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <ul class="current nav bd-sidenav">
@@ -249,7 +288,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.norm.html">Normalisation/Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.grad.html">Gradients</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.visibility.html">Visibility Calculation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.cont.html">Continuation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.layerstack.html">Layer Stack and Resampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.mosaic.html">Dataset Mosaic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../raster.dm.reproj.html">Dataset Reprojection</a></li>
@@ -320,18 +358,16 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../em.dm.tdem1dinv.html">TDEM 1D Inversion</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../gravity.html">Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.import.html">Import CG-5 or CG-6 Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../gravity.dm.process.html">Process Gravity Data</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mag.html">Magnetics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.asig.html">Analytic Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.rtp.html">Reduction to the Pole</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.match.html">Matched Filtering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../mag.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../maggrv.html">Magnetics and Gravity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.rtp.html">Reduction to the Pole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.igrf.html">Calculate IGRF Corrected Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.asig.html">Analytic Signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.cont.html">Continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tilt.html">Tilt Angle and Related Edge Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.match.html">Matched Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.tiltdepth.html">Tilt Depth Interpretation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.importgravity.html">Import CG-5 or CG-6 Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../maggrv.dm.processgravity.html">Process Gravity Data</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../mt.html">Magnetotellurics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -422,7 +458,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../../clust/menu/index.html">pygmi.clust.menu</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/segmentation/index.html">pygmi.clust.segmentation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../clust/super_class/index.html">pygmi.clust.super_class</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../clust/var_ratio/index.html">pygmi.clust.var_ratio</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../em/index.html">pygmi.em</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -430,21 +465,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../../em/tdem/index.html">pygmi.em.tdem</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../grav/index.html">pygmi.grav</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/dataprep/index.html">pygmi.grav.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/iodefs/index.html">pygmi.grav.iodefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../grav/menu/index.html">pygmi.grav.menu</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../../mag/index.html">pygmi.mag</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/dataprep/index.html">pygmi.mag.dataprep</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/igrf/index.html">pygmi.mag.igrf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/matchedfilt/index.html">pygmi.mag.matchedfilt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/menu/index.html">pygmi.mag.menu</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../mag/tiltdepth/index.html">pygmi.mag.tiltdepth</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../maggrv/index.html">pygmi.maggrv</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/dataprep/index.html">pygmi.maggrv.dataprep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/gravproc/index.html">pygmi.maggrv.gravproc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/igrf/index.html">pygmi.maggrv.igrf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/iodefs/index.html">pygmi.maggrv.iodefs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/matchedfilt/index.html">pygmi.maggrv.matchedfilt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/menu/index.html">pygmi.maggrv.menu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../maggrv/tiltdepth/index.html">pygmi.maggrv.tiltdepth</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../main/index.html">pygmi.main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../maps/index.html">pygmi.maps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../menu_default/index.html">pygmi.menu_default</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../misc/index.html">pygmi.misc</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../mt/index.html">pygmi.mt</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -464,10 +496,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/mvis3d/index.html">pygmi.pfmod.mvis3d</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfinvert/index.html">pygmi.pfmod.pfinvert</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod/index.html">pygmi.pfmod.pfmod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_mext/index.html">pygmi.pfmod.pfmod_mext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_param/index.html">pygmi.pfmod.pfmod_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pfmod/pfmod_prof/index.html">pygmi.pfmod.pfmod_prof</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../pfmod/show_table/index.html">pygmi.pfmod.show_table</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_mext/index.html">pygmi.pfmod.tab_mext</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_param/index.html">pygmi.pfmod.tab_param</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../pfmod/tab_prof/index.html">pygmi.pfmod.tab_prof</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../raster/index.html">pygmi.raster</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -520,8 +552,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../test/index.html">pygmi.test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_cluster/index.html">pygmi.test.test_cluster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_gravity/index.html">pygmi.test.test_gravity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../test/test_mag/index.html">pygmi.test.test_mag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../test/test_maggrv/index.html">pygmi.test.test_maggrv</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_pfmod/index.html">pygmi.test.test_pfmod</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_raster/index.html">pygmi.test.test_raster</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../test/test_rsense/index.html">pygmi.test.test_rsense</a></li>
@@ -552,9 +583,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -637,7 +673,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -651,25 +687,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -691,53 +726,46 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.button_release_callback"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.button_release_callback()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.format_coord"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.format_coord()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.motion_notify_callback"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.motion_notify_callback()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.onpick"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.onpick()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.resizeline"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.resizeline()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.textresize"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.textresize()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_ccoef"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_ccoef()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_lines"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_lines()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_lmap"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_lmap()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_vector"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_vector()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_rose"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_rose()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_hist"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_hist()</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef"><code class="docutils literal notranslate"><span class="pre">PlotCCoef</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.change_band"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.change_band()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.format_coord"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.format_coord()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.run"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.textresize"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.textresize()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.update_ccoef"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.update_ccoef()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist"><code class="docutils literal notranslate"><span class="pre">PlotHist</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist.change_band"><code class="docutils literal notranslate"><span class="pre">PlotHist.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist.run"><code class="docutils literal notranslate"><span class="pre">PlotHist.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist.update_hist"><code class="docutils literal notranslate"><span class="pre">PlotHist.update_hist()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines"><code class="docutils literal notranslate"><span class="pre">PlotLines</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines.change_band"><code class="docutils literal notranslate"><span class="pre">PlotLines.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines.run"><code class="docutils literal notranslate"><span class="pre">PlotLines.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines.update_lines"><code class="docutils literal notranslate"><span class="pre">PlotLines.update_lines()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap"><code class="docutils literal notranslate"><span class="pre">PlotLineMap</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap.change_band"><code class="docutils literal notranslate"><span class="pre">PlotLineMap.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap.run"><code class="docutils literal notranslate"><span class="pre">PlotLineMap.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap.update_lmap"><code class="docutils literal notranslate"><span class="pre">PlotLineMap.update_lmap()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose"><code class="docutils literal notranslate"><span class="pre">PlotRose</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose.change_band"><code class="docutils literal notranslate"><span class="pre">PlotRose.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose.run"><code class="docutils literal notranslate"><span class="pre">PlotRose.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose.update_rose"><code class="docutils literal notranslate"><span class="pre">PlotRose.update_rose()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector"><code class="docutils literal notranslate"><span class="pre">PlotVector</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector.change_band"><code class="docutils literal notranslate"><span class="pre">PlotVector.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector.run"><code class="docutils literal notranslate"><span class="pre">PlotVector.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector.update_vector"><code class="docutils literal notranslate"><span class="pre">PlotVector.update_vector()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.heatmap"><code class="docutils literal notranslate"><span class="pre">heatmap()</span></code></a></li>
@@ -759,30 +787,27 @@ document.write(`
                   
   <section id="module-pygmi.vector.graphs">
 <span id="pygmi-vector-graphs"></span><h1>pygmi.vector.graphs<a class="headerlink" href="#module-pygmi.vector.graphs" title="Link to this heading">#</a></h1>
-<p>Plot Vector Data using Matplotlib.</p>
+<p>Plot vector data using Matplotlib.</p>
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.MyMplCanvas" title="pygmi.vector.graphs.MyMplCanvas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MyMplCanvas</span></code></a></p></td>
-<td><p>Matplotlib canvas widget for the actual plot.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotCCoef" title="pygmi.vector.graphs.PlotCCoef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotCCoef</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotCCoef" title="pygmi.vector.graphs.PlotCCoef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotCCoef</span></code></a></p></td>
 <td><p>GUI to plot correlation coefficients.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotHist" title="pygmi.vector.graphs.PlotHist"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotHist</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotHist" title="pygmi.vector.graphs.PlotHist"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotHist</span></code></a></p></td>
 <td><p>GUI to plot histogram from vectors.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotLines" title="pygmi.vector.graphs.PlotLines"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotLines</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotLines" title="pygmi.vector.graphs.PlotLines"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotLines</span></code></a></p></td>
 <td><p>GUI to plot lines.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotLineMap" title="pygmi.vector.graphs.PlotLineMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotLineMap</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotLineMap" title="pygmi.vector.graphs.PlotLineMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotLineMap</span></code></a></p></td>
 <td><p>GUI to plot a line map.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotRose" title="pygmi.vector.graphs.PlotRose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotRose</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotRose" title="pygmi.vector.graphs.PlotRose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotRose</span></code></a></p></td>
 <td><p>GUI to plot rose diagrams.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotVector" title="pygmi.vector.graphs.PlotVector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotVector</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.PlotVector" title="pygmi.vector.graphs.PlotVector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlotVector</span></code></a></p></td>
 <td><p>GUI to plot vectors.</p></td>
 </tr>
 </tbody>
@@ -796,7 +821,7 @@ document.write(`
 <tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.heatmap" title="pygmi.vector.graphs.heatmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">heatmap</span></code></a>(data, row_labels, col_labels, ax, *[, ...])</p></td>
 <td><p>Create a heatmap from a numpy array and two lists of labels.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.annotate_heatmap" title="pygmi.vector.graphs.annotate_heatmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">annotate_heatmap</span></code></a>(im[, data, valfmt, textcolors, threshold])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pygmi.vector.graphs.annotate_heatmap" title="pygmi.vector.graphs.annotate_heatmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">annotate_heatmap</span></code></a>(im[, data, ivalfmt, textcolors, ...])</p></td>
 <td><p>Annotate a heatmap.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pygmi.vector.graphs.histogram" title="pygmi.vector.graphs.histogram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">histogram</span></code></a>(x[, y, xmin, xmax, bins])</p></td>
@@ -812,232 +837,37 @@ document.write(`
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">#</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygmi.vector.graphs.</span></span><span class="sig-name descname"><span class="pre">MyMplCanvas</span></span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">matplotlib.backends.backend_qtagg.FigureCanvasQTAgg</span></code></p>
-<p>Matplotlib canvas widget for the actual plot.</p>
-<p>This routine will also allow the picking and movement of nodes of data.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.button_release_callback">
-<span class="sig-name descname"><span class="pre">button_release_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.button_release_callback" title="Link to this definition">#</a></dt>
-<dd><p>Mouse button release callback.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>event</strong> (<em>matplotlib.backend_bases.MouseEvent</em>) – Button release event.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.format_coord">
-<span class="sig-name descname"><span class="pre">format_coord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.format_coord" title="Link to this definition">#</a></dt>
-<dd><p>Set format coordinate for correlation coefficient plot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<em>float</em>) – x coordinate.</p></li>
-<li><p><strong>y</strong> (<em>float</em>) – y coordinate.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Output string to display.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.motion_notify_callback">
-<span class="sig-name descname"><span class="pre">motion_notify_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.motion_notify_callback" title="Link to this definition">#</a></dt>
-<dd><p>Move mouse callback.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>event</strong> (<em>matplotlib.backend_bases.MouseEvent</em>) – Motion notify event.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.onpick">
-<span class="sig-name descname"><span class="pre">onpick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.onpick" title="Link to this definition">#</a></dt>
-<dd><p>Picker event.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>event</strong> (<em>matplotlib.backend_bases.PickEvent</em>) – Pick event.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Return TRUE if pick succeeded, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.resizeline">
-<span class="sig-name descname"><span class="pre">resizeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.resizeline" title="Link to this definition">#</a></dt>
-<dd><p>Resize event.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>event</strong> (<em>matplotlib.backend_bases.ResizeEvent</em>) – Resize event.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.textresize">
-<span class="sig-name descname"><span class="pre">textresize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.textresize" title="Link to this definition">#</a></dt>
-<dd><p>Resize the text on a correlation plot when zooming.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>axes</strong> (<em>Matplotlib axes</em>) – Current Matplotlib axes.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.update_ccoef">
-<span class="sig-name descname"><span class="pre">update_ccoef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Normal'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.update_ccoef" title="Link to this definition">#</a></dt>
-<dd><p>Update the plot from point data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>dictionary</em>) – GeoPandas data in a dictionary.</p></li>
-<li><p><strong>style</strong> (<em>str</em>) – Style of colour mapping.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.update_lines">
-<span class="sig-name descname"><span class="pre">update_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.update_lines" title="Link to this definition">#</a></dt>
-<dd><p>Update the plot from point data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>r</strong> (<em>numpy array</em>) – array of distances, for the x-axis</p></li>
-<li><p><strong>data</strong> (<em>numpy array</em>) – array of data to be plotted on the y-axis</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.update_lmap">
-<span class="sig-name descname"><span class="pre">update_lmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ival</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uselabels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.update_lmap" title="Link to this definition">#</a></dt>
-<dd><p>Update the plot from line data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>Pandas dataframe</em>) – Line data</p></li>
-<li><p><strong>ival</strong> (<em>dictionary key</em>) – dictionary key representing the line data channel to be plotted.</p></li>
-<li><p><strong>scale</strong> (<em>float</em>) – scale of exaggeration for the profile data on the map.</p></li>
-<li><p><strong>uselabels</strong> (<em>bool</em>) – boolean choice whether to use labels or not.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.update_vector">
-<span class="sig-name descname"><span class="pre">update_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.update_vector" title="Link to this definition">#</a></dt>
-<dd><p>Update the plot from vector data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>dictionary</em>) – GeoPandas data in a dictionary.</p></li>
-<li><p><strong>col</strong> (<em>str</em>) – Label for column to extract.</p></li>
-<li><p><strong>style</strong> (<em>str</em><em> or </em><em>None</em>) – Style of colour mapping.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.update_rose">
-<span class="sig-name descname"><span class="pre">update_rose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">equal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.update_rose" title="Link to this definition">#</a></dt>
-<dd><p>Update the rose diagram plot using vector data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>dictionary</em>) – GeoPandas data in a dictionary. It should be ‘LineString’</p></li>
-<li><p><strong>rtype</strong> (<em>int</em>) – Rose diagram type. Can be either 0 or 1.</p></li>
-<li><p><strong>nbins</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of bins used in rose diagram. The default is 8.</p></li>
-<li><p><strong>equal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Option for an equal area rose diagram. The default is False.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pygmi.vector.graphs.MyMplCanvas.update_hist">
-<span class="sig-name descname"><span class="pre">update_hist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ylog</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iscum</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.MyMplCanvas.update_hist" title="Link to this definition">#</a></dt>
-<dd><p>Update the histogram plot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>dictionary</em>) – GeoPandas data in a dictionary.</p></li>
-<li><p><strong>col</strong> (<em>str</em>) – Label for column to extract.</p></li>
-<li><p><strong>ylog</strong> (<em>bool</em>) – Boolean for a log scale on y-axis.</p></li>
-<li><p><strong>iscum</strong> (<em>bool</em>) – Boolean for a cumulative distribution.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotCCoef">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygmi.vector.graphs.</span></span><span class="sig-name descname"><span class="pre">PlotCCoef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotCCoef" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="../../misc/index.html#pygmi.misc.ContextModule" title="pygmi.misc.ContextModule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pygmi.misc.ContextModule</span></code></a></p>
 <p>GUI to plot correlation coefficients.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotCCoef.change_band">
 <span class="sig-name descname"><span class="pre">change_band</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotCCoef.change_band" title="Link to this definition">#</a></dt>
 <dd><p>Combo box to choose band.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotCCoef.format_coord">
+<span class="sig-name descname"><span class="pre">format_coord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotCCoef.format_coord" title="Link to this definition">#</a></dt>
+<dd><p>Set format coordinate for correlation coefficient plot.</p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>float</em>) – X coordinate.</p></li>
+<li><p><strong>y</strong> (<em>float</em>) – Y coordinate.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Output string to display.</p>
+</dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1046,11 +876,23 @@ document.write(`
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotCCoef.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotCCoef.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotCCoef.textresize">
+<span class="sig-name descname"><span class="pre">textresize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotCCoef.textresize" title="Link to this definition">#</a></dt>
+<dd><p>Resize the text on a correlation plot when zooming.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>axes</strong> (<em>matplotlib.axes.Axes</em>) – Current Matplotlib axes.</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotCCoef.update_ccoef">
+<span class="sig-name descname"><span class="pre">update_ccoef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotCCoef.update_ccoef" title="Link to this definition">#</a></dt>
+<dd><p>Update the plot from point data.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1062,27 +904,33 @@ document.write(`
 <p>GUI to plot histogram from vectors.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotHist.change_band">
 <span class="sig-name descname"><span class="pre">change_band</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotHist.change_band" title="Link to this definition">#</a></dt>
 <dd><p>Combo box to choose band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotHist.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotHist.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotHist.update_hist">
+<span class="sig-name descname"><span class="pre">update_hist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ylog</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iscum</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotHist.update_hist" title="Link to this definition">#</a></dt>
+<dd><p>Update the histogram plot.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>geopandas.GeoDataFrame</em>) – Input GeoDataFrame.</p></li>
+<li><p><strong>col</strong> (<em>str</em>) – Label for column to extract.</p></li>
+<li><p><strong>ylog</strong> (<em>bool</em>) – Boolean for a log scale on y-axis.</p></li>
+<li><p><strong>iscum</strong> (<em>bool</em>) – Boolean for a cumulative distribution.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1096,27 +944,31 @@ document.write(`
 <p>GUI to plot lines.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotLines.change_band">
 <span class="sig-name descname"><span class="pre">change_band</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotLines.change_band" title="Link to this definition">#</a></dt>
 <dd><p>Combo box to choose band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotLines.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotLines.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotLines.update_lines">
+<span class="sig-name descname"><span class="pre">update_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotLines.update_lines" title="Link to this definition">#</a></dt>
+<dd><p>Update the plot from point data.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>r</strong> (<em>numpy.typing.NDArray</em>) – Array of distances, for the x-axis</p></li>
+<li><p><strong>data</strong> (<em>numpy.typing.NDArray</em>) – Array of data to be plotted on the y-axis</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1130,27 +982,33 @@ document.write(`
 <p>GUI to plot a line map.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotLineMap.change_band">
 <span class="sig-name descname"><span class="pre">change_band</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotLineMap.change_band" title="Link to this definition">#</a></dt>
 <dd><p>Combo box to choose band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotLineMap.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotLineMap.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotLineMap.update_lmap">
+<span class="sig-name descname"><span class="pre">update_lmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ival</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uselabels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotLineMap.update_lmap" title="Link to this definition">#</a></dt>
+<dd><p>Update the plot from line data.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>geopandas.GeoDataFrame</em>) – Line data</p></li>
+<li><p><strong>ival</strong> (<em>str</em><em> | </em><em>float</em>) – Dictionary key representing the line data channel to be plotted.</p></li>
+<li><p><strong>scale</strong> (<em>float</em>) – Scale of exaggeration for the profile data on the map.</p></li>
+<li><p><strong>uselabels</strong> (<em>bool</em>) – Boolean choice whether to use labels or not.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1164,27 +1022,35 @@ document.write(`
 <p>GUI to plot rose diagrams.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotRose.change_band">
 <span class="sig-name descname"><span class="pre">change_band</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotRose.change_band" title="Link to this definition">#</a></dt>
 <dd><p>Combo box to choose band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotRose.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotRose.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotRose.update_rose">
+<span class="sig-name descname"><span class="pre">update_rose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">equal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mono</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotRose.update_rose" title="Link to this definition">#</a></dt>
+<dd><p>Update the rose diagram plot using vector data.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>geopandas.GeoDataFrame</em>) – GeoPandas data.</p></li>
+<li><p><strong>rtype</strong> (<em>int</em>) – Rose diagram type. Can be either 0 or 1.</p></li>
+<li><p><strong>nbins</strong> (<em>int</em>) – Number of bins used in rose diagram. The default is 8.</p></li>
+<li><p><strong>equal</strong> (<em>bool</em>) – Option for an equal area rose diagram. The default is False.</p></li>
+<li><p><strong>mono</strong> (<em>bool</em>) – Option for a monochrome rose diagram. The default is False.</p></li>
+<li><p><strong>showmap</strong> (<em>bool</em>) – Option to show a map. The default is True.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1198,27 +1064,32 @@ document.write(`
 <p>GUI to plot vectors.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="../../main/index.html#pygmi.main.MainWidget" title="pygmi.main.MainWidget"><em>pygmi.main.MainWidget</em></a><em>, </em><em>optional</em>) – Reference to the parent routine. The default is None.</p>
+<dd class="field-odd"><p><strong>parent</strong> – Reference to the parent routine. The default is None.</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotVector.change_band">
 <span class="sig-name descname"><span class="pre">change_band</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotVector.change_band" title="Link to this definition">#</a></dt>
 <dd><p>Combo box to choose band.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.PlotVector.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotVector.run" title="Link to this definition">#</a></dt>
 <dd><p>Entry point into the routine, used to run context menu item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pygmi.vector.graphs.PlotVector.update_vector">
+<span class="sig-name descname"><span class="pre">update_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.PlotVector.update_vector" title="Link to this definition">#</a></dt>
+<dd><p>Update the plot from vector data.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>geopandas.GeoDataFrame</em>) – GeoDataFrame.</p></li>
+<li><p><strong>col</strong> (<em>str</em>) – Label for column to extract.</p></li>
+<li><p><strong>style</strong> (<em>bool</em><em> | </em><em>None</em>) – Style of colour mapping.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1233,41 +1104,44 @@ document.write(`
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>numpy array</em>) – A 2D numpy array of shape (M, N).</p></li>
-<li><p><strong>row_labels</strong> (<em>list</em><em> or </em><em>numpy array</em>) – A list or array of length M with the labels for the rows.</p></li>
-<li><p><strong>col_labels</strong> (<em>list</em><em> or </em><em>numpy array</em>) – A list or array of length N with the labels for the columns.</p></li>
+<li><p><strong>data</strong> (<em>numpy.typing.NDArray</em>) – A 2D numpy array of shape (M, N).</p></li>
+<li><p><strong>row_labels</strong> (<em>list</em><em> | </em><em>numpy.typing.NDArray</em>) – A list or array of length M with the labels for the rows.</p></li>
+<li><p><strong>col_labels</strong> (<em>list</em><em> | </em><em>numpy.typing.NDArray</em>) – A list or array of length N with the labels for the columns.</p></li>
 <li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em>) – A <cite>matplotlib.axes.Axes</cite> instance to which the heatmap is plotted.</p></li>
-<li><p><strong>cbar_kw</strong> (<em>dict</em>) – A dictionary with arguments to <cite>matplotlib.Figure.colorbar</cite>.  Optional.</p></li>
+<li><p><strong>cbar_kw</strong> (<em>dict</em><em> | </em><em>None</em>) – A dictionary with arguments to <cite>matplotlib.Figure.colorbar</cite>.  Optional.</p></li>
 <li><p><strong>cbarlabel</strong> (<em>str</em>) – The label for the colorbar.  Optional.</p></li>
 <li><p><strong>**kwargs</strong> – All other arguments are forwarded to <cite>imshow</cite>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><ul class="simple">
-<li><p><strong>im</strong> (<em>matplotlib.image.AxesImage</em>) – Image for map.</p></li>
-<li><p><strong>cbar</strong> (<em>matplotlib.Figure.colorbar</em>) – Colour bar for map</p></li>
+<li><p><strong>im</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.image.AxesImage</span></code>) – Image for map.</p></li>
+<li><p><strong>cbar</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.colorbar.Colorbar</span></code>) – Colour bar for map</p></li>
 </ul>
 </p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[matplotlib.image.AxesImage, matplotlib.colorbar.Colorbar]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pygmi.vector.graphs.annotate_heatmap">
-<span class="sig-prename descclassname"><span class="pre">pygmi.vector.graphs.</span></span><span class="sig-name descname"><span class="pre">annotate_heatmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valfmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'{x:.2f}'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">textcolors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('black',</span> <span class="pre">'white')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">textkw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.annotate_heatmap" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pygmi.vector.graphs.</span></span><span class="sig-name descname"><span class="pre">annotate_heatmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ivalfmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'{x:.2f}'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">textcolors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('black',</span> <span class="pre">'white')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ithreshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">textkw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygmi.vector.graphs.annotate_heatmap" title="Link to this definition">#</a></dt>
 <dd><p>Annotate a heatmap.</p>
 <p>From Matplotlib.org.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>im</strong> (<em>matplotlib.image.AxesImage</em>) – The AxesImage to be labelled.</p></li>
-<li><p><strong>data</strong> (<em>list</em><em> or </em><em>numpy array</em>) – Data used to annotate.  If None, the image’s data is used.  Optional.</p></li>
-<li><p><strong>valfmt</strong> (<em>format string</em>) – The format of the annotations inside the heatmap.  This should either
+<li><p><strong>data</strong> (<em>list</em><em> | </em><em>numpy.typing.NDArray</em><em> | </em><em>None</em>) – Data used to annotate.  If None, the image’s data is used.  Optional.</p></li>
+<li><p><strong>ivalfmt</strong> (<em>str</em><em> | </em><em>matplotlib.ticker.Formatter</em>) – The format of the annotations inside the heatmap.  This should either
 use the string format method, e.g. “$ {x:.2f}”, or be a
 <cite>matplotlib.ticker.Formatter</cite>.  Optional.</p></li>
-<li><p><strong>textcolors</strong> (<em>list</em>) – A pair of colours.  The first is used for values below a threshold,
+<li><p><strong>textcolors</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>tuple</em><em>[</em><em>str</em><em>]</em>) – A pair of colours.  The first is used for values below a threshold,
 the second for those above.  Optional.</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – Value in data units according to which the colours from textcolors are
+<li><p><strong>ithreshold</strong> (<em>float</em><em> | </em><em>None</em>) – Value in data units according to which the colours from textcolors are
 applied.  If None (the default) uses the middle of the colormap as
 separation.  Optional.</p></li>
 <li><p><strong>**textkw</strong> – All other arguments are forwarded to each call to <cite>text</cite> used to create
@@ -1275,10 +1149,10 @@ the text labels.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>im</strong> – Image for map.</p>
+<dd class="field-even"><p>List of text</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib.image.AxesImage</p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1294,19 +1168,22 @@ element basis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<em>numpy array</em>) – Input data</p></li>
-<li><p><strong>y</strong> (<em>numpy array</em>) – Input data weights. The default is None.</p></li>
-<li><p><strong>xmin</strong> (<em>float</em>) – Lower value for the bins. The default is None.</p></li>
-<li><p><strong>xmax</strong> (<em>float</em>) – Upper value for the bins. The default is None.</p></li>
-<li><p><strong>bins</strong> (<em>int</em>) – number of bins. The default is 10.</p></li>
+<li><p><strong>x</strong> (<em>numpy.typing.NDArray</em>) – Input data</p></li>
+<li><p><strong>y</strong> (<em>numpy.typing.NDArray</em><em> | </em><em>None</em>) – Input data weights. The default is None.</p></li>
+<li><p><strong>xmin</strong> (<em>float</em><em> | </em><em>None</em>) – Lower value for the bins. The default is None.</p></li>
+<li><p><strong>xmax</strong> (<em>float</em><em> | </em><em>None</em>) – Upper value for the bins. The default is None.</p></li>
+<li><p><strong>bins</strong> (<em>int</em>) – Number of bins. The default is 10.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><ul class="simple">
-<li><p><strong>hist</strong> (<em>numpy array</em>) – The values of the histogram</p></li>
-<li><p><strong>bin_edges</strong> (<em>numpy array</em>) – bin edges of the histogram</p></li>
+<li><p><strong>hist</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>) – The values of the histogram</p></li>
+<li><p><strong>bin_edges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>) – Bin edges of the histogram</p></li>
 </ul>
 </p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[numpy.typing.NDArray, numpy.typing.NDArray]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1319,17 +1196,20 @@ element basis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>origin</strong> (<em>list</em>) – List containing origin point (ox, oy)</p></li>
-<li><p><strong>point</strong> (<em>list</em>) – List containing point to be rotated (px, py)</p></li>
-<li><p><strong>angle</strong> (<em>float</em>) – Angle in radians.</p></li>
+<li><p><strong>origin</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">list[float]</span></code>) – List containing origin point (ox, oy)</p></li>
+<li><p><strong>point</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">list[float]</span></code>) – List containing point to be rotated (px, py)</p></li>
+<li><p><strong>angle</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Angle in radians.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><ul class="simple">
-<li><p><strong>qx</strong> (<em>float</em>) – Rotated x-coordinate.</p></li>
-<li><p><strong>qy</strong> (<em>float</em>) – Rotated y-coordinate.</p></li>
+<li><p><strong>qx</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Rotated x-coordinate.</p></li>
+<li><p><strong>qy</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Rotated y-coordinate.</p></li>
 </ul>
 </p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[float, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1373,61 +1253,56 @@ element basis.</p>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.button_release_callback"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.button_release_callback()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.format_coord"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.format_coord()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.motion_notify_callback"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.motion_notify_callback()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.onpick"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.onpick()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.resizeline"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.resizeline()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.textresize"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.textresize()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_ccoef"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_ccoef()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_lines"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_lines()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_lmap"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_lmap()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_vector"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_vector()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_rose"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_rose()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.MyMplCanvas.update_hist"><code class="docutils literal notranslate"><span class="pre">MyMplCanvas.update_hist()</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef"><code class="docutils literal notranslate"><span class="pre">PlotCCoef</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.change_band"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.change_band()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.format_coord"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.format_coord()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.run"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.textresize"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.textresize()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotCCoef.update_ccoef"><code class="docutils literal notranslate"><span class="pre">PlotCCoef.update_ccoef()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist"><code class="docutils literal notranslate"><span class="pre">PlotHist</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist.change_band"><code class="docutils literal notranslate"><span class="pre">PlotHist.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist.run"><code class="docutils literal notranslate"><span class="pre">PlotHist.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotHist.update_hist"><code class="docutils literal notranslate"><span class="pre">PlotHist.update_hist()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines"><code class="docutils literal notranslate"><span class="pre">PlotLines</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines.change_band"><code class="docutils literal notranslate"><span class="pre">PlotLines.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines.run"><code class="docutils literal notranslate"><span class="pre">PlotLines.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLines.update_lines"><code class="docutils literal notranslate"><span class="pre">PlotLines.update_lines()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap"><code class="docutils literal notranslate"><span class="pre">PlotLineMap</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap.change_band"><code class="docutils literal notranslate"><span class="pre">PlotLineMap.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap.run"><code class="docutils literal notranslate"><span class="pre">PlotLineMap.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotLineMap.update_lmap"><code class="docutils literal notranslate"><span class="pre">PlotLineMap.update_lmap()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose"><code class="docutils literal notranslate"><span class="pre">PlotRose</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose.change_band"><code class="docutils literal notranslate"><span class="pre">PlotRose.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose.run"><code class="docutils literal notranslate"><span class="pre">PlotRose.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotRose.update_rose"><code class="docutils literal notranslate"><span class="pre">PlotRose.update_rose()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector"><code class="docutils literal notranslate"><span class="pre">PlotVector</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector.change_band"><code class="docutils literal notranslate"><span class="pre">PlotVector.change_band()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector.run"><code class="docutils literal notranslate"><span class="pre">PlotVector.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.PlotVector.update_vector"><code class="docutils literal notranslate"><span class="pre">PlotVector.update_vector()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pygmi.vector.graphs.heatmap"><code class="docutils literal notranslate"><span class="pre">heatmap()</span></code></a></li>
@@ -1484,8 +1359,8 @@ By Patrick Cole
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

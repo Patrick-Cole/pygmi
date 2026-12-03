@@ -5,10 +5,9 @@ pygmi.raster.cliptozoom
 
 .. autoapi-nested-parse::
 
-   Clip to Zoom.
+   Clip to zoom.
 
-   This module allows a raster dataset to be clipped to the current zoomed
-   extents.
+   This module allows a raster dataset to be clipped to the current zoomed extents.
 
 
 
@@ -17,33 +16,11 @@ Classes
 
 .. autoapisummary::
 
-   pygmi.raster.cliptozoom.MyMplCanvas
    pygmi.raster.cliptozoom.ClipToZoom
 
 
 Module Contents
 ---------------
-
-.. py:class:: MyMplCanvas
-
-   Bases: :py:obj:`matplotlib.backends.backend_qtagg.FigureCanvasQTAgg`
-
-
-   Matplotlib canvas widget for the actual plot.
-
-
-   .. py:method:: update_raster(data1, cmap)
-
-      Update the raster plot.
-
-      :param data1: raster dataset to be used in contouring
-      :type data1: PyGMI raster Data
-      :param cmap: Matplotlib colormap description
-      :type cmap: str
-
-      :rtype: None.
-
-
 
 .. py:class:: ClipToZoom(parent=None)
 
@@ -53,22 +30,22 @@ Module Contents
    Clip to zoom GUI Class.
 
    :param parent: Reference to the parent routine. The default is None.
-   :type parent: pygmi.main.MainWidget, optional
 
 
    .. py:method:: change_band()
 
       Combo box to choose band.
 
-      :rtype: None.
 
 
+   .. py:method:: settings(nodialog = False)
 
-   .. py:method:: settings(nodialog=False)
+      Entry point into item.
 
-      Run.
+      :param nodialog: Run settings without a dialog. The default is False.
 
-      :rtype: None.
+      :returns: True if successful, False otherwise.
+      :rtype: :py:class:`bool`
 
 
 
@@ -76,7 +53,14 @@ Module Contents
 
       Save project data from class.
 
-      :rtype: None.
+
+
+   .. py:method:: update_raster(data1, cmap)
+
+      Update the raster plot.
+
+      :param data1: Raster dataset to be used
+      :param cmap: Matplotlib colormap description
 
 
 

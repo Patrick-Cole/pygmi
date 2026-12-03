@@ -27,10 +27,9 @@ Module Contents
    SPECPR import function.
 
    :param ifile: Input file.
-   :type ifile: str
 
-   :returns: **spec** -- Output spectra.
-   :rtype: dict
+   :returns: Output spectra.
+   :rtype: :py:class:`dict`
 
 
 .. py:function:: case1(dat)
@@ -38,10 +37,9 @@ Module Contents
    Case 1.
 
    :param dat: Binary record.
-   :type dat: bytes
 
-   :returns: **rec** -- Output record.
-   :rtype: dict
+   :returns: Output record.
+   :rtype: :py:class:`dict`
 
 
 .. py:function:: unpack_icflag(icflag)
@@ -49,9 +47,8 @@ Module Contents
    Unpack the bits from icflag.
 
    :param icflag: Binary icflag.
-   :type icflag: bytes
 
-   :returns: **b** -- Unpacked bits.
-   :rtype: list
+   :returns: Unpacked bits.
+   :rtype: :py:class:`list`
 
 
