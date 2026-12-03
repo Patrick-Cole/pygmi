@@ -32,13 +32,192 @@ import numexpr as ne
 import numpy as np
 from numpy.typing import NDArray
 from PySide6 import QtWidgets
-from sklearn.decomposition import IncrementalPCA
+from sklearn.decomposition import FastICA, IncrementalPCA
 
 from pygmi.misc import BasicModule
 from pygmi.raster.datatypes import Data
 from pygmi.raster.iodefs import export_raster
 from pygmi.raster.misc import lstack
 from pygmi.rsense.iodefs import get_data, get_from_rastermeta, set_export_filename
+
+
+class ICA(BasicModule):
+    """
+    GUI to perform ICA transform.
+
+    Parameters
+    ----------
+    parent
+        Reference to the parent routine. The default is None.
+
+    """
+
+    def __init__(
+        self,
+        parent=None,
+    ):
+        super().__init__(parent)
+
+        self.ev = None
+
+        self.sb_comps = QtWidgets.QSpinBox()
+        self.cb_fwdonly = QtWidgets.QCheckBox("Forward Transform Only.")
+        self.cb_fitlist = QtWidgets.QCheckBox("Fit PCA to all files.")
+
+        self.setupui()
+
+        # self.resize(500, 350)
+
+    def setupui(self):
+        """Set up UI."""
+        self.buttonbox.htmlfile = "rsense.dm.pca"
+        gl_main = QtWidgets.QGridLayout(self)
+        lbl_comps = QtWidgets.QLabel("Number of components:")
+
+        self.cb_fwdonly.setChecked(True)
+        self.cb_fitlist.setChecked(True)
+        self.cb_fitlist.setVisible(False)
+        self.sb_comps.setMaximum(10000)
+        self.sb_comps.setMinimum(1)
+
+        self.setWindowTitle("Principal Component Analysis")
+
+        gl_main.addWidget(self.cb_fwdonly, 1, 0, 1, 2)
+        gl_main.addWidget(lbl_comps, 2, 0, 1, 1)
+        gl_main.addWidget(self.sb_comps, 2, 1, 1, 1)
+        gl_main.addWidget(self.cb_fitlist, 3, 0, 1, 2)
+
+        gl_main.addWidget(self.buttonbox, 6, 0, 1, 2)
+
+    def settings(
+        self,
+        nodialog: bool = False,
+    ) -> bool:
+        """
+        Entry point into item.
+
+        Parameters
+        ----------
+        nodialog
+            Run settings without a dialog. The default is False.
+
+        Returns
+        -------
+        bool
+            True if successful, False otherwise.
+
+        """
+        self.ev = None
+        tmp = []
+        if "Raster" not in self.indata and "RasterFileList" not in self.indata:
+            self.showlog("No Satellite Data")
+            return False
+
+        if "RasterFileList" in self.indata:
+            self.cb_fitlist.setVisible(True)
+            if len(self.indata["RasterFileList"][0].bands) > 5:
+                self.sb_comps.setValue(5)
+
+        if "Raster" in self.indata:
+            indata = self.indata["Raster"]
+            self.sb_comps.setMaximum(len(indata))
+            if len(indata) > 5:
+                self.sb_comps.setValue(5)
+
+        if not nodialog:
+            tmp = self.exec()
+        else:
+            tmp = 1
+
+        if tmp != 1:
+            return False
+
+        self.acceptall()
+
+        return True
+
+    def changeoutput(self):
+        """Change the interface to reflect whether full calculation is needed."""
+        uienabled = not self.cb_fwdonly.isChecked()
+        self.sb_comps.setEnabled(uienabled)
+
+    def saveproj(self):
+        """Save project data from class."""
+        self.saveobj(self.sb_comps)
+        self.saveobj(self.cb_fwdonly)
+        self.saveobj(self.cb_fitlist)
+
+    def acceptall(self) -> bool:
+        """
+        Accept option.
+
+        Updates self.outdata, which is used as input to other modules.
+
+        Returns
+        -------
+        bool
+            True if successful, False otherwise.
+        """
+        ncmps = self.sb_comps.value()
+        fitlist = self.cb_fitlist.isChecked()
+        fwdonly = self.cb_fwdonly.isChecked()
+        flist = []
+
+        if "RasterFileList" in self.indata:
+            flist = self.indata["RasterFileList"]
+
+            sensors = [i.sensor for i in flist]
+            sensors = list(set(sensors))
+
+            if fitlist is True and len(sensors) > 1:
+                self.showlog(
+                    "Error: You have more than one sensor type in "
+                    "your raster file list directory. Fit list is not"
+                    " possible."
+                )
+                return False
+
+        odata = []
+
+        if "RasterFileList" in self.indata and fitlist is False:
+            filename = flist[0].filename
+            odir = os.path.join(os.path.dirname(filename), "PCA")
+
+            os.makedirs(odir, exist_ok=True)
+            for ifile in flist:
+                filename = ifile.filename
+
+                self.showlog("Processing " + os.path.basename(filename))
+
+                dat = get_from_rastermeta(ifile, piter=self.piter, showlog=self.showlog)
+                odata, self.ev = pca_calc(
+                    dat, ncmps, piter=self.piter, showlog=self.showlog, fwdonly=fwdonly
+                )
+
+                ofile = set_export_filename(dat, odir, "pca")
+
+                self.showlog("Exporting " + os.path.basename(ofile))
+                export_raster(
+                    ofile, odata, drv="GTiff", piter=self.piter, showlog=self.showlog
+                )
+
+        elif "RasterFileList" in self.indata and fitlist is True:
+            odata, self.ev = pca_calc_fitlist(
+                flist, ncmps, piter=self.piter, showlog=self.showlog, fwdonly=fwdonly
+            )
+
+        elif "Raster" in self.indata:
+            dat = self.indata["Raster"]
+            odata, self.ev = ica_calc(
+                dat,
+                ncmps,
+                piter=self.piter,
+                showlog=self.showlog,
+                fwdonly=self.cb_fwdonly.isChecked(),
+            )
+
+        self.outdata["Raster"] = odata
+        return True
 
 
 class MNF(BasicModule):
@@ -573,6 +752,102 @@ def get_noise(
     # return nevals, nevecs
 
     return W
+
+
+def ica_calc(
+    idat: list[Data],
+    ncmps: int | None = None,
+    showlog: Callable[..., None] = print,
+    piter: Iterable = iter,
+    fwdonly: bool = True,
+) -> tuple[list[Data], NDArray]:
+    """
+    ICA Calculation.
+
+    Parameters
+    ----------
+    idat
+        List of PyGMI Data.
+    ncmps
+        Number of components to use for filtering. The default is None. (meaning all).
+    showlog
+        Function for printing text. The default is print.
+    piter
+        Iteration function, used for progress bars. The default is iter.
+    fwdonly
+        Option to perform forward calculation only. The default is True.
+
+    Returns
+    -------
+    odata : list of Data
+        Output list of PyGMI Data. Can be forward or inverse transformed data.
+    ev : ndarray
+        Explained variance, from PCA.
+
+    """
+    x2d = []
+    maskall = []
+
+    dat2 = []
+    for band in idat:
+        if band.data.mask.min() == np.False_:
+            dat2.append(band)
+
+    dat = lstack(dat2, piter=piter, commonmask=True, showlog=showlog)
+
+    for j in dat:
+        x2d.append(j.data)
+        maskall.append(j.data.mask)
+
+    maskall = np.moveaxis(maskall, 0, -1)
+    x2d = np.moveaxis(x2d, 0, -1)
+    x2dshape = list(x2d.shape)
+
+    for i in dat:
+        i.data = None
+
+    mask = maskall[:, :, 0]
+
+    x2d = x2d[~mask]
+
+    ica = FastICA(n_components=ncmps, random_state=42)
+    x2 = ica.fit_transform(x2d)
+
+    del x2d
+    A = ica.mixing_
+
+    if fwdonly is False:
+        showlog("Calculating inverse PCA...")
+        x2 = ica.inverse_transform(x2)
+    else:
+        x2dshape[-1] = ncmps
+        maskall = maskall[:, :, :ncmps]
+        component_energy = np.sum(A**2, axis=0)
+        sorted_idx = np.argsort(component_energy)[::-1]
+        x2 = x2[:, sorted_idx]
+        A = A[:, sorted_idx]
+        component_energy = component_energy[sorted_idx]
+
+    datall = np.zeros(x2dshape, dtype=np.float32)
+
+    datall[~mask] = x2
+    datall = np.ma.array(datall, mask=maskall)
+
+    del x2
+
+    if fwdonly:
+        odata = [i.copy(resetmeta=True) for i in dat]
+        odata = odata[:ncmps]
+    else:
+        odata = [i.copy() for i in dat]
+
+    for j, band in enumerate(odata):
+        band.data = datall[:, :, j]
+        if fwdonly is True:
+            band.dataid = f"ICA{j + 1} Component Energy {component_energy[j]:.2f}"
+    del datall
+
+    return odata, A
 
 
 def mnf_calc(
@@ -1118,25 +1393,16 @@ def _testfn():
     """Test routine."""
     ifile = r"D:\Workdata\PyGMI Test Data\Remote Sensing\Import\hyperion\EO1H1760802013198110KF_1T.ZIP"
 
-    ncmps = 5
+    ncmps = 15
 
     dat = get_data(ifile)
 
-    pmnf, _ = mnf_calc(dat, ncmps=ncmps, fwdonly=False)
+    pmnf, _ = ica_calc(dat, ncmps=ncmps, fwdonly=True)
 
-    for i, dati in enumerate(dat):  # [0, 5, 10, 13, 14, 15, 20, 25]:
-        vmax = dati.data.max()
-        vmin = dati.data.min()
-
+    for i, dati in enumerate(pmnf):
         plt.figure(dpi=150)
-        plt.title("█████████████████Old dat2 band" + str(i))
-        plt.imshow(dati.data, vmin=vmin, vmax=vmax)
-        plt.colorbar()
-        plt.show()
-
-        plt.figure(dpi=150)
-        plt.title("New MNF denoised band" + str(i))
-        plt.imshow(pmnf[i].data, vmin=vmin, vmax=vmax)
+        plt.title(dati.dataid)
+        plt.imshow(dati.data)
         plt.colorbar()
         plt.show()
 
@@ -1220,4 +1486,4 @@ def _testfn3():
 
 
 if __name__ == "__main__":
-    _testfn3()
+    _testfn()
