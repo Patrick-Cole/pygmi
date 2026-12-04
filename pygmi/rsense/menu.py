@@ -103,6 +103,12 @@ class MenuWidget:
         self.menu.addAction(self.action_lsat_comp)
         self.action_lsat_comp.triggered.connect(self.lsat_comp)
 
+        self.menu.addSeparator()
+
+        self.action_ica = QtGui.QAction("ICA Transform")
+        self.menu.addAction(self.action_ica)
+        self.action_ica.triggered.connect(self.ica)
+
         self.action_mnf = QtGui.QAction("MNF Transform")
         self.menu.addAction(self.action_mnf)
         self.action_mnf.triggered.connect(self.mnf)
@@ -178,6 +184,10 @@ class MenuWidget:
         self.parent.item_insert(
             "Io", "Calculate Landsat Temporal Composite", LandsatComposite
         )
+
+    def ica(self):
+        """Calculate ICA."""
+        self.parent.item_insert("Step", "ICA Transform", transforms.ICA)
 
     def mnf(self):
         """Calculate MNF."""

@@ -25,6 +25,7 @@
 """Transforms such as PCA and MNF."""
 
 import os
+import warnings
 from collections.abc import Callable, Generator, Iterable
 
 import matplotlib.pyplot as plt
@@ -33,8 +34,9 @@ import numpy as np
 from numpy.typing import NDArray
 from PySide6 import QtWidgets
 from sklearn.decomposition import FastICA, IncrementalPCA
+from sklearn.exceptions import ConvergenceWarning
 
-from pygmi.misc import BasicModule
+from pygmi.misc import BasicModule, ProgressBar, ProgressBarText
 from pygmi.raster.datatypes import Data
 from pygmi.raster.iodefs import export_raster
 from pygmi.raster.misc import lstack
@@ -61,33 +63,53 @@ class ICA(BasicModule):
         self.ev = None
 
         self.sb_comps = QtWidgets.QSpinBox()
+        self.sb_miter = QtWidgets.QSpinBox()
+        self.dsb_tol = QtWidgets.QDoubleSpinBox()
         self.cb_fwdonly = QtWidgets.QCheckBox("Forward Transform Only.")
-        self.cb_fitlist = QtWidgets.QCheckBox("Fit PCA to all files.")
+        self.cmb_fun = QtWidgets.QComboBox()
+        self.cmb_whiten = QtWidgets.QComboBox()
 
         self.setupui()
-
-        # self.resize(500, 350)
 
     def setupui(self):
         """Set up UI."""
         self.buttonbox.htmlfile = "rsense.dm.pca"
         gl_main = QtWidgets.QGridLayout(self)
         lbl_comps = QtWidgets.QLabel("Number of components:")
+        lbl_miter = QtWidgets.QLabel("Maximum number of iterations:")
+        lbl_tol = QtWidgets.QLabel("Convergence tolerance:")
+        lbl_fun = QtWidgets.QLabel("Negative entropy function:")
+        lbl_whiten = QtWidgets.QLabel("Whitening strategy:")
 
         self.cb_fwdonly.setChecked(True)
-        self.cb_fitlist.setChecked(True)
-        self.cb_fitlist.setVisible(False)
         self.sb_comps.setMaximum(10000)
         self.sb_comps.setMinimum(1)
+        self.sb_miter.setMaximum(10000)
+        self.sb_miter.setMinimum(1)
+        self.sb_miter.setValue(200)
+        self.dsb_tol.setMaximum(9999999999.0)
+        self.dsb_tol.setMinimum(0.00001)
+        self.dsb_tol.setDecimals(4)
+        self.dsb_tol.setValue(0.0001)
+        self.dsb_tol.setSingleStep(0.0001)
 
-        self.setWindowTitle("Principal Component Analysis")
+        self.cmb_fun.addItems(["logcosh", "exp", "cube"])
+        self.cmb_whiten.addItems(["unit-variance", "arbitrary-variance", "none"])
+        self.setWindowTitle("Independent Component Analysis")
 
         gl_main.addWidget(self.cb_fwdonly, 1, 0, 1, 2)
         gl_main.addWidget(lbl_comps, 2, 0, 1, 1)
         gl_main.addWidget(self.sb_comps, 2, 1, 1, 1)
-        gl_main.addWidget(self.cb_fitlist, 3, 0, 1, 2)
+        gl_main.addWidget(lbl_whiten, 3, 0, 1, 1)
+        gl_main.addWidget(self.cmb_whiten, 3, 1, 1, 1)
+        gl_main.addWidget(lbl_fun, 4, 0, 1, 1)
+        gl_main.addWidget(self.cmb_fun, 4, 1, 1, 1)
+        gl_main.addWidget(lbl_miter, 5, 0, 1, 1)
+        gl_main.addWidget(self.sb_miter, 5, 1, 1, 1)
+        gl_main.addWidget(lbl_tol, 6, 0, 1, 1)
+        gl_main.addWidget(self.dsb_tol, 6, 1, 1, 1)
 
-        gl_main.addWidget(self.buttonbox, 6, 0, 1, 2)
+        gl_main.addWidget(self.buttonbox, 7, 0, 1, 2)
 
     def settings(
         self,
@@ -159,27 +181,16 @@ class ICA(BasicModule):
             True if successful, False otherwise.
         """
         ncmps = self.sb_comps.value()
-        fitlist = self.cb_fitlist.isChecked()
         fwdonly = self.cb_fwdonly.isChecked()
+        fun = self.cmb_fun.currentText()
+        whiten = self.cmb_whiten.currentText()
+        tol = self.dsb_tol.value()
+        max_iter = self.sb_miter.value()
+
         flist = []
-
-        if "RasterFileList" in self.indata:
-            flist = self.indata["RasterFileList"]
-
-            sensors = [i.sensor for i in flist]
-            sensors = list(set(sensors))
-
-            if fitlist is True and len(sensors) > 1:
-                self.showlog(
-                    "Error: You have more than one sensor type in "
-                    "your raster file list directory. Fit list is not"
-                    " possible."
-                )
-                return False
-
         odata = []
 
-        if "RasterFileList" in self.indata and fitlist is False:
+        if "RasterFileList" in self.indata:
             filename = flist[0].filename
             odir = os.path.join(os.path.dirname(filename), "PCA")
 
@@ -190,8 +201,17 @@ class ICA(BasicModule):
                 self.showlog("Processing " + os.path.basename(filename))
 
                 dat = get_from_rastermeta(ifile, piter=self.piter, showlog=self.showlog)
-                odata, self.ev = pca_calc(
-                    dat, ncmps, piter=self.piter, showlog=self.showlog, fwdonly=fwdonly
+                odata = ica_calc(
+                    dat,
+                    ncmps,
+                    piter=self.piter,
+                    showlog=self.showlog,
+                    fwdonly=fwdonly,
+                    fun=fun,
+                    whiten=whiten,
+                    pbar=self.pbar,
+                    tol=tol,
+                    max_iter=max_iter,
                 )
 
                 ofile = set_export_filename(dat, odir, "pca")
@@ -201,19 +221,19 @@ class ICA(BasicModule):
                     ofile, odata, drv="GTiff", piter=self.piter, showlog=self.showlog
                 )
 
-        elif "RasterFileList" in self.indata and fitlist is True:
-            odata, self.ev = pca_calc_fitlist(
-                flist, ncmps, piter=self.piter, showlog=self.showlog, fwdonly=fwdonly
-            )
-
         elif "Raster" in self.indata:
             dat = self.indata["Raster"]
-            odata, self.ev = ica_calc(
+            odata = ica_calc(
                 dat,
                 ncmps,
                 piter=self.piter,
                 showlog=self.showlog,
-                fwdonly=self.cb_fwdonly.isChecked(),
+                fwdonly=fwdonly,
+                fun=fun,
+                whiten=whiten,
+                pbar=self.pbar,
+                tol=tol,
+                max_iter=max_iter,
             )
 
         self.outdata["Raster"] = odata
@@ -621,6 +641,21 @@ class PCA(BasicModule):
         return True
 
 
+def compute_2d_spatial_coherence(band_2d: np.ndarray) -> float:
+    """Calculate ENVI's 2D spatial coherence for a single 2D image band."""
+    # 1. Correlation with 1-line (row) offset
+    line_orig = band_2d[:-1, :].ravel()
+    line_shift = band_2d[1:, :].ravel()
+    r_line = np.corrcoef(line_orig, line_shift)[0, 1]
+
+    # 2. Correlation with 1-sample (column) offset
+    sample_orig = band_2d[:, :-1].ravel()
+    sample_shift = band_2d[:, 1:].ravel()
+    r_sample = np.corrcoef(sample_orig, sample_shift)[0, 1]
+
+    return 0.5 * (r_line + r_sample)
+
+
 def get_noise(
     x2d: NDArray,
     mask: NDArray,
@@ -749,9 +784,61 @@ def get_noise(
 
     next(pbar)
 
-    # return nevals, nevecs
-
     return W
+
+
+def ica_fun(
+    pbar,
+    fun_name: str = "logcosh",
+    alpha: float = 1.0,
+) -> tuple[float, float]:
+    """
+    ICA negative entropy function.
+
+    Parameters
+    ----------
+    pbar
+        Progress bar.
+    fun_name, optional
+        Function name, by default "logcosh", can be "exp" or "cube" as well.
+    alpha, optional
+        Function alpha value, by default 1.0
+
+    Returns
+    -------
+        value of function
+            float
+        derivative
+            float
+
+    Raises
+    ------
+    ValueError
+        Error raised when invalid function name is used.
+    """
+
+    def _logcosh(x):
+        pbar.update(1)
+        gx = np.tanh(alpha * x)
+        g_x = alpha * (1 - gx**2)
+        return gx, g_x.mean(axis=-1)
+
+    def _exp(x):
+        pbar.update(1)
+        exp_term = np.exp(-(x**2) / 2)
+        gx = x * exp_term
+        g_x = (1 - x**2) * exp_term
+        return gx, g_x.mean(axis=-1)
+
+    def _cube(x):
+        pbar.update(1)
+        return x**3, (3 * x**2).mean(axis=-1)
+
+    funcs = {"logcosh": _logcosh, "exp": _exp, "cube": _cube}
+    if fun_name not in funcs:
+        raise ValueError(f"Unknown fun_name: {fun_name}")
+
+    return funcs[fun_name]
 
 
 def ica_calc(
@@ -760,7 +847,12 @@ def ica_calc(
     showlog: Callable[..., None] = print,
     piter: Iterable = iter,
     fwdonly: bool = True,
-) -> tuple[list[Data], NDArray]:
+    fun: str = "logcosh",
+    whiten: str | bool = "unit-variance",
+    pbar: ProgressBarText | ProgressBar | None = None,
+    tol: float = 1e-4,
+    max_iter: int = 200,
+) -> list[Data]:
     """
     ICA Calculation.
 
@@ -769,7 +861,8 @@ def ica_calc(
     idat
         List of PyGMI Data.
     ncmps
-        Number of components to use for filtering. The default is None. (meaning all).
+        Number of components to use for filtering. The default i
+        s None. (meaning all).
     showlog
         Function for printing text. The default is print.
     piter
@@ -781,10 +874,15 @@ def ica_calc(
     -------
     odata : list of Data
         Output list of PyGMI Data. Can be forward or inverse transformed data.
-    ev : ndarray
-        Explained variance, from PCA.
 
     """
+    alpha = 1.0
+    if pbar is None:
+        pbar = ProgressBarText()
+
+    if whiten == "none":
+        whiten = False
+
     x2d = []
     maskall = []
 
@@ -810,44 +908,69 @@ def ica_calc(
 
     x2d = x2d[~mask]
 
-    ica = FastICA(n_components=ncmps, random_state=42)
-    x2 = ica.fit_transform(x2d)
+    pbar.setMaximum(max_iter)
+    pbar.setValue(0)
+    fun2 = ica_fun(pbar, fun, alpha)
+
+    ica = FastICA(
+        n_components=ncmps,
+        random_state=42,
+        fun=fun2,
+        whiten=whiten,
+        max_iter=max_iter,
+        tol=tol,
+    )
+    showlog("Fitting and transforming ICA...")
+    x2 = None
+    with warnings.catch_warnings(record=True) as caught_warnings:
+        warnings.simplefilter("always")
+        x2 = ica.fit_transform(x2d)
+
+    for w in caught_warnings:
+        showlog(f"{w.category.__name__}: {w.message}")
+
+    pbar.to_max()
 
     del x2d
-    A = ica.mixing_
+
+    showlog("Sorting ICA components...")
+
+    datall = np.zeros([x2dshape[0], x2dshape[1], ncmps], dtype=np.float32)
+    datall[~mask] = x2
+    datall = np.ma.array(datall, mask=maskall[:, :, :ncmps])
+
+    scores = np.array(
+        [compute_2d_spatial_coherence(datall[:, :, i]) for i in range(ncmps)]
+    )
+    sort_idx = np.argsort(scores)[::-1]
+    datall = datall[:, :, sort_idx]
+
+    # Reorder internal FastICA matrices to keep inverse_transform consistent
+    ica.components_ = ica.components_[sort_idx, :]
+    ica.mixing_ = ica.mixing_[:, sort_idx]
 
     if fwdonly is False:
-        showlog("Calculating inverse PCA...")
+        showlog("Calculating inverse ICA...")
+        x2 = datall[~mask]
         x2 = ica.inverse_transform(x2)
-    else:
-        x2dshape[-1] = ncmps
-        maskall = maskall[:, :, :ncmps]
-        component_energy = np.sum(A**2, axis=0)
-        sorted_idx = np.argsort(component_energy)[::-1]
-        x2 = x2[:, sorted_idx]
-        A = A[:, sorted_idx]
-        component_energy = component_energy[sorted_idx]
-
-    datall = np.zeros(x2dshape, dtype=np.float32)
-
-    datall[~mask] = x2
-    datall = np.ma.array(datall, mask=maskall)
+        datall = np.zeros(x2dshape, dtype=np.float32)
+        datall[~mask] = x2
+        datall = np.ma.array(datall, mask=maskall)
 
     del x2
 
-    if fwdonly:
-        odata = [i.copy(resetmeta=True) for i in dat]
-        odata = odata[:ncmps]
+    if fwdonly is True:
+        odata = [i.copy(resetmeta=True) for i in dat[:ncmps]]
     else:
         odata = [i.copy() for i in dat]
 
     for j, band in enumerate(odata):
         band.data = datall[:, :, j]
         if fwdonly is True:
-            band.dataid = f"ICA{j + 1} Component Energy {component_energy[j]:.2f}"
+            band.dataid = f"ICA{j + 1}"
     del datall
 
-    return odata, A
+    return odata
 
 
 def mnf_calc(
@@ -1417,21 +1540,21 @@ def _testfn2():
 
     rcParams["figure.dpi"] = 150
 
-    ifile = r"D:\Workdata\PyGMI Test Data\Remote Sensing\Import\Sentinel-2\S2A_MSIL2A_20210305T075811_N0214_R035_T35JML_20210305T103519.zip"
-    ifile = r"D:\VMS\EnMAP\ENMAP01-____L2A-DT0000002353_20220808T091834Z_003_V010502_20251104T115035Z.tif"
+    ifile = r"D:\Workdata\PyGMI Test Data\Remote Sensing\Import\hyperspectral\Cu-hyperspec-testarea.tif"
 
     app = QtWidgets.QApplication(sys.argv)
     app.setStyle(QtWidgets.QStyleFactory.create("Fusion"))
 
     os.chdir(os.path.dirname(ifile))
 
-    tmp = ImportData()
-    tmp.settings()
+    dat = get_data(ifile)
 
-    dat = tmp.outdata["Raster"]
+    # tmp = ImportData()
+    # tmp.settings()
 
-    tmp = PCA()
-    # tmp = MNF()
+    # dat = tmp.outdata["Raster"]
+
+    tmp = ICA()
     tmp.indata["Raster"] = dat
     try:
         tmp.settings()
@@ -1441,8 +1564,7 @@ def _testfn2():
 
     outdat = tmp.outdata["Raster"]
 
-    for i, dat in enumerate(outdat):
-        plt.subplot(121)
+    for dat in outdat:
         plt.title(dat.dataid)
         vmin = dat.data.mean() - dat.data.std() * 2
         vmax = dat.data.mean() + dat.data.std() * 2
@@ -1486,4 +1608,4 @@ def _testfn3():
 
 
 if __name__ == "__main__":
-    _testfn()
+    _testfn2()

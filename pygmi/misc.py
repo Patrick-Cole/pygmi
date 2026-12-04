@@ -744,6 +744,7 @@ class ProgressBar(QtWidgets.QProgressBar):
         self.otime = 0
         self.setStyleSheet(PBAR_STYLE)
         self.total = 100
+        self.pvalue = 0
 
     def iter(
         self,
@@ -799,6 +800,12 @@ class ProgressBar(QtWidgets.QProgressBar):
         self.setValue(self.total)
         QtWidgets.QApplication.processEvents()
 
+    def update(self, incr):
+        """Increment the progressbar by a specific amount."""
+        self.pvalue += incr
+        self.pvalue = min(self.pvalue, self.total)
+        self.setValue(self.pvalue)
+
 
 class ProgressBarText:
     """
@@ -819,6 +826,7 @@ class ProgressBarText:
         self.length = 40
         self.fill = "#"
         self.prefix = "Progress:"
+        self.pvalue = 0
 
     def iter(
         self,
@@ -927,6 +935,13 @@ class ProgressBarText:
     def to_max(self):
         """Set the progress to maximum."""
         self.printprogressbar(self.total)
+
+    def update(self, incr):
+        """Increment the progressbar by a specific amount."""
+        self.pvalue += incr
+        self.pvalue = min(self.pvalue, self.total)
+        self.printprogressbar(self.pvalue)
+        # print(f"{self.pvalue} of {self.total}")
 
 
 def check_for_updates() -> str:
